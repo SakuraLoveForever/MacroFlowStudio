@@ -43,6 +43,7 @@ from macroflow.execution.ssjj_rift_navigation import LocalPlanTimeout, NoComplet
 from macroflow.input.wininput import input_dispatcher, send_button, send_key, send_move_relative
 from tools.ssjj_mojin_dodge import DodgePlanner, Hazard, in_danger, pulse, read_hazards, still_on_escape
 from tools.ssjj_mojin_growth import read_growth, try_upgrade
+from tools.ssjj_unity_input_layout import compatible_input
 
 
 MAP_ID = 109000
@@ -58,11 +59,8 @@ PLATFORM_WALK_TOLERANCE = 12
 PLATFORM_HEIGHT_TOLERANCE = 12
 PLATFORM_STALL_RETRIES = 2
 MEMORY_READ_ATTEMPTS = 5
-VERIFIED_FILES = {
-    'UnityPlayer.dll': '99023e248f50b35ca5ce254d9567317603d32b85bd3df8dd916a68caf083a43f',
-    'SSJJ_BattleClient_Unity_Data/globalgamemanagers':
-        '7444d9ec7f91a73981426c6ceee613fa176f3fc42a302b3dfb62b341156a9867',
-}
+UNITY_PLAYER_SHA256 = '99023e248f50b35ca5ce254d9567317603d32b85bd3df8dd916a68caf083a43f'
+INPUT_MANAGER = 'SSJJ_BattleClient_Unity_Data/globalgamemanagers'
 _reconnect_check = ContextVar('mojin_reconnect_check', default=None)
 
 
@@ -102,10 +100,11 @@ def _battle_target_lock(reader, session, player=None):
 
 def verify_input_files(pid):
     root = Path(psutil.Process(pid).exe()).parent
-    for name, expected in VERIFIED_FILES.items():
-        with (root / name).open('rb') as source:
-            if file_digest(source, 'sha256').hexdigest() != expected:
-                raise RuntimeError(f'未核验当前客户端的鼠标布局：{name}')
+    with (root / 'UnityPlayer.dll').open('rb') as source:
+        if file_digest(source, 'sha256').hexdigest() != UNITY_PLAYER_SHA256:
+            raise RuntimeError('未核验当前客户端的鼠标布局：UnityPlayer.dll')
+    if not compatible_input((root / INPUT_MANAGER).read_bytes()):
+        raise RuntimeError(f'未核验当前客户端的鼠标布局：{INPUT_MANAGER}')
 
 
 def _component(reader, pve, shared, context, name):
