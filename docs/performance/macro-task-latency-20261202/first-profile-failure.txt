@@ -1,0 +1,36 @@
+test_round (test_task_latency.Measurement.test_round) ... Exception in thread MacroFlowPlayback:
+Traceback (most recent call last):
+  File "C:\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\dev\my_projects\Vibe Coding\Macro\docs\performance\macro-task-latency-20261202\test_task_latency.py", line 231, in profiled_run
+    return profiler.runcall(original_run, service, *args)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\cProfile.py", line 111, in runcall
+    self.enable()
+    ~~~~~~~~~~~^^
+ValueError: Another profiling tool is already active
+FAIL
+
+======================================================================
+FAIL: test_round (test_task_latency.Measurement.test_round)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\dev\my_projects\Vibe Coding\Macro\docs\performance\macro-task-latency-20261202\test_task_latency.py", line 236, in test_round
+    row = owner.runcall(probe, name, directory)
+  File "C:\Python313\Lib\cProfile.py", line 113, in runcall
+    return func(*args, **kw)
+  File "E:\dev\my_projects\Vibe Coding\Macro\docs\performance\macro-task-latency-20261202\test_task_latency.py", line 153, in probe
+    must_wait(entered)
+    ~~~~~~~~~^^^^^^^^^
+  File "E:\dev\my_projects\Vibe Coding\Macro\docs\performance\macro-task-latency-20261202\test_task_latency.py", line 44, in must_wait
+    raise AssertionError('bounded event handshake timed out')
+AssertionError: bounded event handshake timed out
+
+----------------------------------------------------------------------
+Ran 1 test in 5.016s
+
+FAILED (failures=1)

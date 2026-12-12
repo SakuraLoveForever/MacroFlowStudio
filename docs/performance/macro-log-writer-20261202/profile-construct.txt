@@ -1,0 +1,29 @@
+         91010 function calls in 0.036 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.036    0.036 E:\dev\my_projects\Vibe Coding\Macro\.tmp\macro-log-writer\test_diagnosis.py:53(work)
+     1000    0.003    0.000    0.035    0.000 E:\dev\my_projects\Vibe Coding\Macro\.tmp\macro-log-writer\before_log_store.py:34(__init__)
+     4000    0.001    0.000    0.016    0.000 C:\Python313\Lib\pathlib\_local.py:148(__truediv__)
+     4000    0.002    0.000    0.015    0.000 C:\Python313\Lib\pathlib\_abc.py:130(with_segments)
+     2000    0.007    0.000    0.015    0.000 {method 'strftime' of 'datetime.date' objects}
+     5000    0.002    0.000    0.013    0.000 C:\Python313\Lib\pathlib\_local.py:498(__init__)
+     5000    0.008    0.000    0.011    0.000 C:\Python313\Lib\pathlib\_local.py:117(__init__)
+     4001    0.001    0.000    0.005    0.000 shibokensupport/signature/loader.py:60(feature_import)
+     4001    0.002    0.000    0.004    0.000 shibokensupport/feature.py:89(feature_import)
+     4001    0.001    0.000    0.003    0.000 shibokensupport/signature/loader.py:68(feature_imported)
+     5000    0.001    0.000    0.002    0.000 C:\Python313\Lib\pathlib\_local.py:505(__new__)
+     4001    0.001    0.000    0.001    0.000 shibokensupport/feature.py:135(feature_imported)
+    13000    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+     8002    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+     5000    0.001    0.000    0.001    0.000 {built-in method __new__ of type object at 0x00007FFD8F3B28A0}
+     5000    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+     5000    0.001    0.000    0.001    0.000 {method 'extend' of 'list' objects}
+     4001    0.001    0.000    0.001    0.000 {built-in method sys._getframe}
+     4001    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+     4000    0.000    0.000    0.000    0.000 {built-in method nt.fspath}
+     1000    0.000    0.000    0.000    0.000 {built-in method nt.getpid}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+

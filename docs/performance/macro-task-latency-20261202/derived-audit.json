@@ -1,0 +1,445 @@
+{
+  "sample_count": 45,
+  "workloads": {
+    "background_complete": {
+      "wall_ns": {
+        "samples": [
+          1226400,
+          1074700,
+          1075500,
+          1380500,
+          1052300
+        ],
+        "median": 1075500,
+        "minimum": 1052300,
+        "maximum": 1380500
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    "script_adapter_complete": {
+      "wall_ns": {
+        "samples": [
+          662700,
+          552800,
+          539500,
+          676900,
+          600800
+        ],
+        "median": 600800,
+        "minimum": 539500,
+        "maximum": 676900
+      },
+      "cpu_ns": {
+        "samples": [
+          15625000,
+          0,
+          0,
+          0,
+          15625000
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 15625000
+      }
+    },
+    "workflow_adapter_complete": {
+      "wall_ns": {
+        "samples": [
+          832200,
+          739700,
+          660300,
+          741500,
+          727900
+        ],
+        "median": 739700,
+        "minimum": 660300,
+        "maximum": 832200
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          15625000,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 15625000
+      }
+    },
+    "background_cancel": {
+      "wall_ns": {
+        "samples": [
+          657600,
+          513300,
+          430000,
+          4070700,
+          498400
+        ],
+        "median": 513300,
+        "minimum": 430000,
+        "maximum": 4070700
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "stop_request_to_return_ns": {
+        "samples": [
+          4100,
+          4000,
+          3600,
+          4000,
+          4200
+        ],
+        "median": 4000,
+        "minimum": 3600,
+        "maximum": 4200
+      },
+      "stop_request_to_external_settle_ns": {
+        "samples": [
+          327300,
+          304100,
+          262900,
+          320100,
+          294700
+        ],
+        "median": 304100,
+        "minimum": 262900,
+        "maximum": 327300
+      },
+      "stop_return_to_external_settle_ns": {
+        "samples": [
+          323200,
+          300100,
+          259300,
+          316100,
+          290500
+        ],
+        "median": 300100,
+        "minimum": 259300,
+        "maximum": 323200
+      },
+      "guard_cleared_before_stop_return": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "background_pause_resume": {
+      "wall_ns": {
+        "samples": [
+          672800,
+          568300,
+          530100,
+          3096500,
+          523300
+        ],
+        "median": 568300,
+        "minimum": 523300,
+        "maximum": 3096500
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    "background_pause_cancel": {
+      "wall_ns": {
+        "samples": [
+          438900,
+          373400,
+          318800,
+          393700,
+          314400
+        ],
+        "median": 373400,
+        "minimum": 314400,
+        "maximum": 438900
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "stop_request_to_return_ns": {
+        "samples": [
+          7400,
+          7100,
+          4800,
+          7100,
+          6300
+        ],
+        "median": 7100,
+        "minimum": 4800,
+        "maximum": 7400
+      },
+      "stop_request_to_external_settle_ns": {
+        "samples": [
+          125000,
+          109500,
+          106500,
+          112600,
+          100600
+        ],
+        "median": 109500,
+        "minimum": 100600,
+        "maximum": 125000
+      },
+      "stop_return_to_external_settle_ns": {
+        "samples": [
+          117600,
+          102400,
+          101700,
+          105500,
+          94300
+        ],
+        "median": 102400,
+        "minimum": 94300,
+        "maximum": 117600
+      },
+      "guard_cleared_before_stop_return": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "background_fail": {
+      "wall_ns": {
+        "samples": [
+          1875600,
+          1873800,
+          1550500,
+          1652700,
+          1744400
+        ],
+        "median": 1744400,
+        "minimum": 1550500,
+        "maximum": 1875600
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    "context_stop_idle": {
+      "wall_ns": {
+        "samples": [
+          561800,
+          1004100,
+          806200,
+          959500,
+          801000
+        ],
+        "median": 806200,
+        "minimum": 561800,
+        "maximum": 1004100
+      },
+      "cpu_ns": {
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "stop_request_to_return_ns": {
+        "samples": [
+          34700,
+          27800,
+          24400,
+          27600,
+          24200
+        ],
+        "median": 27600,
+        "minimum": 24200,
+        "maximum": 34700
+      },
+      "stop_request_to_external_settle_ns": {
+        "samples": [
+          341200,
+          355800,
+          295300,
+          334400,
+          352100
+        ],
+        "median": 341200,
+        "minimum": 295300,
+        "maximum": 355800
+      },
+      "stop_return_to_external_settle_ns": {
+        "samples": [
+          306500,
+          328000,
+          270900,
+          306800,
+          327900
+        ],
+        "median": 306800,
+        "minimum": 270900,
+        "maximum": 328000
+      },
+      "guard_cleared_before_stop_return": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "context_stop_recovery_snapshot": {
+      "wall_ns": {
+        "samples": [
+          1921700,
+          1675600,
+          1422300,
+          2318300,
+          1601000
+        ],
+        "median": 1675600,
+        "minimum": 1422300,
+        "maximum": 2318300
+      },
+      "cpu_ns": {
+        "samples": [
+          15625000,
+          0,
+          15625000,
+          0,
+          0
+        ],
+        "median": 0,
+        "minimum": 0,
+        "maximum": 15625000
+      },
+      "stop_request_to_return_ns": {
+        "samples": [
+          1624900,
+          1420300,
+          1221800,
+          1951900,
+          1388100
+        ],
+        "median": 1420300,
+        "minimum": 1221800,
+        "maximum": 1951900
+      },
+      "stop_request_to_external_settle_ns": {
+        "samples": [
+          1636400,
+          1430600,
+          1231200,
+          1965600,
+          1397400
+        ],
+        "median": 1430600,
+        "minimum": 1231200,
+        "maximum": 1965600
+      },
+      "stop_return_to_external_settle_ns": {
+        "samples": [
+          11500,
+          10300,
+          9400,
+          13700,
+          9300
+        ],
+        "median": 10300,
+        "minimum": 9300,
+        "maximum": 13700
+      },
+      "guard_cleared_before_stop_return": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "input_sha256": "4c1c8a86e67a71fc443b80586d807f52b1c81ec2b43436111b08ffcb0db63d31",
+  "audit_script_sha256": "423eddc618fe3f3bbae87b29f38aaa16a64490de959e8e0feedeedf26a51619c",
+  "measured_source_files_matching": 29,
+  "measured_source_manifest": {
+    "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+    "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+    "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+    "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+    "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+    "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+    "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+    "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+    "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+    "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+    "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+    "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+    "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+    "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+    "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+    "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+    "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+    "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+    "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+    "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+    "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+    "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+    "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+    "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+    "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+    "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+    "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+    "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+    "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+  }
+}

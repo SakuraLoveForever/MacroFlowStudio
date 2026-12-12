@@ -1,0 +1,13 @@
+{
+  "scaling_guard": true,
+  "keepalive": true,
+  "block_exit": false,
+  "auto_repair": true,
+  "target_size": [
+    1920,
+    1080
+  ],
+  "client_dir": "",
+  "lock_size": false,
+  "display_mode": "stretch"
+}

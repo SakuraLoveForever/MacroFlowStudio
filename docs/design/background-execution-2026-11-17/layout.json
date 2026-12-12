@@ -1,0 +1,63 @@
+{
+  "window": {
+    "width": 820,
+    "height": 480
+  },
+  "tab": "录制与执行",
+  "card": "执行行为",
+  "new_row": {
+    "rect": [
+      12,
+      374,
+      796,
+      24
+    ],
+    "controls": [
+      {
+        "type": "checkbox",
+        "text": "私有桌面",
+        "rect": [
+          16,
+          380,
+          12,
+          12
+        ],
+        "default": false,
+        "checked_in_private_state": true
+      },
+      {
+        "type": "checkbox",
+        "text": "不抢焦点",
+        "rect": [
+          97,
+          380,
+          12,
+          12
+        ],
+        "default": true,
+        "checked_in_private_state": true
+      }
+    ],
+    "hint": "私有桌面：游戏在幕后运行，录制、点击、寻路全部可用；不抢焦点：游戏保持可见，仅战斗输入类动作可后台执行。"
+  },
+  "images": [
+    {
+      "file": "default.png",
+      "caption": "默认：私有桌面未勾选，不抢焦点已勾选",
+      "width": 820,
+      "height": 480
+    },
+    {
+      "file": "private-enabled.png",
+      "caption": "勾选私有桌面",
+      "width": 820,
+      "height": 480
+    },
+    {
+      "file": "new-row-annotated.png",
+      "caption": "新增行放大与审核说明（辅助框不入正式界面）",
+      "width": 1608,
+      "height": 166
+    }
+  ]
+}

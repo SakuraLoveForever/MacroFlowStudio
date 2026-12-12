@@ -1,0 +1,87 @@
+{
+  "dialog": {
+    "width": 400,
+    "note": "客户区；高度随可见字段自适应"
+  },
+  "action": "自瞄（小怪优先，其次 BOSS）",
+  "modes": [
+    {
+      "value": "hold",
+      "label": "长按攻击",
+      "default": true,
+      "fields": [
+        "fire_mode"
+      ]
+    },
+    {
+      "value": "tap",
+      "label": "点射",
+      "default": false,
+      "fields": [
+        "fire_mode",
+        "interval_ms"
+      ]
+    },
+    {
+      "value": "burst",
+      "label": "连射",
+      "default": false,
+      "fields": [
+        "fire_mode",
+        "hold_ms",
+        "interval_ms"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "fire_mode",
+      "label": "开火方式",
+      "type": "combo"
+    },
+    {
+      "key": "hold_ms",
+      "label": "按住时长 (ms)",
+      "type": "spin",
+      "default": 120,
+      "range": [
+        10,
+        5000
+      ]
+    },
+    {
+      "key": "interval_ms",
+      "label": "间隔 (ms)",
+      "type": "spin",
+      "default": 160,
+      "range": [
+        10,
+        5000
+      ]
+    },
+    {
+      "key": "delay_ms",
+      "label": "额外延迟 (ms)",
+      "type": "spin",
+      "default": 0
+    }
+  ],
+  "images": [
+    {
+      "file": "aim-hold.png",
+      "caption": "默认：长按攻击"
+    },
+    {
+      "file": "aim-tap.png",
+      "caption": "点射"
+    },
+    {
+      "file": "aim-burst.png",
+      "caption": "连射"
+    },
+    {
+      "file": "aim-burst-annotated.png",
+      "caption": "连射参数与说明放大"
+    }
+  ]
+}

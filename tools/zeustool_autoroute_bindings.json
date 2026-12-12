@@ -1,0 +1,489 @@
+{
+  "source": "ZeusTool mission.dat selectors joined to current ssjj_quick_room_catalog.json room identities; 2026-11-26",
+  "bindings": [
+    {
+      "chapter": "试炼",
+      "stage": "试炼1-暴乱监狱",
+      "map_ids": [
+        102000
+      ],
+      "evidence": [
+        {
+          "eid": 10014,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1001"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼2-堕落废墟",
+      "map_ids": [
+        102002
+      ],
+      "evidence": [
+        {
+          "eid": 10024,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1002"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼3-边境要塞",
+      "map_ids": [
+        102003
+      ],
+      "evidence": [
+        {
+          "eid": 10034,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1003"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼4-失落祭坛",
+      "map_ids": [
+        102004
+      ],
+      "evidence": [
+        {
+          "eid": 10044,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1004"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼5-堕落深渊",
+      "map_ids": [
+        102005
+      ],
+      "evidence": [
+        {
+          "eid": 10054,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1005"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼6-绝望之谷",
+      "map_ids": [
+        102006
+      ],
+      "evidence": [
+        {
+          "eid": 10064,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1006"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼7-飞机哨站",
+      "map_ids": [
+        102007
+      ],
+      "evidence": [
+        {
+          "eid": 10074,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1007"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼8-大蛇峡谷",
+      "map_ids": [
+        102008
+      ],
+      "evidence": [
+        {
+          "eid": 10084,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1008"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼9-大熊计划",
+      "map_ids": [
+        102009
+      ],
+      "evidence": [
+        {
+          "eid": 10094,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1009"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼10-狗子恶魔",
+      "map_ids": [
+        102010
+      ],
+      "evidence": [
+        {
+          "eid": 10104,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1010"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼11-失控试验",
+      "map_ids": [
+        102011
+      ],
+      "evidence": [
+        {
+          "eid": 10114,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1011"
+        }
+      ]
+    },
+    {
+      "chapter": "试炼",
+      "stage": "试炼12-蝙蝠惊魂",
+      "map_ids": [
+        102012
+      ],
+      "evidence": [
+        {
+          "eid": 10124,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "1012"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区1-丛林蜘蛛",
+      "map_ids": [
+        103000
+      ],
+      "evidence": [
+        {
+          "eid": 20014,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2001"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区2-泰坦基地",
+      "map_ids": [
+        103001
+      ],
+      "evidence": [
+        {
+          "eid": 20024,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2002"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区3-恐龙乐园",
+      "map_ids": [
+        103002
+      ],
+      "evidence": [
+        {
+          "eid": 20034,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2003"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区4-阿布辛贝",
+      "map_ids": [
+        103003
+      ],
+      "evidence": [
+        {
+          "eid": 20044,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2004"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区5-寄生巢穴",
+      "map_ids": [
+        103004
+      ],
+      "evidence": [
+        {
+          "eid": 20054,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2005"
+        }
+      ]
+    },
+    {
+      "chapter": "禁区",
+      "stage": "禁区7-绝命回收",
+      "map_ids": [
+        103006
+      ],
+      "evidence": [
+        {
+          "eid": 20074,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "2007"
+        }
+      ]
+    },
+    {
+      "chapter": "突袭",
+      "stage": "突袭-战神祭坛",
+      "map_ids": [
+        106000
+      ],
+      "evidence": [
+        {
+          "eid": 60011,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6000"
+        }
+      ]
+    },
+    {
+      "chapter": "突袭",
+      "stage": "突袭-巨神谷",
+      "map_ids": [
+        106001
+      ],
+      "evidence": [
+        {
+          "eid": 60021,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6001"
+        }
+      ]
+    },
+    {
+      "chapter": "突袭",
+      "stage": "突袭-失落2",
+      "map_ids": [
+        106203
+      ],
+      "evidence": [
+        {
+          "eid": 60041,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6003"
+        }
+      ]
+    },
+    {
+      "chapter": "突袭",
+      "stage": "突袭-失落3",
+      "map_ids": [
+        106303
+      ],
+      "evidence": [
+        {
+          "eid": 60051,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6004"
+        }
+      ]
+    },
+    {
+      "chapter": "突袭",
+      "stage": "突袭-重生之战",
+      "map_ids": [
+        106004
+      ],
+      "evidence": [
+        {
+          "eid": 60061,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6005"
+        }
+      ]
+    },
+    {
+      "chapter": "战队突袭",
+      "stage": "战队突袭-AI少女",
+      "map_ids": [
+        106007
+      ],
+      "evidence": [
+        {
+          "official_announcement": "https://news.4399.com/gonglue/ssjj/bbzq/996641.html",
+          "quote": "武装突袭新关卡——智械危机；新增BOSS——AI少女"
+        },
+        {
+          "mission_level": "突袭-智械危机",
+          "channel": "adventure",
+          "key": "6010",
+          "map_id": 106007
+        }
+      ]
+    },
+    {
+      "chapter": "战队突袭",
+      "stage": "战队突袭-失落1",
+      "map_ids": [
+        106103
+      ],
+      "evidence": [
+        {
+          "normalization": "Remove 战队 prefix; exact legacy stage selector join"
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-失落1",
+            "普通"
+          ],
+          "eid": 60031,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6002",
+          "map_id": 106103
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-失落1",
+            "困难"
+          ],
+          "eid": 60032,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6002",
+          "map_id": 106103
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-失落1",
+            "噩梦"
+          ],
+          "eid": 60033,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6002",
+          "map_id": 106103
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-失落1",
+            "专家"
+          ],
+          "eid": 60034,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6002",
+          "map_id": 106103
+        }
+      ]
+    },
+    {
+      "chapter": "战队突袭",
+      "stage": "战队突袭-骑士",
+      "map_ids": [
+        106005
+      ],
+      "evidence": [
+        {
+          "normalization": "Explicit derived short-name alias to the only knight mission in the raid category; not live binary execution evidence"
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-骑士末路",
+            "普通"
+          ],
+          "eid": 60081,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6007",
+          "map_id": 106005
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-骑士末路",
+            "困难"
+          ],
+          "eid": 60082,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6007",
+          "map_id": 106005
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-骑士末路",
+            "噩梦"
+          ],
+          "eid": 60083,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6007",
+          "map_id": 106005
+        },
+        {
+          "selector": [
+            "突袭",
+            "突袭-骑士末路",
+            "专家"
+          ],
+          "eid": 60084,
+          "aid": 1,
+          "channel": "adventure",
+          "key": "6007",
+          "map_id": 106005
+        }
+      ]
+    }
+  ]
+}

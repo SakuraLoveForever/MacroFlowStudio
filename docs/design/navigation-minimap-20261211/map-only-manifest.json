@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-11T06:56:55.239583+00:00",
+  "status": "approved_implemented_headless_verified",
+  "preview_only": true,
+  "source_revision": "3eb63c566d788b11dcb607a1280e6869e2ee49e0",
+  "overlay_logical_size": [
+    240,
+    240
+  ],
+  "preview_pixel_size": [
+    480,
+    480
+  ],
+  "preview_scale": 2,
+  "screen_example": [
+    1920,
+    1080
+  ],
+  "work_area_example": [
+    0,
+    0,
+    1920,
+    1040
+  ],
+  "origin_example": [
+    8,
+    792
+  ],
+  "left_margin": 8,
+  "bottom_margin": 8,
+  "visible_text": [],
+  "extra_cards": [],
+  "map_copies": 1,
+  "visible_layers": [
+    "map",
+    "planned_route",
+    "traversed_route",
+    "position",
+    "gate_markers",
+    "combat_markers"
+  ],
+  "show_only_when": "automatic navigation active and map data available",
+  "pause": "retain last map frame without status text",
+  "hide_when": [
+    "idle",
+    "other task",
+    "loading without map data",
+    "finished",
+    "stopped",
+    "error"
+  ],
+  "focus": "no activation or keyboard focus",
+  "software_ui_started": false,
+  "game_operated": false,
+  "source_hashes": {
+    "src/macroflow/ui/qt/navigation_minimap.py": "bc9f7a15eb55bda9b702daf7bb6e9fe9aa021b9de69ccd43e93c7299e53f482d",
+    "src/macroflow/ui/qt/execution_mini.py": "1d2f35598c6ee3878e67d43918e6d9e03be78c191cb17728a9b39e63169c60c2",
+    "src/macroflow/ui/qt/pages/logs.py": "5210b8564e5e489979c4808a251b917292af0a616475a95cd3bda7503872b3e0",
+    "src/macroflow/execution/navigation_minimap.py": "94ab702711d0122e0490200834d2233cba93c7f57e0794300a3766fe10eacf31"
+  },
+  "previews": {
+    "map-only-preview.png": "2ff2b068d7dd5683e9a704a0e5a7acbc14a7f1b43e7738a6cb41833a5e325b37",
+    "map-only-position.png": "91ad2284ac02102fd26a09ae61a377e0c5c80594976eb6eb165eceb684d376ae"
+  },
+  "supersedes": "preview.png (240x350, with labels/cards; never implemented)",
+  "status_at_render": "pending_user_confirmation",
+  "source_hashes_stage": "pre-implementation blueprint reference",
+  "approval": {
+    "date": "2026-12-11",
+    "request": "确认，按这个蓝图实施，只在自动寻路脚本执行时显示左下角小地图，其他文字和卡片都不要。"
+  },
+  "implementation": {
+    "independent_review": "PASS",
+    "round": 2,
+    "candidate_manifest_sha256": "bb639b76dda8fee893c15b88c27faba266bc29fcada5904dd5fca1cb3977fde7",
+    "report": ".tmp/navigation-minimap-map-only/review2-report.md",
+    "tests": 289,
+    "passed": 261,
+    "gui_skipped": 28,
+    "actual_gui_verified": false,
+    "game_operated": false
+  },
+  "metadata_updated_at": "2026-12-11T07:49:37.586411+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "assistant-selected under explicit autonomous authorization; not runtime GUI evidence",
+  "sources": {
+    "src/macroflow/ui/qt/module_editor.py": "22d4ca210df8161442ad43f5922c5b8bd1965f7cfaf8401e294343e7b2e86769",
+    "src/macroflow/ui/qt/module_branch_editor.py": "a64bceac1592bff21c4a00a8e48ffcb1d5be9d7c32affebc1ef6f47337add249"
+  },
+  "assets": {
+    "action-module.png": {
+      "logical_size": [
+        960,
+        720
+      ],
+      "sha256": "7e52822f5089a63b449e5ab2e5070eca2b25fac2b015c6c9a9586317266b67a4",
+      "text_count": 46,
+      "control_count": 23
+    },
+    "recognition-module.png": {
+      "logical_size": [
+        960,
+        720
+      ],
+      "sha256": "e9d11f18b0145c2b3a538346507218ef4103a8e25e8f789ee7f4f347cf1e7fb2",
+      "text_count": 40,
+      "control_count": 18
+    },
+    "compact-failure.png": {
+      "logical_size": [
+        760,
+        640
+      ],
+      "sha256": "69986218c3db19749a3bc3c7f3bfd4c24082186eede43e5fea4428e4b24e6e7c",
+      "text_count": 29,
+      "control_count": 16
+    }
+  }
+}

@@ -1,0 +1,54 @@
+count=258
+         2085924 function calls (1951283 primitive calls) in 1.192 seconds
+
+   Ordered by: cumulative time
+   List reduced from 368 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.028    0.028    1.193    1.193 library.before.py:207(discover_library)
+     7129    0.008    0.000    0.566    0.000 _local.py:393(is_relative_to)
+     7387    0.027    0.000    0.541    0.000 <frozen _collections_abc>:1037(__contains__)
+     3439    0.004    0.000    0.403    0.000 {built-in method builtins.any}
+     1501    0.001    0.000    0.399    0.000 library.before.py:179(_is_reserved)
+     6441    0.002    0.000    0.397    0.000 library.before.py:180(<genexpr>)
+    71252    0.020    0.000    0.391    0.000 <frozen _collections_abc>:1027(__iter__)
+      257    0.001    0.000    0.379    0.001 storage.py:155(read_python_entry)
+    70658    0.055    0.000    0.371    0.000 _local.py:44(__getitem__)
+      259    0.044    0.000    0.347    0.001 ast.py:34(parse)
+        6    0.000    0.000    0.312    0.052 {built-in method builtins.sorted}
+      267    0.001    0.000    0.304    0.001 library.before.py:197(_local_script_paths)
+      260    0.304    0.001    0.304    0.001 {built-in method builtins.compile}
+      357    0.000    0.000    0.278    0.001 library.before.py:190(_can_scan_local)
+    64412    0.032    0.000    0.250    0.000 _local.py:245(_from_parsed_parts)
+    65129    0.018    0.000    0.187    0.000 _local.py:252(_from_parsed_string)
+    66437    0.039    0.000    0.174    0.000 _abc.py:130(with_segments)
+      258    0.001    0.000    0.143    0.001 script_paths.before.py:13(category)
+    71252    0.034    0.000    0.140    0.000 _local.py:193(__eq__)
+    66819    0.032    0.000    0.111    0.000 _local.py:498(__init__)
+   143100    0.068    0.000    0.105    0.000 _local.py:174(_str_normcase)
+      638    0.001    0.000    0.095    0.000 _local.py:664(resolve)
+      631    0.000    0.000    0.094    0.000 library.before.py:183(_resolve)
+      638    0.003    0.000    0.092    0.000 <frozen ntpath>:702(realpath)
+     1280    0.083    0.000    0.083    0.000 {built-in method nt._getfinalpathname}
+    66819    0.050    0.000    0.079    0.000 _local.py:117(__init__)
+275608/141075    0.041    0.000    0.063    0.000 {built-in method builtins.len}
+    65683    0.022    0.000    0.035    0.000 _local.py:237(_format_parsed_parts)
+   134523    0.022    0.000    0.033    0.000 _local.py:41(__len__)
+      259    0.001    0.000    0.029    0.000 _abc.py:621(read_bytes)
+   294768    0.028    0.000    0.028    0.000 {built-in method builtins.isinstance}
+    66819    0.015    0.000    0.025    0.000 _local.py:505(__new__)
+      6/3    0.000    0.000    0.024    0.008 <frozen importlib._bootstrap>:1349(_find_and_load)
+      6/3    0.000    0.000    0.024    0.008 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+      6/3    0.000    0.000    0.024    0.008 <frozen importlib._bootstrap>:911(_load_unlocked)
+      6/3    0.000    0.000    0.024    0.008 <frozen importlib._bootstrap_external>:1020(exec_module)
+     12/6    0.000    0.000    0.023    0.004 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+      6/3    0.000    0.000    0.023    0.008 {built-in method builtins.exec}
+        1    0.000    0.000    0.023    0.023 storage.py:199(load_script)
+      358    0.000    0.000    0.022    0.000 _local.py:622(walk)
+        1    0.000    0.000    0.021    0.021 text_script.py:1(<module>)
+        1    0.000    0.000    0.020    0.020 ssjj_navigation_maps.py:1(<module>)
+        1    0.001    0.001    0.020    0.020 ssjj_navigation_resources.py:17(navigation_map_choices)
+    67742    0.008    0.000    0.020    0.000 _local.py:227(__str__)
+      358    0.002    0.000    0.020    0.000 <frozen os>:288(walk)
+
+

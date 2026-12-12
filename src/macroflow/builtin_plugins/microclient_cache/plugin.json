@@ -1,0 +1,10 @@
+{
+  "name": "微端缓存清理",
+  "description": "微端退出后自动删除 Microclient_64 页面缓存（保留 Cookie 与 Local Storage）。安装后常驻运行，随软件启动自动恢复。",
+  "type": "script",
+  "entry": "main.py",
+  "resident": {
+    "service": "microclient_cache"
+  },
+  "version": "2026.11.21"
+}

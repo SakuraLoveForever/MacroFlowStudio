@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-05",
+  "status": "pending-user-approval",
+  "head": "30d5e048ae0e6a12338e98d883b9fe61d3077b55",
+  "source_is_dirty_worktree": true,
+  "rendering": "Pillow, no QApplication/QWidget, PNG 2x + original vector SVG",
+  "runtime_screenshot": false,
+  "business_tests_run": false,
+  "license_clearance": false,
+  "sources": [
+    {
+      "path": "src/macroflow/ui/qt/app.py",
+      "sha256": "fbd5446a38e666d9b3b930808b4c534a7e67bb12bd379f2f4c8d56ea9cde2569",
+      "used_for": [
+        "MainWindow默认820x480/最小600x312",
+        "_apply_density的侧栏48/64/176与顶栏40/48/底栏52/64",
+        "_confirm_stop文本和取消默认",
+        "底栏四按钮与运行状态"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/task_workbench.py",
+      "sha256": "e0240533e81462c384252bf05db99a6980e4cf57c84b1b46244fff8ada48c33b",
+      "used_for": [
+        "TaskWorkbench.__init__卡片3:2与界面文本",
+        "refresh_choices空预设新建任务配置/脚本不执行",
+        "refresh_window未绑定窗口与初始化禁用",
+        "update_availability空配置保存禁用"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/theme.py",
+      "sha256": "0c2b7cde46948b1e69894dd724e6ee54946d4590fc803673a195d4f4eb19fba5",
+      "used_for": [
+        "PALETTE调色板",
+        "FONT_FAMILY与CONTROL_HEIGHT24",
+        "StudioPhase空闲样式",
+        "Card圆角9"
+      ]
+    },
+    {
+      "path": "src/macroflow/core/font_scale.py",
+      "sha256": "35101270f1b266d5f2360a4fa9718826c6ada3f4970a35974659c7b3c4589633",
+      "used_for": [
+        "FONT_SCALES 90/95/100/105/110"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/pages/logs.py",
+      "sha256": "2bdfa60933eec0c815d71ff91895ccf6649d92388ae610a56a55be90567c4cc2",
+      "used_for": [
+        "清空确认文本、取消默认、保留磁盘和context历史"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/pages/settings.py",
+      "sha256": "870daa8f8acb844eea2bdbf48c6be4a7569056c52d7d2db63c55830c5c7eae48",
+      "used_for": [
+        "减少动效开关与持久化"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/pages/workflows.py",
+      "sha256": "80a5d57daf015480a733e9d023ec7c5e3912fde2ff35b4436cfddd5afb7ee14a",
+      "used_for": [
+        "steps/globals Pivot与模型不变"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/widgets/reorder_table.py",
+      "sha256": "e4cdfbe4840ec0bcca33f4ae8233a91484eeacbaec8e338570df475fa37adf26",
+      "used_for": [
+        "已有原生ReorderTableView"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/widgets/common.py",
+      "sha256": "a700e1d6f92aca4d96319926db1b77df75d7453c00f92642dfa9300477b3fd04",
+      "used_for": [
+        "已有PrimaryButton等原生帮助函数"
+      ]
+    },
+    {
+      "path": "src/macroflow/ui/qt/widgets/dialog.py",
+      "sha256": "6e8b6e4a10928ca8964eab671954c03e670638853d96a24361ede383461abe2a",
+      "used_for": [
+        "已有原生确认构造与Fluent图标耦合"
+      ]
+    },
+    {
+      "path": "design-system/macro/MASTER.md",
+      "sha256": "679dba6f51fe113fbc101ab55a84b21a715eb699148f5d0259e0a30d8c5c8a17",
+      "used_for": [
+        "既有设计系统优先"
+      ]
+    }
+  ],
+  "known_limits": [
+    "Blueprint geometry is schematic, not solved Qt widget geometry",
+    "Some existing button icons omitted in schematic; no icon removal or replacement is approved",
+    "Native spin arrow rendering not depicted; QSpinBox behavior stays",
+    "Old page blueprints referenced unchanged and explicitly labelled historical",
+    "True visual/interaction equivalence remains pending after implementation"
+  ]
+}

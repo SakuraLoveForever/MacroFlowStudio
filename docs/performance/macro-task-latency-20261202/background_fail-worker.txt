@@ -1,0 +1,33 @@
+         1065 function calls (1021 primitive calls) in 0.002 seconds
+
+   Ordered by: cumulative time
+   List reduced from 206 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.002    0.002 playback.py:576(_save_diagnostic)
+        1    0.000    0.000    0.002    0.002 run_diagnostics.py:94(save)
+        1    0.000    0.000    0.001    0.001 run_diagnostics.py:109(save_execution_failure)
+        1    0.000    0.000    0.001    0.001 storage.py:74(_write_json)
+        1    0.000    0.000    0.000    0.000 _local.py:664(resolve)
+        1    0.000    0.000    0.000    0.000 <frozen ntpath>:702(realpath)
+        4    0.000    0.000    0.000    0.000 {built-in method nt._getfinalpathname}
+        1    0.000    0.000    0.000    0.000 run_diagnostics.py:19(error_details)
+        1    0.000    0.000    0.000    0.000 {built-in method nt.replace}
+        1    0.000    0.000    0.000    0.000 <frozen ntpath>:648(_getfinalpathname_nonstrict)
+        1    0.000    0.000    0.000    0.000 test_task_latency.py:103(job)
+        1    0.000    0.000    0.000    0.000 tempfile.py:321(mkstemp)
+        1    0.000    0.000    0.000    0.000 tempfile.py:243(_mkstemp_inner)
+        1    0.000    0.000    0.000    0.000 traceback.py:65(extract_tb)
+        1    0.000    0.000    0.000    0.000 traceback.py:449(_extract_from_extended_frame_gen)
+        1    0.000    0.000    0.000    0.000 {built-in method nt.open}
+        1    0.000    0.000    0.000    0.000 __init__.py:120(dump)
+       13    0.000    0.000    0.000    0.000 _local.py:227(__str__)
+        1    0.000    0.000    0.000    0.000 _local.py:393(is_relative_to)
+        1    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+        9    0.000    0.000    0.000    0.000 _local.py:289(drive)
+        3    0.000    0.000    0.000    0.000 threading.py:641(wait)
+        1    0.000    0.000    0.000    0.000 _local.py:717(mkdir)
+        7    0.000    0.000    0.000    0.000 _local.py:166(__fspath__)
+        1    0.000    0.000    0.000    0.000 _local.py:740(unlink)
+
+

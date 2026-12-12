@@ -1,0 +1,217 @@
+{
+  "renderer": "Pillow; no Qt or application started",
+  "drawings": [
+    {
+      "file": "dialog-detail.png",
+      "size": [
+        680,
+        680
+      ],
+      "elements_checked": 32,
+      "overlaps": 0
+    },
+    {
+      "file": "overview.png",
+      "size": [
+        640,
+        620
+      ],
+      "elements_checked": 25,
+      "overlaps": 0
+    },
+    {
+      "file": "recognition-image.png",
+      "size": [
+        480,
+        540
+      ],
+      "elements_checked": 20,
+      "overlaps": 0
+    },
+    {
+      "file": "recognition-text.png",
+      "size": [
+        480,
+        540
+      ],
+      "elements_checked": 18,
+      "overlaps": 0
+    },
+    {
+      "file": "simple-form.png",
+      "size": [
+        440,
+        300
+      ],
+      "elements_checked": 10,
+      "overlaps": 0
+    },
+    {
+      "file": "list-picker.png",
+      "size": [
+        640,
+        460
+      ],
+      "elements_checked": 11,
+      "overlaps": 0
+    },
+    {
+      "file": "capture-overlay.png",
+      "size": [
+        600,
+        300
+      ],
+      "elements_checked": 5,
+      "overlaps": 0
+    }
+  ],
+  "html_images_verified": 7,
+  "dialog_classes": [
+    {
+      "class": "ActionDialog",
+      "file": "src/macroflow/ui/qt/action_editor.py",
+      "line": 633
+    },
+    {
+      "class": "AdventureRoomWindow",
+      "file": "src/macroflow/ui/qt/adventure_dialog.py",
+      "line": 53
+    },
+    {
+      "class": "HomelandWindow",
+      "file": "src/macroflow/ui/qt/homeland_dialog.py",
+      "line": 28
+    },
+    {
+      "class": "CoordinateReader",
+      "file": "src/macroflow/ui/qt/inspection.py",
+      "line": 10
+    },
+    {
+      "class": "ModuleEditorDialog",
+      "file": "src/macroflow/ui/qt/module_editor.py",
+      "line": 67
+    },
+    {
+      "class": "ScriptPickDialog",
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "line": 74
+    },
+    {
+      "class": "ModuleReferencesDialog",
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "line": 181
+    },
+    {
+      "class": "ImageInventoryDialog",
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "line": 291
+    },
+    {
+      "class": "PluginSettingsDialog",
+      "file": "src/macroflow/ui/qt/pages/plugins.py",
+      "line": 67
+    },
+    {
+      "class": "ScriptPickerDialog",
+      "file": "src/macroflow/ui/qt/pages/scripts.py",
+      "line": 63
+    },
+    {
+      "class": "ScriptRangeDialog",
+      "file": "src/macroflow/ui/qt/pages/scripts.py",
+      "line": 136
+    },
+    {
+      "class": "ScriptDirectoriesDialog",
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "line": 39
+    },
+    {
+      "class": "HotkeyBindingDialog",
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "line": 102
+    },
+    {
+      "class": "HotkeyScriptsDialog",
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "line": 212
+    },
+    {
+      "class": "ResolutionStyleDialog",
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "line": 303
+    },
+    {
+      "class": "ResolutionStylesDialog",
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "line": 388
+    },
+    {
+      "class": "WorkflowBatchDialog",
+      "file": "src/macroflow/ui/qt/pages/workflows.py",
+      "line": 68
+    },
+    {
+      "class": "ProcessLibraryDialog",
+      "file": "src/macroflow/ui/qt/process_names.py",
+      "line": 31
+    },
+    {
+      "class": "ForegroundProcessesDialog",
+      "file": "src/macroflow/ui/qt/process_names.py",
+      "line": 173
+    },
+    {
+      "class": "RewardsWindow",
+      "file": "src/macroflow/ui/qt/rewards_dialog.py",
+      "line": 53
+    },
+    {
+      "class": "RouteMarkDialog",
+      "file": "src/macroflow/ui/qt/route_editor.py",
+      "line": 70
+    },
+    {
+      "class": "RowListDiagnosticDialog",
+      "file": "src/macroflow/ui/qt/row_diagnostic.py",
+      "line": 111
+    },
+    {
+      "class": "_ScreenMask",
+      "file": "src/macroflow/ui/qt/screen.py",
+      "line": 40
+    },
+    {
+      "class": "WindowPickerDialog",
+      "file": "src/macroflow/ui/qt/screen.py",
+      "line": 237
+    },
+    {
+      "class": "CoordinateFlashDialog",
+      "file": "src/macroflow/ui/qt/screen.py",
+      "line": 306
+    },
+    {
+      "class": "TemplateRegionsDialog",
+      "file": "src/macroflow/ui/qt/template_regions.py",
+      "line": 17
+    },
+    {
+      "class": "TriggerConditionDialog",
+      "file": "src/macroflow/ui/qt/trigger_editor.py",
+      "line": 122
+    },
+    {
+      "class": "WorkflowStepDialog",
+      "file": "src/macroflow/ui/qt/workflow_editor.py",
+      "line": 228
+    }
+  ],
+  "inline_dialogs": [
+    {
+      "file": "src/macroflow/ui/qt/pages/workflows.py",
+      "purpose": "模块库弹窗"
+    }
+  ]
+}

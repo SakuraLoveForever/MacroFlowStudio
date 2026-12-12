@@ -1,0 +1,399 @@
+{
+  "scale": 2,
+  "logical_sizes": {
+    "workbench-820x480": [
+      820,
+      480
+    ],
+    "components-states-1280x900": [
+      1280,
+      900
+    ],
+    "dialogs-820x480": [
+      820,
+      480
+    ]
+  },
+  "text_width_checks": [
+    {
+      "text": "命令  Ctrl+K",
+      "width": 67.5,
+      "available": 120,
+      "pass": true
+    },
+    {
+      "text": "软件设置",
+      "width": 48.0,
+      "available": 80,
+      "pass": true
+    },
+    {
+      "text": "工作台",
+      "width": 36.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "多任务",
+      "width": 36.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "脚本",
+      "width": 24.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "模块",
+      "width": 24.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "插件",
+      "width": 24.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "管理",
+      "width": 24.0,
+      "available": 48,
+      "pass": true
+    },
+    {
+      "text": "日志",
+      "width": 24.0,
+      "available": 52,
+      "pass": true
+    },
+    {
+      "text": "运行",
+      "width": 24.0,
+      "available": 64,
+      "pass": true
+    },
+    {
+      "text": "暂停",
+      "width": 24.0,
+      "available": 64,
+      "pass": true
+    },
+    {
+      "text": "停止 F12",
+      "width": 48.0,
+      "available": 100,
+      "pass": true
+    },
+    {
+      "text": "选择窗口",
+      "width": 48.0,
+      "available": 100,
+      "pass": true
+    },
+    {
+      "text": "窗口置顶",
+      "width": 48.0,
+      "available": 84,
+      "pass": true
+    },
+    {
+      "text": "新建任务配置",
+      "width": 72.0,
+      "available": 231,
+      "pass": true
+    },
+    {
+      "text": "保存预设",
+      "width": 48.0,
+      "available": 80,
+      "pass": true
+    },
+    {
+      "text": "首次 + 循环",
+      "width": 64.0,
+      "available": 327,
+      "pass": true
+    },
+    {
+      "text": "不执行",
+      "width": 36.0,
+      "available": 231,
+      "pass": true
+    },
+    {
+      "text": "查看",
+      "width": 24.0,
+      "available": 80,
+      "pass": true
+    },
+    {
+      "text": "不执行",
+      "width": 36.0,
+      "available": 231,
+      "pass": true
+    },
+    {
+      "text": "查看",
+      "width": 24.0,
+      "available": 80,
+      "pass": true
+    },
+    {
+      "text": "1",
+      "width": 7.0,
+      "available": 51,
+      "pass": true
+    },
+    {
+      "text": "不限时",
+      "width": 36.0,
+      "available": 182,
+      "pass": true
+    },
+    {
+      "text": "尚未启动任务",
+      "width": 72.0,
+      "available": 253,
+      "pass": true
+    },
+    {
+      "text": "事件日志摘要 · 最近 4 条",
+      "width": 132.0,
+      "available": 253,
+      "pass": true
+    },
+    {
+      "text": "查看完整日志",
+      "width": 72.0,
+      "available": 122,
+      "pass": true
+    },
+    {
+      "text": "选择首次或循环脚本后可运行、保存预设。",
+      "width": 190.0,
+      "available": 395,
+      "pass": true
+    },
+    {
+      "text": "初始化",
+      "width": 36.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "多任务",
+      "width": 36.0,
+      "available": 80,
+      "pass": true
+    },
+    {
+      "text": "管理",
+      "width": 24.0,
+      "available": 64,
+      "pass": true
+    },
+    {
+      "text": "插件",
+      "width": 24.0,
+      "available": 64,
+      "pass": true
+    },
+    {
+      "text": "默认",
+      "width": 24.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "悬停",
+      "width": 24.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "按下",
+      "width": 24.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "键盘焦点",
+      "width": 48.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "禁用",
+      "width": 24.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "主要操作",
+      "width": 48.0,
+      "available": 72,
+      "pass": true
+    },
+    {
+      "text": "搜索脚本 / 模块…",
+      "width": 94.0,
+      "available": 254,
+      "pass": true
+    },
+    {
+      "text": "×",
+      "width": 9.0,
+      "available": 16,
+      "pass": true
+    },
+    {
+      "text": "清除后恢复完整结果",
+      "width": 108.0,
+      "available": 260,
+      "pass": true
+    },
+    {
+      "text": "默认客户区 820 × 480；最小 600 × 312",
+      "width": 219.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "< 720：图标侧栏 48，正文单列滚动",
+      "width": 195.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "720–1099：侧栏 64；≥ 1100：侧栏 176",
+      "width": 222.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "字体缩放：90 / 95 / 100 / 105 / 110",
+      "width": 199.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "现有配色、字号、间距、圆角和密度",
+      "width": 192.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "图标轮廓 / 授权未核实前，不静默换图标",
+      "width": 216.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "功能、配置文件和执行引擎不改设计",
+      "width": 192.0,
+      "available": 364,
+      "pass": true
+    },
+    {
+      "text": "日志 / 运行 / 暂停或继续 / 停止 F12",
+      "width": 192.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "按钮按真实执行状态启用；延迟启动照旧",
+      "width": 216.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "F12 直接停止；点击停止按钮先确认",
+      "width": 192.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "空列表、搜索无结果、加载、异常均保留",
+      "width": 216.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "日志追加 / 筛选 / 清空 / 阅读锚点不变",
+      "width": 204.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "脚本独立源码窗口；工作流 .py 只读预览",
+      "width": 216.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "设计稿只用于确认，不充当真实 UI 验收",
+      "width": 211.5,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "此轮不启动软件；后续按项目后台规则验证",
+      "width": 228.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "实际视觉等价最终仍需用户界面确认",
+      "width": 192.0,
+      "available": 370,
+      "pass": true
+    },
+    {
+      "text": "已产生的运行记录仍可在日志中查看。",
+      "width": 221.0,
+      "available": 620,
+      "pass": true
+    },
+    {
+      "text": "停止执行",
+      "width": 48.0,
+      "available": 88,
+      "pass": true
+    },
+    {
+      "text": "取消",
+      "width": 24.0,
+      "available": 88,
+      "pass": true
+    },
+    {
+      "text": "将清空当前窗口显示的日志，磁盘上的完整日志仍可查看。",
+      "width": 338.0,
+      "available": 620,
+      "pass": true
+    },
+    {
+      "text": "清空",
+      "width": 24.0,
+      "available": 88,
+      "pass": true
+    },
+    {
+      "text": "取消",
+      "width": 24.0,
+      "available": 88,
+      "pass": true
+    },
+    {
+      "text": "Enter → 取消（初始焦点）   ·   Esc / 关闭 → 取消   ·   显式确认才执行",
+      "width": 408.5,
+      "available": 660,
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "runtime_ui_verified": false
+}

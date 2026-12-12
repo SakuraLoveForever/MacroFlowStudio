@@ -1,0 +1,451 @@
+{
+  "titan": {
+    "title": "泰坦实验室",
+    "map_id": 62,
+    "race_type": 1002,
+    "source_file": "泰坦实验室（内有备注）.txt",
+    "source_sha256": "1abe585293b48416b03980f8c110e06cdd1b59a7a539e9fa6f4f47dd8e1af02b",
+    "source_opening": "jiacheng.txt",
+    "source_exits": [{"stage": 3, "path_index_above": 18, "near_xy": [3206.08, 6690.82], "distance_below": 8}, {"stage": 4, "path_index_above": 15, "near_xy": [5512.43, 5038.52], "distance_below": 8}, {"stage": 5, "path_index_above": 19, "near_xy": [8548.21, 6477.44], "distance_below": 8}, {"stage": 6, "path_index_above": 17, "near_xy": [12589.25, 4255.04], "distance_below": 8}, {"stage": 7, "path_index_above": 15}],
+    "source_timeouts_ms": {"1": 90000, "2": 15000},
+    "source_e_pulse": {"holds_ms": [50, 50], "between_ms": 50, "cooldown_ms": 150},
+    "phases": [
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [5346.49, 1028.29, 1051.63], "source_line": 15, "source_stage": 1, "source_index": 1, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [5970.45, 968.37, 772.48], "source_line": 16, "source_stage": 1, "source_index": 2, "flag": 0, "grounded": true, "transition": "supported_descent"}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [6489.25, 997.04, 518.23], "source_line": 25, "source_stage": 2, "source_index": 1, "flag": 0, "grounded": true, "transition": "drop"}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [6024.11, 2435.05, 518.23], "source_line": 26, "source_stage": 2, "source_index": 2, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "interact_indices": [4, 8, 18],
+        "wait_ms": 40000,
+        "points": [
+          {"position": [4529.88, 1195.09, 518.23], "source_line": 35, "source_stage": 3, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [3983.79, 1446.52, 518.23], "source_line": 36, "source_stage": 3, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [4009.11, 1979.34, 518.23], "source_line": 37, "source_stage": 3, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [2945.8, 1990.7, 518.23], "source_line": 38, "source_stage": 3, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [3115.88, 3251.88, 518.23], "source_line": 39, "source_stage": 3, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [4330.67, 3253.09, 518.23], "source_line": 40, "source_stage": 3, "source_index": 6, "flag": 0, "grounded": true},
+          {"position": [4315.3, 3900.51, 518.23], "source_line": 41, "source_stage": 3, "source_index": 7, "flag": 0, "grounded": true},
+          {"position": [3854.97, 3810.84, 518.23], "source_line": 42, "source_stage": 3, "source_index": 8, "flag": 0, "grounded": true},
+          {"position": [4309.61, 3829.84, 518.23], "source_line": 43, "source_stage": 3, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [4329.36, 3282.29, 518.23], "source_line": 44, "source_stage": 3, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [3236.41, 3268.76, 518.23], "source_line": 45, "source_stage": 3, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [2579.45, 3235.55, 518.23], "source_line": 46, "source_stage": 3, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [2570.05, 5860.73, 518.23], "source_line": 47, "source_stage": 3, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [3185.38, 5996.25, 518.23], "source_line": 48, "source_stage": 3, "source_index": 14, "flag": 0, "grounded": true},
+          {"position": [3157.35, 5029.38, 518.23], "source_line": 49, "source_stage": 3, "source_index": 15, "flag": 0, "grounded": true},
+          {"position": [4252.83, 5008.92, 1051.63], "source_line": 50, "source_stage": 3, "source_index": 16, "flag": 0, "grounded": true},
+          {"position": [4272.17, 6585.36, 1051.63], "source_line": 51, "source_stage": 3, "source_index": 17, "flag": 0, "grounded": true},
+          {"position": [3206.08, 6690.82, 1051.63], "source_line": 52, "source_stage": 3, "source_index": 18, "flag": 0, "grounded": true},
+          {"position": [4272.17, 6585.36, 1051.63], "source_line": 53, "source_stage": 3, "source_index": 19, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [4261.81, 6781.0, 1051.63], "source_line": 70, "source_stage": 4, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [4092.55, 5010.98, 1051.63], "source_line": 71, "source_stage": 4, "source_index": 2, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [3125.59, 5010.62, 518.23], "source_line": 72, "source_stage": 4, "source_index": 3, "flag": 0, "grounded": true, "transition": "drop"}
+        ]
+      },
+      {
+        "mode": "walk",
+        "interact_indices": [7, 12],
+        "wait_ms": 40000,
+        "points": [
+          {"position": [3166.5, 5904.48, 518.23], "source_line": 73, "source_stage": 4, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [2566.94, 5934.79, 518.23], "source_line": 74, "source_stage": 4, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [2542.37, 7625.13, 518.23], "source_line": 75, "source_stage": 4, "source_index": 6, "flag": 0, "grounded": true},
+          {"position": [5220.1, 7714.45, 518.23], "source_line": 76, "source_stage": 4, "source_index": 7, "flag": 0, "grounded": true},
+          {"position": [5557.8, 7716.89, 518.23], "source_line": 77, "source_stage": 4, "source_index": 8, "flag": 0, "grounded": true},
+          {"position": [5411.68, 6459.26, 518.23], "source_line": 78, "source_stage": 4, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [5532.43, 5338.15, 518.23], "source_line": 79, "source_stage": 4, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [6180.91, 5447.27, 518.23], "source_line": 80, "source_stage": 4, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [6236.21, 6703.02, 1051.63], "source_line": 81, "source_stage": 4, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [6596.31, 6748.7, 1051.63], "source_line": 82, "source_stage": 4, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [6568.09, 5055.47, 1051.63], "source_line": 83, "source_stage": 4, "source_index": 14, "flag": 0, "grounded": true},
+          {"position": [5512.43, 5038.52, 1051.63], "source_line": 84, "source_stage": 4, "source_index": 15, "flag": 0, "grounded": true},
+          {"position": [6568.09, 5055.47, 1051.63], "source_line": 85, "source_stage": 4, "source_index": 16, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "interact_indices": [14, 19],
+        "wait_ms": 40000,
+        "points": [
+          {"position": [6607.81, 5045.16, 1051.63], "source_line": 102, "source_stage": 5, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [6635.77, 6627.17, 1051.63], "source_line": 103, "source_stage": 5, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [6230.19, 6648.6, 1051.63], "source_line": 104, "source_stage": 5, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [6206.18, 6657.98, 1051.63], "source_line": 105, "source_stage": 5, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [6175.19, 5426.46, 518.23], "source_line": 106, "source_stage": 5, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [5601.44, 5457.67, 518.23], "source_line": 107, "source_stage": 5, "source_index": 6, "flag": 0, "grounded": true},
+          {"position": [5402.62, 6405.27, 518.23], "source_line": 108, "source_stage": 5, "source_index": 7, "flag": 0, "grounded": true},
+          {"position": [5424.35, 7703.02, 518.23], "source_line": 109, "source_stage": 5, "source_index": 8, "flag": 0, "grounded": true},
+          {"position": [4926.49, 7696.06, 518.23], "source_line": 110, "source_stage": 5, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [4877.19, 4480.73, 518.23], "source_line": 111, "source_stage": 5, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [7117.28, 4465.44, 518.23], "source_line": 112, "source_stage": 5, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [7191.49, 7565.85, 518.23], "source_line": 113, "source_stage": 5, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [8543.76, 7607.42, 518.23], "source_line": 114, "source_stage": 5, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [8562.02, 6953.28, 518.23], "source_line": 115, "source_stage": 5, "source_index": 14, "flag": 0, "grounded": true},
+          {"position": [7748.74, 6979.85, 518.23], "source_line": 116, "source_stage": 5, "source_index": 15, "flag": 0, "grounded": true},
+          {"position": [7744.65, 3538.64, 518.23], "source_line": 117, "source_stage": 5, "source_index": 16, "flag": 0, "grounded": true},
+          {"position": [8076.6, 3685.02, 518.23], "source_line": 118, "source_stage": 5, "source_index": 17, "flag": 0, "grounded": true},
+          {"position": [8091.02, 5689.61, 950.04], "source_line": 119, "source_stage": 5, "source_index": 18, "flag": 0, "grounded": true},
+          {"position": [8548.21, 6477.44, 950.04], "source_line": 120, "source_stage": 5, "source_index": 19, "flag": 0, "grounded": true},
+          {"position": [8091.02, 5689.61, 950.04], "source_line": 121, "source_stage": 5, "source_index": 20, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "interact_indices": [11, 17],
+        "wait_ms": 50000,
+        "points": [
+          {"position": [8175.8, 5710.91, 950.04], "source_line": 138, "source_stage": 6, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [8121.38, 4472.32, 950.04], "source_line": 139, "source_stage": 6, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [8138.45, 3610.28, 518.23], "source_line": 140, "source_stage": 6, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [7741.16, 3631.84, 518.23], "source_line": 141, "source_stage": 6, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [7749.45, 6972.27, 518.23], "source_line": 142, "source_stage": 6, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [8583.31, 6931.55, 518.23], "source_line": 143, "source_stage": 6, "source_index": 6, "flag": 0, "grounded": true},
+          {"position": [8605.44, 7652.49, 518.23], "source_line": 144, "source_stage": 6, "source_index": 7, "flag": 0, "grounded": true},
+          {"position": [10127.38, 7630.53, 518.23], "source_line": 145, "source_stage": 6, "source_index": 8, "flag": 0, "grounded": true},
+          {"position": [10440.44, 4293.51, 518.23], "source_line": 146, "source_stage": 6, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [12565.35, 4264.59, 518.23], "source_line": 147, "source_stage": 6, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [12732.01, 5332.36, 518.23], "source_line": 148, "source_stage": 6, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [10878.01, 5363.27, 518.23], "source_line": 149, "source_stage": 6, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [10848.08, 7668.52, 518.23], "source_line": 150, "source_stage": 6, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [12747.52, 7687.7, 518.23], "source_line": 151, "source_stage": 6, "source_index": 14, "flag": 0, "grounded": true},
+          {"position": [12781.45, 5785.11, 518.23], "source_line": 152, "source_stage": 6, "source_index": 15, "flag": 0, "grounded": true},
+          {"position": [12190.29, 5844.93, 518.23], "source_line": 153, "source_stage": 6, "source_index": 16, "flag": 0, "grounded": true},
+          {"position": [11879.81, 6280.8, 518.23], "source_line": 154, "source_stage": 6, "source_index": 17, "flag": 0, "grounded": true},
+          {"position": [12190.29, 5844.93, 518.23], "source_line": 155, "source_stage": 6, "source_index": 18, "flag": 0, "grounded": true},
+          {"position": [12425.79, 5801.02, 518.23], "source_line": 156, "source_stage": 6, "source_index": 19, "flag": 0, "grounded": true},
+          {"position": [12800.1, 5728.29, 518.23], "source_line": 157, "source_stage": 6, "source_index": 20, "flag": 0, "grounded": true},
+          {"position": [12785.71, 7605.39, 518.23], "source_line": 158, "source_stage": 6, "source_index": 21, "flag": 0, "grounded": true},
+          {"position": [10829.46, 7704.95, 518.23], "source_line": 159, "source_stage": 6, "source_index": 22, "flag": 0, "grounded": true},
+          {"position": [10776.73, 5352.13, 518.23], "source_line": 160, "source_stage": 6, "source_index": 23, "flag": 0, "grounded": true},
+          {"position": [12581.08, 5347.07, 518.23], "source_line": 161, "source_stage": 6, "source_index": 24, "flag": 0, "grounded": true},
+          {"position": [12589.25, 4255.04, 518.23], "source_line": 162, "source_stage": 6, "source_index": 25, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "interact_indices": [6, 15],
+        "points": [
+          {"position": [10293.32, 4267.59, 518.23], "source_line": 179, "source_stage": 7, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [10262.06, 3746.03, 518.23], "source_line": 180, "source_stage": 7, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [11314.13, 3705.68, 518.23], "source_line": 181, "source_stage": 7, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [11309.51, 1968.06, 518.23], "source_line": 182, "source_stage": 7, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [10451.38, 1979.13, 518.23], "source_line": 183, "source_stage": 7, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [9564.72, 2766.95, 518.23], "source_line": 184, "source_stage": 7, "source_index": 6, "flag": 0, "grounded": true},
+          {"position": [10315.86, 2468.93, 518.23], "source_line": 185, "source_stage": 7, "source_index": 7, "flag": 0, "grounded": true},
+          {"position": [10316.12, 1941.32, 518.23], "source_line": 186, "source_stage": 7, "source_index": 8, "flag": 0, "grounded": true},
+          {"position": [8701.94, 1916.55, 1051.63], "source_line": 187, "source_stage": 7, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [8736.89, 3128.08, 1051.63], "source_line": 188, "source_stage": 7, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [10351.84, 3142.12, 1051.63], "source_line": 189, "source_stage": 7, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [10699.29, 2536.61, 1051.63], "source_line": 190, "source_stage": 7, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [10700.01, 2004.7, 1051.63], "source_line": 191, "source_stage": 7, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [11246.41, 1972.95, 1051.63], "source_line": 192, "source_stage": 7, "source_index": 14, "flag": 0, "grounded": true},
+          {"position": [11226.34, 2627.92, 1051.63], "source_line": 193, "source_stage": 7, "source_index": 15, "flag": 0, "grounded": true},
+          {"position": [11246.41, 1972.95, 1051.63], "source_line": 194, "source_stage": 7, "source_index": 16, "flag": 0, "grounded": true}
+        ]
+      }
+    ]
+  },
+  "jueming": {
+    "title": "绝命突袭",
+    "map_id": 83,
+    "race_type": 1003,
+    "source_file": "绝命突袭（内有备注）.txt",
+    "source_sha256": "acfd16add44ed0ec27a442be0dec440bbd48acce1f19f4eb77419453c18d0773",
+    "source_opening": "jiacheng.txt",
+    "source_exits": [{"stage": 1, "near_xy": [16871.9, 20809.07], "distance_below": 8}],
+    "phases": [
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [7472.01, 522.29, 6012.26], "source_line": 15, "source_stage": 1, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [6646.49, 473.56, 6012.26], "source_line": 16, "source_stage": 1, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [5887.81, 566.49, 5847.41], "source_line": 17, "source_stage": 1, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [5553.26, 719.91, 5745.55], "source_line": 18, "source_stage": 1, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [6055.1, 1939.0, 5527.12], "source_line": 19, "source_stage": 1, "source_index": 5, "flag": 0, "grounded": true},
+          {"position": [6797.52, 4589.91, 5519.5], "source_line": 20, "source_stage": 1, "source_index": 6, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [6797.52, 4589.91, 5519.5], "source_line": 21, "source_stage": 1, "source_index": 7, "flag": 6, "grounded": true},
+          {"position": [6800.38, 6033.12, 5519.5], "source_line": 22, "source_stage": 1, "source_index": 8, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [6807.22, 7895.81, 5519.5], "source_line": 23, "source_stage": 1, "source_index": 9, "flag": 0, "grounded": true},
+          {"position": [6811.36, 9866.85, 5519.5], "source_line": 24, "source_stage": 1, "source_index": 10, "flag": 0, "grounded": true},
+          {"position": [4700.43, 9924.56, 5519.5], "source_line": 25, "source_stage": 1, "source_index": 11, "flag": 0, "grounded": true},
+          {"position": [2676.62, 9917.49, 5519.5], "source_line": 26, "source_stage": 1, "source_index": 12, "flag": 0, "grounded": true},
+          {"position": [1711.26, 9920.77, 5519.5], "source_line": 27, "source_stage": 1, "source_index": 13, "flag": 0, "grounded": true},
+          {"position": [1235.75, 12070.91, 5519.5], "source_line": 28, "source_stage": 1, "source_index": 14, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [1235.75, 12070.91, 5519.5], "source_line": 29, "source_stage": 1, "source_index": 15, "flag": 6, "grounded": true},
+          {"position": [1276.78, 13262.96, 5519.5], "source_line": 30, "source_stage": 1, "source_index": 16, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [1296.2, 14896.48, 5519.5], "source_line": 31, "source_stage": 1, "source_index": 17, "flag": 0, "grounded": true},
+          {"position": [2276.86, 15013.89, 5519.5], "source_line": 32, "source_stage": 1, "source_index": 18, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [2661.43, 15735.93, 5519.5], "source_line": 33, "source_stage": 1, "source_index": 19, "flag": 0, "grounded": true},
+          {"position": [3547.68, 15238.55, 5519.5], "source_line": 34, "source_stage": 1, "source_index": 20, "flag": 0, "grounded": true},
+          {"position": [4265.67, 15734.62, 5519.5], "source_line": 35, "source_stage": 1, "source_index": 21, "flag": 0, "grounded": true},
+          {"position": [4965.69, 15278.2, 5519.5], "source_line": 36, "source_stage": 1, "source_index": 22, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [5870.24, 14693.93, 5519.5], "source_line": 37, "source_stage": 1, "source_index": 23, "flag": 0, "grounded": true},
+          {"position": [5804.45, 12407.08, 5519.5], "source_line": 38, "source_stage": 1, "source_index": 24, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [5804.45, 12407.08, 5519.5], "source_line": 39, "source_stage": 1, "source_index": 25, "flag": 6, "grounded": true},
+          {"position": [5669.02, 11999.26, 5519.5], "source_line": 40, "source_stage": 1, "source_index": 26, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [7385.0, 11942.87, 5519.5], "source_line": 41, "source_stage": 1, "source_index": 27, "flag": 0, "grounded": true},
+          {"position": [9647.54, 11945.87, 5519.5], "source_line": 42, "source_stage": 1, "source_index": 28, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [10800.29, 11955.14, 4818.45], "source_line": 43, "source_stage": 1, "source_index": 29, "flag": 0, "grounded": true, "transition": "planned_drop"}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [11821.58, 11949.47, 4056.45], "source_line": 44, "source_stage": 1, "source_index": 30, "flag": 0, "grounded": true, "transition": "drop"}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [14955.91, 11956.45, 4056.45], "source_line": 45, "source_stage": 1, "source_index": 31, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [14955.91, 11956.45, 4056.45], "source_line": 46, "source_stage": 1, "source_index": 32, "flag": 6, "grounded": true},
+          {"position": [15863.31, 11941.74, 4056.45], "source_line": 47, "source_stage": 1, "source_index": 33, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [16864.8, 11972.08, 4056.45], "source_line": 48, "source_stage": 1, "source_index": 34, "flag": 0, "grounded": true},
+          {"position": [16877.31, 14124.59, 4056.45], "source_line": 49, "source_stage": 1, "source_index": 35, "flag": 0, "grounded": true},
+          {"position": [16873.02, 16680.2, 4056.45], "source_line": 50, "source_stage": 1, "source_index": 36, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "wait_ms": 20000,
+        "fire": {"position": [18330.91, 20580.75, 4056.45], "duration_ms": 3000, "required_origin": [16871.9, 20809.07, 4056.45]},
+        "points": [
+          {"position": [16867.18, 18852.49, 4056.45], "source_line": 51, "source_stage": 1, "source_index": 37, "flag": 0, "grounded": true},
+          {"position": [16871.9, 20809.07, 4056.45], "source_line": 52, "source_stage": 1, "source_index": 38, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [19648.78, 20624.47, 4056.45], "source_line": 65, "source_stage": 2, "source_index": 1, "flag": 0, "grounded": true, "transition": "post_shot_gate"}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [20031.07, 14816.93, 1056.72], "source_line": 66, "source_stage": 2, "source_index": 2, "flag": 0, "grounded": true, "transition": "planned_drop"}
+        ]
+      }
+    ]
+  },
+  "lost_city": {
+    "title": "失落之城",
+    "map_id": 100,
+    "race_type": 1004,
+    "source_file": "失落之城（内有备注）.txt",
+    "source_sha256": "5fcc0caaa154ec95c774a53b6421550f68dac0e9429e6520d519cd52f1c8e726",
+    "source_opening": "jiacheng.txt",
+    "source_exits": [{"stage": 1, "jump_window": [14, 18], "path_index_above": 18}],
+    "source_double_jump": {"holds_ms": [22, 50], "between_ms": 50, "cooldown_ms": 600},
+    "phases": [
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [4462.43, 25924.82, 5054.04], "source_line": 15, "source_stage": 1, "source_index": 1, "flag": 0, "grounded": true},
+          {"position": [5828.86, 25924.82, 5054.04], "source_line": 16, "source_stage": 1, "source_index": 2, "flag": 0, "grounded": true},
+          {"position": [5828.86, 24456.7, 5528.38], "source_line": 17, "source_stage": 1, "source_index": 3, "flag": 0, "grounded": true},
+          {"position": [8170.91, 25475.92, 5547.44], "source_line": 18, "source_stage": 1, "source_index": 4, "flag": 0, "grounded": true},
+          {"position": [9535.22, 25280.88, 5528.38], "source_line": 19, "source_stage": 1, "source_index": 5, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [9535.22, 25965.39, 5528.38], "source_line": 20, "source_stage": 1, "source_index": 6, "flag": 0, "grounded": true, "transition": "short_gap"}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [9942.05, 25965.39, 5571.01], "source_line": 21, "source_stage": 1, "source_index": 7, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [11562.15, 25965.39, 6493.58], "source_line": 22, "source_stage": 1, "source_index": 8, "flag": 0, "grounded": true, "transition": "launch_pad", "transition_entry": [10134, 25968, 5605]}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [13804.91, 25965.39, 6493.58], "source_line": 23, "source_stage": 1, "source_index": 9, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "jump_indices": [5, 6, 7, 8, 9],
+        "points": [
+          {"position": [13804.91, 25965.39, 6493.58], "source_line": 24, "source_stage": 1, "source_index": 10, "flag": 6, "grounded": true},
+          {"position": [15395.59, 25934.53, 6134.81], "source_line": 25, "source_stage": 1, "source_index": 11, "flag": 0, "grounded": true, "transition": "drop"},
+          {"position": [18096.85, 25947.81, 6127.22], "source_line": 26, "source_stage": 1, "source_index": 12, "flag": 0, "grounded": true, "transition": "short_gap"},
+          {"position": [22872.91, 25971.65, 6128.13], "source_line": 27, "source_stage": 1, "source_index": 13, "flag": 0, "grounded": true, "standing_z": 6142.99, "transition": "short_gap"},
+          {"position": [22872.91, 25971.65, 6128.13], "source_line": 28, "source_stage": 1, "source_index": 14, "flag": 6, "grounded": true, "standing_z": 6142.99},
+          {"position": [22928.53, 26008.95, 6238.95], "source_line": 29, "source_stage": 1, "source_index": 15, "flag": 0, "grounded": true, "standing_z": 6238.88},
+          {"position": [23065.05, 26068.66, 6330.44], "source_line": 30, "source_stage": 1, "source_index": 16, "flag": 0, "grounded": true, "standing_z": 6330.44},
+          {"position": [23072.73, 26272.45, 6425.01], "source_line": 31, "source_stage": 1, "source_index": 17, "flag": 0, "grounded": true, "standing_z": 6420.95},
+          {"position": [23500.73, 26272.45, 6425.01], "source_line": 32, "source_stage": 1, "source_index": 18, "flag": 0, "grounded": true, "standing_z": 6423.25}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [26758.44, 25454.87, 4673.68], "source_line": 33, "source_stage": 1, "source_index": 19, "flag": 0, "grounded": true, "transition": "planned_drop"}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [26174.58, 26694.52, 4693.36], "source_line": 34, "source_stage": 1, "source_index": 20, "flag": 0, "grounded": false},
+          {"position": [25550.46, 26683.36, 4693.36], "source_line": 35, "source_stage": 1, "source_index": 21, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [25533.55, 28125.25, 5400.12], "source_line": 36, "source_stage": 1, "source_index": 22, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [25376.42, 28122.46, 5400.12], "source_line": 37, "source_stage": 1, "source_index": 23, "flag": 0, "grounded": true},
+          {"position": [25384.53, 26122.7, 5400.12], "source_line": 38, "source_stage": 1, "source_index": 24, "flag": 0, "grounded": true},
+          {"position": [27158.59, 25113.95, 4673.68], "source_line": 39, "source_stage": 1, "source_index": 25, "flag": 0, "grounded": true, "transition": "drop"},
+          {"position": [27087.02, 23461.08, 4673.68], "source_line": 40, "source_stage": 1, "source_index": 26, "flag": 6, "grounded": true},
+          {"position": [27066.22, 22485.91, 4676.67], "source_line": 41, "source_stage": 1, "source_index": 27, "flag": 0, "grounded": true},
+          {"position": [27025.94, 20074.38, 5107.38], "source_line": 42, "source_stage": 1, "source_index": 28, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [25426.44, 19751.93, 5301.58], "source_line": 43, "source_stage": 1, "source_index": 29, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [23814.59, 19711.4, 5531.56], "source_line": 44, "source_stage": 1, "source_index": 30, "flag": 0, "grounded": true},
+          {"position": [23804.85, 17288.26, 5718.22], "source_line": 45, "source_stage": 1, "source_index": 31, "flag": 0, "grounded": true},
+          {"position": [23791.16, 15083.13, 6191.93], "source_line": 46, "source_stage": 1, "source_index": 32, "flag": 0, "grounded": true},
+          {"position": [23780.26, 12903.55, 6648.46], "source_line": 47, "source_stage": 1, "source_index": 33, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [23767.16, 11626.16, 6804.74], "source_line": 48, "source_stage": 1, "source_index": 34, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [25845.25, 11579.57, 7109.54], "source_line": 49, "source_stage": 1, "source_index": 35, "flag": 0, "grounded": false},
+          {"position": [27986.18, 11590.4, 7558.25], "source_line": 50, "source_stage": 1, "source_index": 36, "flag": 0, "grounded": true, "transition": "short_gap"}
+        ]
+      },
+      {
+        "mode": "walk",
+        "points": [
+          {"position": [29879.68, 11598.29, 7964.46], "source_line": 51, "source_stage": 1, "source_index": 37, "flag": 0, "grounded": true},
+          {"position": [31003.91, 11590.91, 8084.26], "source_line": 52, "source_stage": 1, "source_index": 38, "flag": 0, "grounded": true}
+        ]
+      },
+      {
+        "mode": "authored",
+        "points": [
+          {"position": [31003.91, 11590.91, 8084.26], "source_line": 53, "source_stage": 1, "source_index": 39, "flag": 6, "grounded": true},
+          {"position": [32915.22, 11640.35, 8117.67], "source_line": 54, "source_stage": 1, "source_index": 40, "flag": 0, "grounded": false},
+          {"position": [38682.79, 11641.59, 8113.47], "source_line": 55, "source_stage": 1, "source_index": 41, "flag": 0, "grounded": true, "transition": "launch_pad", "transition_entry": [33157, 11638, 8163]}
+        ]
+      }
+    ]
+  }
+}

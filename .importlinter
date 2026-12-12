@@ -1,0 +1,133 @@
+[importlinter]
+root_package = macroflow
+include_external_packages = True
+
+[importlinter:contract:core-definitions]
+name = Core definitions stay independent of execution and presentation
+type = forbidden
+source_modules =
+    macroflow.core.models
+    macroflow.core.resolution
+forbidden_modules =
+    macroflow.execution
+    macroflow.input
+    macroflow.services
+    macroflow.ui
+
+[importlinter:contract:workflow-event-state]
+name = Workflow event state stays pure and headless
+type = forbidden
+source_modules =
+    macroflow.ui.qt.workflow_run_state
+forbidden_modules =
+    macroflow.execution
+    macroflow.input
+    macroflow.services
+    PySide6
+    tkinter
+
+[importlinter:contract:domain-definitions]
+name = Domain definitions stay independent of storage and runtime
+type = forbidden
+source_modules =
+    macroflow.core.action_catalog
+    macroflow.core.action_parameters
+    macroflow.core.action_migration
+    macroflow.core.module_schema
+    macroflow.core.library_model
+    macroflow.core.text_script
+    macroflow.core.workflow_plugins
+    macroflow.core.python_workflow_build
+forbidden_modules =
+    macroflow.core.storage
+    macroflow.services
+    macroflow.execution
+    macroflow.input
+    macroflow.ui
+    PySide6
+    tkinter
+
+[importlinter:contract:core-service-direction]
+name = Core does not directly import application services
+type = forbidden
+source_modules =
+    macroflow.core
+forbidden_modules =
+    macroflow.services
+allow_indirect_imports = True
+
+[importlinter:contract:headless-application]
+name = Core and services do not directly import presentation
+type = forbidden
+source_modules =
+    macroflow.core
+    macroflow.services
+forbidden_modules =
+    macroflow.ui
+    PySide6
+    tkinter
+allow_indirect_imports = True
+
+[importlinter:contract:input-adapter]
+name = Input adapters stay independent of application orchestration
+type = forbidden
+source_modules =
+    macroflow.input
+forbidden_modules =
+    macroflow.core.storage
+    macroflow.services
+    macroflow.execution
+    macroflow.ui
+    PySide6
+    tkinter
+
+[importlinter:contract:library-responsibility]
+name = Library discovery does not directly import execution or preview services
+type = forbidden
+source_modules =
+    macroflow.services.library
+    macroflow.script_metadata
+forbidden_modules =
+    macroflow.services.execution_preview
+    macroflow.script_source
+    macroflow.script_sidecar
+    macroflow.services.actions
+    macroflow.services.workflow
+    macroflow.execution
+    macroflow.input
+    macroflow.ui
+allow_indirect_imports = True
+
+[importlinter:contract:document-presentation-boundary]
+name = Core and document codecs stay independent of presentation and workflow orchestration
+type = forbidden
+source_modules =
+    macroflow.core
+    macroflow.script_code
+    macroflow.script_files
+    macroflow.script_literals
+    macroflow.script_metadata
+    macroflow.script_render
+    macroflow.script_sidecar
+    macroflow.script_source
+    macroflow.workflow_code
+    macroflow.workflow_preview
+forbidden_modules =
+    macroflow.ui
+    macroflow.services.workflow
+    PySide6
+    tkinter
+
+[importlinter:contract:script-path-classification]
+name = Script path classification stays independent of storage and presentation
+type = forbidden
+source_modules =
+    macroflow.core.script_paths
+forbidden_modules =
+    macroflow.core.storage
+    macroflow.execution
+    macroflow.input
+    macroflow.services
+    macroflow.ui
+    PySide6
+    tkinter

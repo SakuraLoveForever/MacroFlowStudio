@@ -1,0 +1,41 @@
+{
+  "aim_dialog": {
+    "width": 560,
+    "note": "动作编辑器客户区，高度随可见字段自适应",
+    "fields": [
+      "开火方式",
+      "瞄准位置",
+      "按住时长 (ms)",
+      "间隔 (ms)",
+      "自动使用武器 E 技能",
+      "额外延迟 (ms)"
+    ]
+  },
+  "action_menu": {
+    "groups": [
+      "键鼠输入",
+      "识别与检测",
+      "流程与等待",
+      "脚本与插件",
+      "录制与跑图",
+      "战斗与自瞄",
+      "窗口与系统"
+    ],
+    "merged": [
+      "ssjj_mojin_aim_start",
+      "ssjj_mojin_aim_stop",
+      "ssjj_challenge_aim",
+      "close_process"
+    ]
+  },
+  "images": [
+    {
+      "file": "aim-dialog-wide.png",
+      "caption": "加宽后的自瞄对话框（560 px）"
+    },
+    {
+      "file": "action-menu-grouping.png",
+      "caption": "整理后的添加动作菜单（7 组）"
+    }
+  ]
+}

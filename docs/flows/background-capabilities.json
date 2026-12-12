@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "后台黑科技：读取、寻路与任务联动",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "执行逻辑"
+        },
+        "security": {
+          "label": "检测与控制"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "sense",
+      "label": "接入与读取"
+    },
+    {
+      "id": "decide",
+      "label": "判断与规划"
+    },
+    {
+      "id": "act",
+      "label": "执行与反馈"
+    },
+    {
+      "id": "link",
+      "label": "任务与控制"
+    }
+  ],
+  "mainPath": [
+    "runtime",
+    "read",
+    "select",
+    "plan",
+    "action",
+    "feedback"
+  ],
+  "nodes": [
+    {
+      "id": "runtime",
+      "lane": "sense",
+      "col": 0,
+      "type": "external",
+      "label": "接入受支持对局",
+      "sublabel": "本机读取插件 + 已登录客户端",
+      "width": 148
+    },
+    {
+      "id": "read",
+      "lane": "sense",
+      "col": 1,
+      "type": "backend",
+      "label": "读取实时信息",
+      "sublabel": "本人 / 怪物 / 队友状态",
+      "width": 148
+    },
+    {
+      "id": "select",
+      "lane": "decide",
+      "col": 2,
+      "type": "backend",
+      "label": "选择目标与动作",
+      "sublabel": "目标类别、位置与任务条件",
+      "width": 148
+    },
+    {
+      "id": "plan",
+      "lane": "decide",
+      "col": 3,
+      "type": "backend",
+      "label": "规划可走路线",
+      "sublabel": "路网 / NavMesh · Dijkstra / A*",
+      "width": 148
+    },
+    {
+      "id": "action",
+      "lane": "act",
+      "col": 4,
+      "type": "backend",
+      "label": "执行后台能力",
+      "sublabel": "寻路 / 跟随 / 自瞄战斗",
+      "width": 148
+    },
+    {
+      "id": "feedback",
+      "lane": "act",
+      "col": 5,
+      "type": "security",
+      "label": "检查实时反馈",
+      "sublabel": "到站 / 偏离 / 对局状态",
+      "width": 148
+    },
+    {
+      "id": "tasks",
+      "lane": "link",
+      "col": 4,
+      "type": "messagebus",
+      "label": "联动专用任务",
+      "sublabel": "选服进房 / 冒险 / 仓库",
+      "width": 148
+    },
+    {
+      "id": "control",
+      "lane": "link",
+      "col": 5,
+      "type": "frontend",
+      "label": "统一运行管理",
+      "sublabel": "暂停 / 停止 / 日志诊断",
+      "width": 148
+    }
+  ],
+  "edges": [
+    {
+      "from": "runtime",
+      "to": "read",
+      "role": "main"
+    },
+    {
+      "from": "read",
+      "to": "select",
+      "role": "main"
+    },
+    {
+      "from": "select",
+      "to": "plan",
+      "role": "main",
+      "label": "地图目标"
+    },
+    {
+      "from": "plan",
+      "to": "action",
+      "role": "main"
+    },
+    {
+      "from": "action",
+      "to": "feedback",
+      "role": "main"
+    },
+    {
+      "from": "action",
+      "to": "tasks",
+      "role": "branch",
+      "label": "任务编排"
+    },
+    {
+      "from": "tasks",
+      "to": "control",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "运行条件",
+      "items": [
+        "读取实现来自另行配置的本机插件，不是主程序内置万能读取器。",
+        "导航需要匹配地图资源与查询工具，不承诺任意客户端或地图。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "状态驱动，不是固定回放",
+      "items": [
+        "怪物信息用于选敌，队友移动可触发跟随重规划。",
+        "头部点为估算；发出动作、收到结算和确认胜利各不相同。"
+      ]
+    }
+  ]
+}

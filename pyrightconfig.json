@@ -1,0 +1,4 @@
+{
+    "extraPaths": ["src", ".deps"],
+    "exclude": ["dist"]
+}

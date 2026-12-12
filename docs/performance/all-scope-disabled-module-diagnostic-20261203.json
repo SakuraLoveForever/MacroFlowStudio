@@ -1,0 +1,113 @@
+{
+  "status": "implementation_candidate_pending_independent_review",
+  "baseline_head": "38ed4b1f8f36748ab73d5b1fc42fdc3bd122b7fd",
+  "product_files": [
+    "src/macroflow/core/modules.py",
+    "src/macroflow/execution/player/image.py",
+    "src/macroflow/ui/qt/pages/modules.py",
+    "src/macroflow/ui/app/scripts.py"
+  ],
+  "test_files": [
+    "tests/test_script_editing.py",
+    "tests/test_module_diagnostic_scope.py"
+  ],
+  "scope": {
+    "exact_selected_action_key": true,
+    "runtime_root_depth": 0,
+    "recognition_and_nested_disabled_still_rejected": true,
+    "ordinary_and_automatic_execution_strict": true,
+    "live_reference_preserved": true,
+    "context_token_reset": true,
+    "new_instance_state": false,
+    "serializable_permission_flag": false,
+    "registry_enabled_mutation": false,
+    "new_dependencies": [],
+    "playback_or_general_worker_signature_changes": false,
+    "ui_layout_changes": false
+  },
+  "reuse": {
+    "official_url": "https://docs.python.org/3.13/library/contextvars.html",
+    "implementation_agent": "Installed official CPython3.13 set/reset documentation checked before product edits",
+    "coordinator": "Official web documentation checked separately during implementation",
+    "existing_hook": "PlaybackService.play_actions guard_scope inside its worker job"
+  },
+  "verification": {
+    "tdd_red": {
+      "tests": 2,
+      "errors": 2,
+      "seconds": 0.017,
+      "exit": 1
+    },
+    "true_before_replay": {
+      "tests": 2,
+      "errors": 2,
+      "seconds": 0.457,
+      "exit": 1,
+      "cause": "ValueError: 模块已禁用：动作甲",
+      "log": ".tmp/test-logs/disabled-module-actual-before-replay-frozen.log"
+    },
+    "invalid_before_replay_retained": {
+      "tests": 2,
+      "errors": 2,
+      "cause": "raw-CRLF text dedent IndentationError",
+      "semantic_credit": false
+    },
+    "original_special_fixture_red": {
+      "tests": 3,
+      "errors": 1,
+      "cause": "missing current module schema; original source and assertion preserved"
+    },
+    "focused": {
+      "tests": 20,
+      "seconds": 0.639,
+      "exit": 0,
+      "log": ".tmp/test-logs/disabled-module-focused-frozen.log"
+    },
+    "related": {
+      "tests": 439,
+      "skips": 15,
+      "runner_seconds": 13.52,
+      "stage_seconds": 15.164,
+      "exit": 0
+    },
+    "imports": {
+      "kept": 3,
+      "broken": 0,
+      "exit": 0
+    },
+    "tool_compile_exit": 0,
+    "scope_sensitivity": {
+      "probes": 9,
+      "seconds": 0.421,
+      "exit": 0,
+      "log": ".tmp/test-logs/disabled-module-scope-sensitivity-final.log"
+    },
+    "explicit_compile_exit": 0,
+    "scoped_diff_exit": 0,
+    "new_file_whitespace_exit": 0,
+    "guard_violations": 0,
+    "external_boundary_attempts_in_new_tests": 0,
+    "related_report": ".tmp/test-logs/dev-check-related-1796311158689176500.json"
+  },
+  "generated_properties": [
+    {
+      "domain": "nested keys a/b/甲, lists1..12, success/error/stop",
+      "max_examples": 24,
+      "explicit_examples": 1
+    },
+    {
+      "domain": "four selected action categories, delay0..80",
+      "max_examples": 16
+    }
+  ],
+  "not_run": [
+    "full suite",
+    "GUI/live platform",
+    "native discovery/input/game/network",
+    "installation",
+    "build/pack",
+    "commit/push"
+  ],
+  "freeze": ".tmp/all-scope/disabled-module-diagnosis/implementation/freeze.json",
+  "source_provenance": ".tmp/all-scope/disabled-module-diagnosis/implementation/source-provenance.json"
+}

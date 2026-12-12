@@ -1,0 +1,33 @@
+         1688 function calls (1630 primitive calls) in 0.004 seconds
+
+   Ordered by: cumulative time
+   List reduced from 304 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.004    0.004 test_task_latency.py:83(probe)
+        1    0.000    0.000    0.002    0.002 playback.py:549(wait)
+      4/1    0.000    0.000    0.002    0.002 threading.py:641(wait)
+      3/1    0.000    0.000    0.002    0.002 threading.py:327(wait)
+    22/10    0.000    0.000    0.002    0.000 {method 'acquire' of '_thread.lock' objects}
+        1    0.000    0.000    0.002    0.002 threading.py:998(_bootstrap)
+        1    0.000    0.000    0.002    0.002 threading.py:1025(_bootstrap_inner)
+        1    0.000    0.000    0.002    0.002 threading.py:981(run)
+        1    0.000    0.000    0.002    0.002 playback.py:632(_run_job)
+        1    0.000    0.000    0.002    0.002 playback.py:576(_save_diagnostic)
+        1    0.000    0.000    0.002    0.002 run_diagnostics.py:94(save)
+        1    0.000    0.000    0.002    0.002 run_diagnostics.py:109(save_execution_failure)
+        1    0.000    0.000    0.001    0.001 storage.py:74(_write_json)
+        2    0.000    0.000    0.001    0.000 _local.py:539(read_text)
+        2    0.000    0.000    0.001    0.000 _abc.py:628(read_text)
+        3    0.001    0.000    0.001    0.000 {built-in method _io.open}
+        1    0.000    0.000    0.001    0.001 _local.py:664(resolve)
+        2    0.000    0.000    0.001    0.000 _local.py:529(open)
+        1    0.000    0.000    0.001    0.001 <frozen ntpath>:702(realpath)
+        6    0.000    0.000    0.000    0.000 {built-in method nt._getfinalpathname}
+        1    0.000    0.000    0.000    0.000 <frozen ntpath>:648(_getfinalpathname_nonstrict)
+        1    0.000    0.000    0.000    0.000 run_diagnostics.py:19(error_details)
+      3/1    0.000    0.000    0.000    0.000 _local.py:717(mkdir)
+        1    0.000    0.000    0.000    0.000 {built-in method nt.replace}
+        3    0.000    0.000    0.000    0.000 {built-in method nt.mkdir}
+
+

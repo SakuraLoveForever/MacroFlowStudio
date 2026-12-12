@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-11T04:50:22.299226+00:00",
+  "status": "superseded_unimplemented",
+  "preview_only": true,
+  "software_ui_started": false,
+  "game_operated": false,
+  "screen_example": [
+    1920,
+    1080
+  ],
+  "work_area_example": [
+    0,
+    0,
+    1920,
+    1040
+  ],
+  "overlay_logical_size": [
+    240,
+    350
+  ],
+  "left_margin": 8,
+  "bottom_margin": 8,
+  "source_hashes": {
+    "src/macroflow/ui/qt/pages/logs.py": "5210b8564e5e489979c4808a251b917292af0a616475a95cd3bda7503872b3e0",
+    "src/macroflow/ui/qt/execution_mini.py": "1d2f35598c6ee3878e67d43918e6d9e03be78c191cb17728a9b39e63169c60c2",
+    "src/macroflow/ui/qt/navigation_minimap.py": "bc9f7a15eb55bda9b702daf7bb6e9fe9aa021b9de69ccd43e93c7299e53f482d",
+    "src/macroflow/execution/navigation_minimap.py": "94ab702711d0122e0490200834d2233cba93c7f57e0794300a3766fe10eacf31"
+  },
+  "image_sha256": "c8bfeeb1a411d225ef16ef0a5e77e633c1a84d76d3ab7d563437e76130e6afa9",
+  "status_at_render": "pending_user_confirmation",
+  "superseded_by": "map-only-manifest.json"
+}

@@ -1,0 +1,43 @@
+         65039 function calls in 0.211 seconds
+
+   Ordered by: cumulative time
+   List reduced from 58 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.211    0.211 E:\dev\my_projects\Vibe Coding\Macro\.tmp\macro-log-writer\test_diagnosis.py:53(work)
+     1000    0.005    0.000    0.210    0.000 E:\dev\my_projects\Vibe Coding\Macro\.tmp\macro-log-writer\before_log_store.py:181(global_event)
+     1000    0.004    0.000    0.187    0.000 E:\dev\my_projects\Vibe Coding\Macro\.tmp\macro-log-writer\before_log_store.py:101(_append)
+     1000    0.001    0.000    0.057    0.000 C:\Python313\Lib\pathlib\_local.py:529(open)
+     1000    0.056    0.000    0.056    0.000 {built-in method _io.open}
+     1000    0.002    0.000    0.056    0.000 C:\Python313\Lib\pathlib\_local.py:717(mkdir)
+     1000    0.050    0.000    0.050    0.000 {method '__exit__' of '_io._IOBase' objects}
+     1000    0.043    0.000    0.043    0.000 {built-in method nt.mkdir}
+     1999    0.001    0.000    0.017    0.000 C:\Python313\Lib\pathlib\_local.py:510(stat)
+     1000    0.011    0.000    0.017    0.000 {method 'strftime' of 'datetime.date' objects}
+     1999    0.016    0.000    0.017    0.000 {built-in method nt.stat}
+      999    0.001    0.000    0.011    0.000 C:\Python313\Lib\pathlib\_abc.py:460(is_dir)
+     1000    0.001    0.000    0.010    0.000 C:\Python313\Lib\pathlib\_local.py:329(parent)
+     1000    0.001    0.000    0.008    0.000 C:\Python313\Lib\pathlib\_abc.py:442(exists)
+     1000    0.001    0.000    0.008    0.000 C:\Python313\Lib\pathlib\_local.py:245(_from_parsed_parts)
+     1000    0.000    0.000    0.006    0.000 C:\Python313\Lib\pathlib\_local.py:252(_from_parsed_string)
+     1000    0.001    0.000    0.006    0.000 C:\Python313\Lib\pathlib\_abc.py:130(with_segments)
+     2001    0.001    0.000    0.004    0.000 shibokensupport/signature/loader.py:60(feature_import)
+     1000    0.001    0.000    0.004    0.000 C:\Python313\Lib\pathlib\_local.py:498(__init__)
+     2001    0.002    0.000    0.003    0.000 shibokensupport/feature.py:89(feature_import)
+     1000    0.002    0.000    0.002    0.000 C:\Python313\Lib\pathlib\_local.py:117(__init__)
+     3999    0.002    0.000    0.002    0.000 C:\Python313\Lib\pathlib\_local.py:166(__fspath__)
+     2001    0.001    0.000    0.002    0.000 shibokensupport/signature/loader.py:68(feature_imported)
+     1001    0.002    0.000    0.002    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+     2001    0.001    0.000    0.001    0.000 shibokensupport/feature.py:135(feature_imported)
+     1001    0.001    0.000    0.001    0.000 C:\Python313\Lib\pathlib\_local.py:237(_format_parsed_parts)
+     1000    0.000    0.000    0.001    0.000 C:\Python313\Lib\pathlib\_local.py:505(__new__)
+     4002    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+     1000    0.001    0.000    0.001    0.000 {method 'rstrip' of 'str' objects}
+     2001    0.000    0.000    0.000    0.000 {built-in method sys._getframe}
+     2000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+     1001    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+     2001    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}
+     3999    0.000    0.000    0.000    0.000 C:\Python313\Lib\pathlib\_local.py:227(__str__)
+     2001    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+
+

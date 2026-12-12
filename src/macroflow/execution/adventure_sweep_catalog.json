@@ -1,0 +1,2604 @@
+{
+  "membership_tid": 6467,
+  "membership_name": "冒险会员卡（1天）",
+  "levels": [
+    {
+      "id": 1001,
+      "group": "trial",
+      "name": "暴乱监狱",
+      "sandglass_tid": 6750,
+      "options": [
+        {
+          "id": 10013,
+          "kind": 3,
+          "raid_type": 10001,
+          "raid_max": 100,
+          "quota_type": 1001,
+          "quota_max": 3,
+          "limit_lv": 4,
+          "pre": []
+        },
+        {
+          "id": 10012,
+          "kind": 2,
+          "raid_type": 10001,
+          "raid_max": 3,
+          "quota_type": 1001,
+          "quota_max": 3,
+          "limit_lv": 4,
+          "pre": []
+        },
+        {
+          "id": 10011,
+          "kind": 1,
+          "raid_type": 10001,
+          "raid_max": 3,
+          "quota_type": 1001,
+          "quota_max": 3,
+          "limit_lv": 4,
+          "pre": []
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "group": "trial",
+      "name": "堕落废墟",
+      "sandglass_tid": 6751,
+      "options": [
+        {
+          "id": 10023,
+          "kind": 3,
+          "raid_type": 10002,
+          "raid_max": 100,
+          "quota_type": 1002,
+          "quota_max": 3,
+          "limit_lv": 9,
+          "pre": [
+            10011,
+            10012,
+            10013,
+            10014
+          ]
+        },
+        {
+          "id": 10022,
+          "kind": 2,
+          "raid_type": 10002,
+          "raid_max": 3,
+          "quota_type": 1002,
+          "quota_max": 3,
+          "limit_lv": 9,
+          "pre": [
+            10011,
+            10012,
+            10013,
+            10014
+          ]
+        },
+        {
+          "id": 10021,
+          "kind": 1,
+          "raid_type": 10002,
+          "raid_max": 3,
+          "quota_type": 1002,
+          "quota_max": 3,
+          "limit_lv": 9,
+          "pre": [
+            10011,
+            10012,
+            10013,
+            10014
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "group": "trial",
+      "name": "边境要塞",
+      "sandglass_tid": 6752,
+      "options": [
+        {
+          "id": 10033,
+          "kind": 3,
+          "raid_type": 10003,
+          "raid_max": 100,
+          "quota_type": 1003,
+          "quota_max": 3,
+          "limit_lv": 14,
+          "pre": [
+            10021,
+            10022,
+            10023,
+            10024
+          ]
+        },
+        {
+          "id": 10032,
+          "kind": 2,
+          "raid_type": 10003,
+          "raid_max": 3,
+          "quota_type": 1003,
+          "quota_max": 3,
+          "limit_lv": 14,
+          "pre": [
+            10021,
+            10022,
+            10023,
+            10024
+          ]
+        },
+        {
+          "id": 10031,
+          "kind": 1,
+          "raid_type": 10003,
+          "raid_max": 3,
+          "quota_type": 1003,
+          "quota_max": 3,
+          "limit_lv": 14,
+          "pre": [
+            10021,
+            10022,
+            10023,
+            10024
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "group": "trial",
+      "name": "失落祭坛",
+      "sandglass_tid": 6753,
+      "options": [
+        {
+          "id": 10043,
+          "kind": 3,
+          "raid_type": 10004,
+          "raid_max": 100,
+          "quota_type": 1004,
+          "quota_max": 3,
+          "limit_lv": 19,
+          "pre": [
+            10031,
+            10032,
+            10033,
+            10034
+          ]
+        },
+        {
+          "id": 10042,
+          "kind": 2,
+          "raid_type": 10004,
+          "raid_max": 3,
+          "quota_type": 1004,
+          "quota_max": 3,
+          "limit_lv": 19,
+          "pre": [
+            10031,
+            10032,
+            10033,
+            10034
+          ]
+        },
+        {
+          "id": 10041,
+          "kind": 1,
+          "raid_type": 10004,
+          "raid_max": 3,
+          "quota_type": 1004,
+          "quota_max": 3,
+          "limit_lv": 19,
+          "pre": [
+            10031,
+            10032,
+            10033,
+            10034
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "group": "trial",
+      "name": "堕落深渊",
+      "sandglass_tid": 6754,
+      "options": [
+        {
+          "id": 10053,
+          "kind": 3,
+          "raid_type": 10005,
+          "raid_max": 100,
+          "quota_type": 1005,
+          "quota_max": 3,
+          "limit_lv": 24,
+          "pre": [
+            10041,
+            10042,
+            10043,
+            10044
+          ]
+        },
+        {
+          "id": 10052,
+          "kind": 2,
+          "raid_type": 10005,
+          "raid_max": 3,
+          "quota_type": 1005,
+          "quota_max": 3,
+          "limit_lv": 24,
+          "pre": [
+            10041,
+            10042,
+            10043,
+            10044
+          ]
+        },
+        {
+          "id": 10051,
+          "kind": 1,
+          "raid_type": 10005,
+          "raid_max": 3,
+          "quota_type": 1005,
+          "quota_max": 3,
+          "limit_lv": 24,
+          "pre": [
+            10041,
+            10042,
+            10043,
+            10044
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "group": "trial",
+      "name": "绝望之谷",
+      "sandglass_tid": 6755,
+      "options": [
+        {
+          "id": 10063,
+          "kind": 3,
+          "raid_type": 10006,
+          "raid_max": 100,
+          "quota_type": 1006,
+          "quota_max": 3,
+          "limit_lv": 29,
+          "pre": [
+            10051,
+            10052,
+            10043,
+            10044
+          ]
+        },
+        {
+          "id": 10062,
+          "kind": 2,
+          "raid_type": 10006,
+          "raid_max": 3,
+          "quota_type": 1006,
+          "quota_max": 3,
+          "limit_lv": 29,
+          "pre": [
+            10051,
+            10052,
+            10043,
+            10044
+          ]
+        },
+        {
+          "id": 10061,
+          "kind": 1,
+          "raid_type": 10006,
+          "raid_max": 3,
+          "quota_type": 1006,
+          "quota_max": 3,
+          "limit_lv": 29,
+          "pre": [
+            10051,
+            10052,
+            10043,
+            10044
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "group": "trial",
+      "name": "遗迹哨站",
+      "sandglass_tid": 6756,
+      "options": [
+        {
+          "id": 10073,
+          "kind": 3,
+          "raid_type": 10007,
+          "raid_max": 100,
+          "quota_type": 1007,
+          "quota_max": 3,
+          "limit_lv": 34,
+          "pre": [
+            10061,
+            10062,
+            10063,
+            10064
+          ]
+        },
+        {
+          "id": 10072,
+          "kind": 2,
+          "raid_type": 10007,
+          "raid_max": 3,
+          "quota_type": 1007,
+          "quota_max": 3,
+          "limit_lv": 34,
+          "pre": [
+            10061,
+            10062,
+            10063,
+            10064
+          ]
+        },
+        {
+          "id": 10071,
+          "kind": 1,
+          "raid_type": 10007,
+          "raid_max": 3,
+          "quota_type": 1007,
+          "quota_max": 3,
+          "limit_lv": 34,
+          "pre": [
+            10061,
+            10062,
+            10063,
+            10064
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "group": "trial",
+      "name": "峡谷基地",
+      "sandglass_tid": 6757,
+      "options": [
+        {
+          "id": 10083,
+          "kind": 3,
+          "raid_type": 10008,
+          "raid_max": 100,
+          "quota_type": 1008,
+          "quota_max": 3,
+          "limit_lv": 39,
+          "pre": [
+            10071,
+            10072,
+            10073,
+            10074
+          ]
+        },
+        {
+          "id": 10082,
+          "kind": 2,
+          "raid_type": 10008,
+          "raid_max": 3,
+          "quota_type": 1008,
+          "quota_max": 3,
+          "limit_lv": 39,
+          "pre": [
+            10071,
+            10072,
+            10073,
+            10074
+          ]
+        },
+        {
+          "id": 10081,
+          "kind": 1,
+          "raid_type": 10008,
+          "raid_max": 3,
+          "quota_type": 1008,
+          "quota_max": 3,
+          "limit_lv": 39,
+          "pre": [
+            10071,
+            10072,
+            10073,
+            10074
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "group": "trial",
+      "name": "天使计划",
+      "sandglass_tid": 6758,
+      "options": [
+        {
+          "id": 10093,
+          "kind": 3,
+          "raid_type": 10009,
+          "raid_max": 100,
+          "quota_type": 1009,
+          "quota_max": 3,
+          "limit_lv": 44,
+          "pre": [
+            10081,
+            10082,
+            10083,
+            10084
+          ]
+        },
+        {
+          "id": 10092,
+          "kind": 2,
+          "raid_type": 10009,
+          "raid_max": 3,
+          "quota_type": 1009,
+          "quota_max": 3,
+          "limit_lv": 44,
+          "pre": [
+            10081,
+            10082,
+            10083,
+            10084
+          ]
+        },
+        {
+          "id": 10091,
+          "kind": 1,
+          "raid_type": 10009,
+          "raid_max": 3,
+          "quota_type": 1009,
+          "quota_max": 3,
+          "limit_lv": 44,
+          "pre": [
+            10081,
+            10082,
+            10083,
+            10084
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "group": "trial",
+      "name": "恶魔隧道",
+      "sandglass_tid": 6759,
+      "options": [
+        {
+          "id": 10103,
+          "kind": 3,
+          "raid_type": 10010,
+          "raid_max": 100,
+          "quota_type": 1010,
+          "quota_max": 3,
+          "limit_lv": 49,
+          "pre": [
+            10091,
+            10092,
+            10093,
+            10094
+          ]
+        },
+        {
+          "id": 10102,
+          "kind": 2,
+          "raid_type": 10010,
+          "raid_max": 3,
+          "quota_type": 1010,
+          "quota_max": 3,
+          "limit_lv": 49,
+          "pre": [
+            10091,
+            10092,
+            10093,
+            10094
+          ]
+        },
+        {
+          "id": 10101,
+          "kind": 1,
+          "raid_type": 10010,
+          "raid_max": 3,
+          "quota_type": 1010,
+          "quota_max": 3,
+          "limit_lv": 49,
+          "pre": [
+            10091,
+            10092,
+            10093,
+            10094
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "group": "trial",
+      "name": "失控实验室",
+      "sandglass_tid": 6960,
+      "options": [
+        {
+          "id": 10113,
+          "kind": 3,
+          "raid_type": 10011,
+          "raid_max": 100,
+          "quota_type": 1011,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10101,
+            10102,
+            10103,
+            10104
+          ]
+        },
+        {
+          "id": 10112,
+          "kind": 2,
+          "raid_type": 10011,
+          "raid_max": 3,
+          "quota_type": 1011,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10101,
+            10102,
+            10103,
+            10104
+          ]
+        },
+        {
+          "id": 10111,
+          "kind": 1,
+          "raid_type": 10011,
+          "raid_max": 3,
+          "quota_type": 1011,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10101,
+            10102,
+            10103,
+            10104
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "group": "trial",
+      "name": "地下惊魂",
+      "sandglass_tid": 7144,
+      "options": [
+        {
+          "id": 10123,
+          "kind": 3,
+          "raid_type": 10012,
+          "raid_max": 100,
+          "quota_type": 1012,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10111,
+            10112,
+            10113,
+            10114
+          ]
+        },
+        {
+          "id": 10122,
+          "kind": 2,
+          "raid_type": 10012,
+          "raid_max": 3,
+          "quota_type": 1012,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10111,
+            10112,
+            10113,
+            10114
+          ]
+        },
+        {
+          "id": 10121,
+          "kind": 1,
+          "raid_type": 10012,
+          "raid_max": 3,
+          "quota_type": 1012,
+          "quota_max": 3,
+          "limit_lv": 51,
+          "pre": [
+            10111,
+            10112,
+            10113,
+            10114
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2001,
+      "group": "forbidden",
+      "name": "丛林遗迹",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20013,
+          "kind": 3,
+          "raid_type": 20001,
+          "raid_max": 3,
+          "quota_type": 2001,
+          "quota_max": 3,
+          "limit_lv": 7,
+          "pre": []
+        },
+        {
+          "id": 20012,
+          "kind": 2,
+          "raid_type": 20001,
+          "raid_max": 3,
+          "quota_type": 2001,
+          "quota_max": 3,
+          "limit_lv": 7,
+          "pre": []
+        },
+        {
+          "id": 20011,
+          "kind": 1,
+          "raid_type": 20001,
+          "raid_max": 3,
+          "quota_type": 2001,
+          "quota_max": 3,
+          "limit_lv": 7,
+          "pre": []
+        }
+      ]
+    },
+    {
+      "id": 2002,
+      "group": "forbidden",
+      "name": "泰坦基地",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20023,
+          "kind": 3,
+          "raid_type": 20002,
+          "raid_max": 3,
+          "quota_type": 2002,
+          "quota_max": 3,
+          "limit_lv": 17,
+          "pre": [
+            20011,
+            20012,
+            20013,
+            20014
+          ]
+        },
+        {
+          "id": 20022,
+          "kind": 2,
+          "raid_type": 20002,
+          "raid_max": 3,
+          "quota_type": 2002,
+          "quota_max": 3,
+          "limit_lv": 17,
+          "pre": [
+            20011,
+            20012,
+            20013,
+            20014
+          ]
+        },
+        {
+          "id": 20021,
+          "kind": 1,
+          "raid_type": 20002,
+          "raid_max": 3,
+          "quota_type": 2002,
+          "quota_max": 3,
+          "limit_lv": 17,
+          "pre": [
+            20011,
+            20012,
+            20013,
+            20014
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2003,
+      "group": "forbidden",
+      "name": "泰坦试验场",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20033,
+          "kind": 3,
+          "raid_type": 20003,
+          "raid_max": 3,
+          "quota_type": 2003,
+          "quota_max": 3,
+          "limit_lv": 27,
+          "pre": [
+            20021,
+            20022,
+            20023,
+            20024
+          ]
+        },
+        {
+          "id": 20032,
+          "kind": 2,
+          "raid_type": 20003,
+          "raid_max": 3,
+          "quota_type": 2003,
+          "quota_max": 3,
+          "limit_lv": 27,
+          "pre": [
+            20021,
+            20022,
+            20023,
+            20024
+          ]
+        },
+        {
+          "id": 20031,
+          "kind": 1,
+          "raid_type": 20003,
+          "raid_max": 3,
+          "quota_type": 2003,
+          "quota_max": 3,
+          "limit_lv": 27,
+          "pre": [
+            20021,
+            20022,
+            20023,
+            20024
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2004,
+      "group": "forbidden",
+      "name": "阿布辛贝神庙",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20043,
+          "kind": 3,
+          "raid_type": 20004,
+          "raid_max": 3,
+          "quota_type": 2004,
+          "quota_max": 3,
+          "limit_lv": 37,
+          "pre": [
+            20031,
+            20032,
+            20033,
+            20034
+          ]
+        },
+        {
+          "id": 20042,
+          "kind": 2,
+          "raid_type": 20004,
+          "raid_max": 3,
+          "quota_type": 2004,
+          "quota_max": 3,
+          "limit_lv": 37,
+          "pre": [
+            20031,
+            20032,
+            20033,
+            20034
+          ]
+        },
+        {
+          "id": 20041,
+          "kind": 1,
+          "raid_type": 20004,
+          "raid_max": 3,
+          "quota_type": 2004,
+          "quota_max": 3,
+          "limit_lv": 37,
+          "pre": [
+            20031,
+            20032,
+            20033,
+            20034
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2005,
+      "group": "forbidden",
+      "name": "寄生巢穴（一）",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20053,
+          "kind": 3,
+          "raid_type": 20005,
+          "raid_max": 3,
+          "quota_type": 2005,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20041,
+            20042,
+            20043,
+            20044
+          ]
+        },
+        {
+          "id": 20052,
+          "kind": 2,
+          "raid_type": 20005,
+          "raid_max": 3,
+          "quota_type": 2005,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20041,
+            20042,
+            20043,
+            20044
+          ]
+        },
+        {
+          "id": 20051,
+          "kind": 1,
+          "raid_type": 20005,
+          "raid_max": 3,
+          "quota_type": 2005,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20041,
+            20042,
+            20043,
+            20044
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2006,
+      "group": "forbidden",
+      "name": "寄生巢穴（二）",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20063,
+          "kind": 3,
+          "raid_type": 20006,
+          "raid_max": 3,
+          "quota_type": 2006,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20051,
+            20052,
+            20053,
+            20054
+          ]
+        },
+        {
+          "id": 20062,
+          "kind": 2,
+          "raid_type": 20006,
+          "raid_max": 3,
+          "quota_type": 2006,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20051,
+            20052,
+            20053,
+            20054
+          ]
+        },
+        {
+          "id": 20061,
+          "kind": 1,
+          "raid_type": 20006,
+          "raid_max": 3,
+          "quota_type": 2006,
+          "quota_max": 3,
+          "limit_lv": 47,
+          "pre": [
+            20051,
+            20052,
+            20053,
+            20054
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2007,
+      "group": "forbidden",
+      "name": "绝命回收",
+      "sandglass_tid": 0,
+      "options": [
+        {
+          "id": 20073,
+          "kind": 3,
+          "raid_type": 20007,
+          "raid_max": 3,
+          "quota_type": 2007,
+          "quota_max": 3,
+          "limit_lv": 57,
+          "pre": [
+            20061,
+            20062,
+            20063,
+            20064
+          ]
+        },
+        {
+          "id": 20072,
+          "kind": 2,
+          "raid_type": 20007,
+          "raid_max": 3,
+          "quota_type": 2007,
+          "quota_max": 3,
+          "limit_lv": 57,
+          "pre": [
+            20061,
+            20062,
+            20063,
+            20064
+          ]
+        },
+        {
+          "id": 20071,
+          "kind": 1,
+          "raid_type": 20007,
+          "raid_max": 3,
+          "quota_type": 2007,
+          "quota_max": 3,
+          "limit_lv": 57,
+          "pre": [
+            20061,
+            20062,
+            20063,
+            20064
+          ]
+        }
+      ]
+    }
+  ],
+  "mainline": [
+    {
+      "id": 1,
+      "group": "mainline",
+      "name": "工业区01",
+      "options": [
+        {
+          "id": 1016,
+          "kind": 6,
+          "raid_type": 1016,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 101601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "mainline",
+      "name": "工业区02",
+      "options": [
+        {
+          "id": 1026,
+          "kind": 6,
+          "raid_type": 1026,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 102601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "group": "mainline",
+      "name": "工业区03",
+      "options": [
+        {
+          "id": 1036,
+          "kind": 6,
+          "raid_type": 1036,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 103601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "group": "mainline",
+      "name": "工业区04",
+      "options": [
+        {
+          "id": 1046,
+          "kind": 6,
+          "raid_type": 1046,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 104601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "group": "mainline",
+      "name": "工业区05",
+      "options": [
+        {
+          "id": 1056,
+          "kind": 6,
+          "raid_type": 1056,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 105601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "mainline",
+      "name": "工业区06",
+      "options": [
+        {
+          "id": 1066,
+          "kind": 6,
+          "raid_type": 1066,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 106601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "mainline",
+      "name": "工业区07",
+      "options": [
+        {
+          "id": 1076,
+          "kind": 6,
+          "raid_type": 1076,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 107601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "mainline",
+      "name": "工业区08",
+      "options": [
+        {
+          "id": 1086,
+          "kind": 6,
+          "raid_type": 1086,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 108601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "mainline",
+      "name": "工业区09",
+      "options": [
+        {
+          "id": 1096,
+          "kind": 6,
+          "raid_type": 1096,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 109601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "mainline",
+      "name": "工业区10",
+      "options": [
+        {
+          "id": 1106,
+          "kind": 6,
+          "raid_type": 1106,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 110601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "group": "mainline",
+      "name": "双子大厦",
+      "options": [
+        {
+          "id": 1116,
+          "kind": 6,
+          "raid_type": 1116,
+          "raid_max": 100,
+          "limit_lv": 30,
+          "multiplier": 111601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 5054
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "group": "mainline",
+      "name": "城市突袭01",
+      "options": [
+        {
+          "id": 2016,
+          "kind": 6,
+          "raid_type": 2016,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 201601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "group": "mainline",
+      "name": "城市突袭02",
+      "options": [
+        {
+          "id": 2026,
+          "kind": 6,
+          "raid_type": 2026,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 202601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "group": "mainline",
+      "name": "城市突袭03",
+      "options": [
+        {
+          "id": 2036,
+          "kind": 6,
+          "raid_type": 2036,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 203601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "group": "mainline",
+      "name": "城市突袭04",
+      "options": [
+        {
+          "id": 2046,
+          "kind": 6,
+          "raid_type": 2046,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 204601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "group": "mainline",
+      "name": "城市突袭05",
+      "options": [
+        {
+          "id": 2056,
+          "kind": 6,
+          "raid_type": 2056,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 205601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "group": "mainline",
+      "name": "城市突袭06",
+      "options": [
+        {
+          "id": 2066,
+          "kind": 6,
+          "raid_type": 2066,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 206601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "group": "mainline",
+      "name": "城市突袭07",
+      "options": [
+        {
+          "id": 2076,
+          "kind": 6,
+          "raid_type": 2076,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 207601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "group": "mainline",
+      "name": "城市突袭08",
+      "options": [
+        {
+          "id": 2086,
+          "kind": 6,
+          "raid_type": 2086,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 208601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "group": "mainline",
+      "name": "城市突袭09",
+      "options": [
+        {
+          "id": 2096,
+          "kind": 6,
+          "raid_type": 2096,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 209601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "group": "mainline",
+      "name": "城市突袭10",
+      "options": [
+        {
+          "id": 2106,
+          "kind": 6,
+          "raid_type": 2106,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 210601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "group": "mainline",
+      "name": "星界工厂",
+      "options": [
+        {
+          "id": 2116,
+          "kind": 6,
+          "raid_type": 2116,
+          "raid_max": 100,
+          "limit_lv": 35,
+          "multiplier": 211601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 5055
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "group": "mainline",
+      "name": "玛雅迷踪01",
+      "options": [
+        {
+          "id": 3016,
+          "kind": 6,
+          "raid_type": 3016,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 301601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "group": "mainline",
+      "name": "玛雅迷踪02",
+      "options": [
+        {
+          "id": 3026,
+          "kind": 6,
+          "raid_type": 3026,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 302601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "group": "mainline",
+      "name": "玛雅迷踪03",
+      "options": [
+        {
+          "id": 3036,
+          "kind": 6,
+          "raid_type": 3036,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 303601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "group": "mainline",
+      "name": "玛雅迷踪04",
+      "options": [
+        {
+          "id": 3046,
+          "kind": 6,
+          "raid_type": 3046,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 304601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "group": "mainline",
+      "name": "玛雅迷踪05",
+      "options": [
+        {
+          "id": 3056,
+          "kind": 6,
+          "raid_type": 3056,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 305601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "group": "mainline",
+      "name": "玛雅迷踪06",
+      "options": [
+        {
+          "id": 3066,
+          "kind": 6,
+          "raid_type": 3066,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 306601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "group": "mainline",
+      "name": "玛雅迷踪07",
+      "options": [
+        {
+          "id": 3076,
+          "kind": 6,
+          "raid_type": 3076,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 307601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "group": "mainline",
+      "name": "玛雅迷踪08",
+      "options": [
+        {
+          "id": 3086,
+          "kind": 6,
+          "raid_type": 3086,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 308601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "group": "mainline",
+      "name": "玛雅迷踪09",
+      "options": [
+        {
+          "id": 3096,
+          "kind": 6,
+          "raid_type": 3096,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 309601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "group": "mainline",
+      "name": "玛雅迷踪10",
+      "options": [
+        {
+          "id": 3106,
+          "kind": 6,
+          "raid_type": 3106,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 310601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "group": "mainline",
+      "name": "玛雅金字塔",
+      "options": [
+        {
+          "id": 3116,
+          "kind": 6,
+          "raid_type": 3116,
+          "raid_max": 100,
+          "limit_lv": 40,
+          "multiplier": 311601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 5056
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "group": "mainline",
+      "name": "沙漠奇兵01",
+      "options": [
+        {
+          "id": 4016,
+          "kind": 6,
+          "raid_type": 4016,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 401601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "group": "mainline",
+      "name": "沙漠奇兵02",
+      "options": [
+        {
+          "id": 4026,
+          "kind": 6,
+          "raid_type": 4026,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 402601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "group": "mainline",
+      "name": "沙漠奇兵03",
+      "options": [
+        {
+          "id": 4036,
+          "kind": 6,
+          "raid_type": 4036,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 403601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "group": "mainline",
+      "name": "沙漠奇兵04",
+      "options": [
+        {
+          "id": 4046,
+          "kind": 6,
+          "raid_type": 4046,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 404601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "group": "mainline",
+      "name": "沙漠奇兵05",
+      "options": [
+        {
+          "id": 4056,
+          "kind": 6,
+          "raid_type": 4056,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 405601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "group": "mainline",
+      "name": "沙漠奇兵06",
+      "options": [
+        {
+          "id": 4066,
+          "kind": 6,
+          "raid_type": 4066,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 406601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "group": "mainline",
+      "name": "沙漠奇兵07",
+      "options": [
+        {
+          "id": 4076,
+          "kind": 6,
+          "raid_type": 4076,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 407601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "group": "mainline",
+      "name": "沙漠奇兵08",
+      "options": [
+        {
+          "id": 4086,
+          "kind": 6,
+          "raid_type": 4086,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 408601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "group": "mainline",
+      "name": "沙漠奇兵09",
+      "options": [
+        {
+          "id": 4096,
+          "kind": 6,
+          "raid_type": 4096,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 409601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "group": "mainline",
+      "name": "沙漠奇兵10",
+      "options": [
+        {
+          "id": 4106,
+          "kind": 6,
+          "raid_type": 4106,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 410601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "group": "mainline",
+      "name": "哈苏神庙",
+      "options": [
+        {
+          "id": 4116,
+          "kind": 6,
+          "raid_type": 4116,
+          "raid_max": 100,
+          "limit_lv": 45,
+          "multiplier": 411601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 5057
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "group": "mainline",
+      "name": "地狱之城01",
+      "options": [
+        {
+          "id": 5016,
+          "kind": 6,
+          "raid_type": 5016,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 501601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "group": "mainline",
+      "name": "地狱之城02",
+      "options": [
+        {
+          "id": 5026,
+          "kind": 6,
+          "raid_type": 5026,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 502601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "group": "mainline",
+      "name": "地狱之城03",
+      "options": [
+        {
+          "id": 5036,
+          "kind": 6,
+          "raid_type": 5036,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 503601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "group": "mainline",
+      "name": "地狱之城04",
+      "options": [
+        {
+          "id": 5046,
+          "kind": 6,
+          "raid_type": 5046,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 504601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "group": "mainline",
+      "name": "地狱之城05",
+      "options": [
+        {
+          "id": 5056,
+          "kind": 6,
+          "raid_type": 5056,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 505601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "group": "mainline",
+      "name": "地狱之城06",
+      "options": [
+        {
+          "id": 5066,
+          "kind": 6,
+          "raid_type": 5066,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 506601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "group": "mainline",
+      "name": "地狱之城07",
+      "options": [
+        {
+          "id": 5076,
+          "kind": 6,
+          "raid_type": 5076,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 507601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "group": "mainline",
+      "name": "地狱之城08",
+      "options": [
+        {
+          "id": 5086,
+          "kind": 6,
+          "raid_type": 5086,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 508601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "group": "mainline",
+      "name": "地狱之城09",
+      "options": [
+        {
+          "id": 5096,
+          "kind": 6,
+          "raid_type": 5096,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 509601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "group": "mainline",
+      "name": "地狱之城10",
+      "options": [
+        {
+          "id": 5106,
+          "kind": 6,
+          "raid_type": 5106,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 510601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "group": "mainline",
+      "name": "匿名者行动基地",
+      "options": [
+        {
+          "id": 5116,
+          "kind": 6,
+          "raid_type": 5116,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 511601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 6407
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "group": "mainline",
+      "name": "海岛魅影01",
+      "options": [
+        {
+          "id": 6016,
+          "kind": 6,
+          "raid_type": 6016,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 601601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "group": "mainline",
+      "name": "海岛魅影02",
+      "options": [
+        {
+          "id": 6026,
+          "kind": 6,
+          "raid_type": 6026,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 602601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "group": "mainline",
+      "name": "海岛魅影03",
+      "options": [
+        {
+          "id": 6036,
+          "kind": 6,
+          "raid_type": 6036,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 603601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "group": "mainline",
+      "name": "海岛魅影04",
+      "options": [
+        {
+          "id": 6046,
+          "kind": 6,
+          "raid_type": 6046,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 604601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "group": "mainline",
+      "name": "海岛魅影05",
+      "options": [
+        {
+          "id": 6056,
+          "kind": 6,
+          "raid_type": 6056,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 605601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "group": "mainline",
+      "name": "海岛魅影06",
+      "options": [
+        {
+          "id": 6066,
+          "kind": 6,
+          "raid_type": 6066,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 606601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "group": "mainline",
+      "name": "海岛魅影07",
+      "options": [
+        {
+          "id": 6076,
+          "kind": 6,
+          "raid_type": 6076,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 607601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "group": "mainline",
+      "name": "海岛魅影08",
+      "options": [
+        {
+          "id": 6086,
+          "kind": 6,
+          "raid_type": 6086,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 608601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "group": "mainline",
+      "name": "海岛魅影09",
+      "options": [
+        {
+          "id": 6096,
+          "kind": 6,
+          "raid_type": 6096,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 609601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "group": "mainline",
+      "name": "海岛魅影10",
+      "options": [
+        {
+          "id": 6106,
+          "kind": 6,
+          "raid_type": 6106,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 610601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "group": "mainline",
+      "name": "海岛魅影11",
+      "options": [
+        {
+          "id": 6116,
+          "kind": 6,
+          "raid_type": 6116,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 611601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "group": "mainline",
+      "name": "海岛魅影12",
+      "options": [
+        {
+          "id": 6126,
+          "kind": 6,
+          "raid_type": 6126,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 612601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "group": "mainline",
+      "name": "F.N.R城堡废墟",
+      "options": [
+        {
+          "id": 6136,
+          "kind": 6,
+          "raid_type": 6136,
+          "raid_max": 100,
+          "limit_lv": 50,
+          "multiplier": 613601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 5059
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "group": "mainline",
+      "name": "霓幻城寨1",
+      "options": [
+        {
+          "id": 1000716,
+          "kind": 6,
+          "raid_type": 1000716,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100071601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "group": "mainline",
+      "name": "霓幻城寨2",
+      "options": [
+        {
+          "id": 1000726,
+          "kind": 6,
+          "raid_type": 1000726,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100072601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "group": "mainline",
+      "name": "霓幻城寨3",
+      "options": [
+        {
+          "id": 1000736,
+          "kind": 6,
+          "raid_type": 1000736,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100073601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "group": "mainline",
+      "name": "霓幻城寨4",
+      "options": [
+        {
+          "id": 1000746,
+          "kind": 6,
+          "raid_type": 1000746,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100074601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "group": "mainline",
+      "name": "霓幻城寨5",
+      "options": [
+        {
+          "id": 1000756,
+          "kind": 6,
+          "raid_type": 1000756,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100075601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "group": "mainline",
+      "name": "霓幻城寨6",
+      "options": [
+        {
+          "id": 1000766,
+          "kind": 6,
+          "raid_type": 1000766,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100076601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "group": "mainline",
+      "name": "霓幻城寨7",
+      "options": [
+        {
+          "id": 1000776,
+          "kind": 6,
+          "raid_type": 1000776,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100077601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "group": "mainline",
+      "name": "霓幻城寨8",
+      "options": [
+        {
+          "id": 1000786,
+          "kind": 6,
+          "raid_type": 1000786,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100078601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "group": "mainline",
+      "name": "霓幻城寨9",
+      "options": [
+        {
+          "id": 1000796,
+          "kind": 6,
+          "raid_type": 1000796,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100079601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "group": "mainline",
+      "name": "霓幻城寨10",
+      "options": [
+        {
+          "id": 1000806,
+          "kind": 6,
+          "raid_type": 1000806,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100080601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "group": "mainline",
+      "name": "村庄",
+      "options": [
+        {
+          "id": 1000816,
+          "kind": 6,
+          "raid_type": 1000816,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100081601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "group": "mainline",
+      "name": "村庄侧门",
+      "options": [
+        {
+          "id": 1000826,
+          "kind": 6,
+          "raid_type": 1000826,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100082601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "group": "mainline",
+      "name": "教堂",
+      "options": [
+        {
+          "id": 1000836,
+          "kind": 6,
+          "raid_type": 1000836,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100083601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "group": "mainline",
+      "name": "采石场",
+      "options": [
+        {
+          "id": 1000846,
+          "kind": 6,
+          "raid_type": 1000846,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100084601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "group": "mainline",
+      "name": "城堡前门",
+      "options": [
+        {
+          "id": 1000856,
+          "kind": 6,
+          "raid_type": 1000856,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100085601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "group": "mainline",
+      "name": "城堡地牢",
+      "options": [
+        {
+          "id": 1000866,
+          "kind": 6,
+          "raid_type": 1000866,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100086601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "group": "mainline",
+      "name": "古堡",
+      "options": [
+        {
+          "id": 1000876,
+          "kind": 6,
+          "raid_type": 1000876,
+          "raid_max": 100,
+          "limit_lv": 51,
+          "multiplier": 100087601,
+          "ticket_tid": 8999,
+          "ticket_cost": 1,
+          "action_cost": 10,
+          "entry_tid": 0
+        }
+      ]
+    }
+  ],
+  "source": {
+    "file": "GameData_fc3a566809fd5eff4bd0fb0c36cf07be.bin",
+    "sha256": "6b184e106fff56a0d5cbfa416e78bd83b8cd012693accdb52f78907dc1d0ab91"
+  }
+}

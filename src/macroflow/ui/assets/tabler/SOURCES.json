@@ -1,0 +1,138 @@
+{
+  "repo": "https://github.com/tabler/tabler-icons",
+  "commit": "61253b1946364dd4bb187b423eb43ff5b52ed8fd",
+  "license": "MIT (see LICENSE)",
+  "approval": "17 original replacement outlines plus 4 additional input-menu outlines approved by user on 2026-12-05 (21 total); see docs/design/native-qt-20261205/implementation.md",
+  "files": [
+    {
+      "file": "home.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/home.svg",
+      "upstream_sha256": "069600f461f3e967685765723a851af7b35f24b715e03d41a2928152cf75644c",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "0dfadfab8b68fbac5b4d7946ea018e883633dd2af73d6ce2cd5cb2037a0c8116"
+    },
+    {
+      "file": "align-left.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/align-left.svg",
+      "upstream_sha256": "b5ac732480c9ab23ff134ae12696ac69a3801aa302c8605dc2e71dea35f1582d",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "2f8d817f1b7f709b0517f86ec11c29bd9449c8993161517830963089dbadcd86"
+    },
+    {
+      "file": "braces.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/braces.svg",
+      "upstream_sha256": "add3d350c93dabee6263f03c8524439d42bea9038e90602177c6d556df7222e0",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "2f26ab65315cf5c8858de8114d1694752168eb0e283708cd9202e6513a298f6e"
+    },
+    {
+      "file": "layout-grid.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/layout-grid.svg",
+      "upstream_sha256": "91f923bcca6e9201ccedd2a10bb5d5a7eb3dbb5fa5a26af394d362f35c935237",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "70f51abd4fcb5d7de6551df06d0e5b9f93fafe119756b05516fb4cbe412ed6d2"
+    },
+    {
+      "file": "external-link.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/external-link.svg",
+      "upstream_sha256": "95de8d4e3e77d34b39a94e157ff26b5a860015c6ce3056794f63dd3a55805bbc",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "6c57c5763284a2e6f1ba3674be71247c33736d50d7489bf1ac4a053517acd04e"
+    },
+    {
+      "file": "history.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/history.svg",
+      "upstream_sha256": "5f8a5a975a8136a4755380c18db1fe533acf7dc4e34250ceae0272c5d2cb7312",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "b08c7bdd5269f5cb9dc567a1f5684a87daff0234030d9abbd1e17c215b313d35"
+    },
+    {
+      "file": "folder.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/folder.svg",
+      "upstream_sha256": "acdf398775addb8104673e5a8ef29d01d40184c6a5b3c62a93f10309cf9ef253",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "98b70b0b91b26951e34e3a5f723a88e274aa1158d816ab1bb7b853c00deb95aa"
+    },
+    {
+      "file": "refresh.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/refresh.svg",
+      "upstream_sha256": "9dd8ab8cac268489501cbb0a106d93cc3f367add493d20c47ec1e1d9804c760a",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "50aefc42cd9bc79e4dd07d44af18b8469b8464cf768fe316609b675f5449aed6"
+    },
+    {
+      "file": "photo.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/photo.svg",
+      "upstream_sha256": "67d9b3ec02867e98ad17739380919a2d82287d15d3463161f450e17047ed319b",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "43f167d9528f77535aba116b79a5f2292775269a780d4b3efd1a832544a4496f"
+    },
+    {
+      "file": "download.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/download.svg",
+      "upstream_sha256": "c13f6f9cf87deee99e331622169efd59cd764b376994540347e50d6bb5e2e0ef",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "27239d5467cb2359929a59a9c89b13831a83394a55b3a8b617df1f1247362ffc"
+    },
+    {
+      "file": "pencil.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/pencil.svg",
+      "upstream_sha256": "422796681dab2177b958836952b0a581025013a78d8a8c9df9c1af43f62d0e97",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "68be63ceaf49fab442d971d9c9dc342f161c2da0b10f14f719e02e3e4ca13258"
+    },
+    {
+      "file": "plus.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/plus.svg",
+      "upstream_sha256": "9cc497d4cc1eb38cf9daae18f41ffdc1a5e2a8431d70247b0854978f303f28d6",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "838185c17e7a0ac65bbe3b4344396480ad3051f6d20c958f5f2685592f08b93a"
+    },
+    {
+      "file": "x.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/x.svg",
+      "upstream_sha256": "9350785360414c39450c3505f17d1745e55a7534edace8548e30cf49e3727d43",
+      "modification": "stroke currentColor to existing Studio asset color #edf0f4",
+      "sha256": "a2cba02b6177c6ed9e94dd36617e16374d0d63e90023d992faff1abbd37fdac5"
+    },
+    {
+      "file": "settings-text.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/settings.svg",
+      "modification": "normalize CRLF newlines to LF; stroke currentColor to PALETTE.text #EDF4FC for source-editor parameter buttons",
+      "sha256": "0de2825e9920177a25ac40b2b235862b418d992279d1abfcbbeafa1bb37e23d8",
+      "upstream_sha256": "ef9cf42d822c00b4fad5bc5eeceddd4e1ec3774bb7ddd09891d0fba274bc3e95"
+    },
+    {
+      "file": "cut.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/cut.svg",
+      "upstream_sha256": "44b8992321eec304e9a18a81a765ce220ef30426b984074d67e53640ecbb9418",
+      "modification": "stroke currentColor to white #ffffff for the existing dark input-menu contract; geometry unchanged",
+      "sha256": "9579f9da0e9020f10843ce62a4e08cf60ce39707d9d09f5fcfcb4df513bbf4fa",
+      "approval": "User explicitly accepted this additional menu outline on 2026-12-05; see docs/design/native-qt-20261205/implementation.md"
+    },
+    {
+      "file": "copy.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/copy.svg",
+      "upstream_sha256": "3a455a299db4ec939fd0473d15c81c1d3f30f65dec81a7de816317c989b06073",
+      "modification": "stroke currentColor to white #ffffff for the existing dark input-menu contract; geometry unchanged",
+      "sha256": "da91a62558c8af033ae4cf6b642d6051cabfd4ff1f0d0e5537c222a68c85a572",
+      "approval": "User explicitly accepted this additional menu outline on 2026-12-05; see docs/design/native-qt-20261205/implementation.md"
+    },
+    {
+      "file": "clipboard.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/clipboard.svg",
+      "upstream_sha256": "46bcd71c2d4a42d8ad6c59ef07a9cfce09af42843aac908a0829c3bdfb44d8ae",
+      "modification": "stroke currentColor to white #ffffff for the existing dark input-menu contract; geometry unchanged",
+      "sha256": "478275a03fef59c028f154c5397e8155f33f1c3aae119342564caf14dd3ce226",
+      "approval": "User explicitly accepted this additional menu outline on 2026-12-05; see docs/design/native-qt-20261205/implementation.md"
+    },
+    {
+      "file": "arrow-back-up.svg",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/arrow-back-up.svg",
+      "upstream_sha256": "42a20a833068ac155cc2e3a4176a9e80a918cc62c8bf48d3f826a2c47bde739d",
+      "modification": "stroke currentColor to white #ffffff for the existing dark input-menu contract; geometry unchanged",
+      "sha256": "cd03af99546e3917ea723e6c8e057c7f2080041a96ab83f5a47ca53f108ef013",
+      "approval": "User explicitly accepted this additional menu outline on 2026-12-05; see docs/design/native-qt-20261205/implementation.md"
+    }
+  ]
+}

@@ -1,0 +1,1421 @@
+{
+  "generated_at": "2026-12-11T03:56:52.954006+00:00",
+  "base_commit": "447d6a07",
+  "abc_sha256": "949b254940c4e25d2ea01c72351a4254d3017d23d03e5e37dc303f4d7a85c3ec",
+  "public_navigation_targets": [
+    "adventure",
+    "armor",
+    "awaken",
+    "bar",
+    "battle",
+    "camp",
+    "college",
+    "dragoon",
+    "forever_land",
+    "mainline",
+    "role_equip",
+    "trial_tower",
+    "weapon",
+    "weapon2",
+    "zoom"
+  ],
+  "counts": {
+    "verified": 18,
+    "unverified": 40,
+    "failed": 2
+  },
+  "full_replay": {
+    "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl",
+    "requests": 19,
+    "inputs": 31,
+    "native_scene_confirmation": true,
+    "steps": [
+      {
+        "event": "page_step_observed",
+        "step": "mainline_back",
+        "before": "mainline",
+        "after": "battle",
+        "before_scene": "RpgMainLineScene",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "tab_camp",
+        "before": "battle",
+        "after": "camp",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_prev",
+        "before": "camp",
+        "after": "camp",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgCamp",
+        "before_camp_page": 1,
+        "after_camp_page": 0,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_weapon",
+        "before": "camp",
+        "after": "weapon",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgWeapon",
+        "before_camp_page": 0,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "weapon",
+        "after": "camp",
+        "before_scene": "RpgWeapon",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 0,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_weapon2",
+        "before": "camp",
+        "after": "weapon2",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgWeapon2",
+        "before_camp_page": 0,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "weapon2",
+        "after": "camp",
+        "before_scene": "RpgWeapon2",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 0,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_next",
+        "before": "camp",
+        "after": "camp",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgCamp",
+        "before_camp_page": 0,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_armor",
+        "before": "camp",
+        "after": "armor",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgArmor",
+        "before_camp_page": 1,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "armor",
+        "after": "camp",
+        "before_scene": "RpgArmor",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_college",
+        "before": "camp",
+        "after": "college",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgRoleCollege",
+        "before_camp_page": 1,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "college",
+        "after": "camp",
+        "before_scene": "RpgRoleCollege",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_role_equip",
+        "before": "camp",
+        "after": "role_equip",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgRoleGalaxySuit",
+        "before_camp_page": 1,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "role_equip",
+        "after": "camp",
+        "before_scene": "RpgRoleGalaxySuit",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_dragoon",
+        "before": "camp",
+        "after": "dragoon",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgDragoonSystemView",
+        "before_camp_page": 1,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "dragoon",
+        "after": "camp",
+        "before_scene": "RpgDragoonSystemView",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 1,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_next",
+        "before": "camp",
+        "after": "camp",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgCamp",
+        "before_camp_page": 1,
+        "after_camp_page": 2,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_bar",
+        "before": "camp",
+        "after": "bar",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgBar",
+        "before_camp_page": 2,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "bar",
+        "after": "camp",
+        "before_scene": "RpgBar",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 2,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_entry_awaken",
+        "before": "camp",
+        "after": "awaken",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgAwaken",
+        "before_camp_page": 2,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "camp_back",
+        "before": "awaken",
+        "after": "camp",
+        "before_scene": "RpgAwaken",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 2,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "tab_battle",
+        "before": "camp",
+        "after": "battle",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": 2,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "battle_entry_forever_land",
+        "before": "battle",
+        "after": "forever_land",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "ForeverLandScene",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "forever_back",
+        "before": "forever_land",
+        "after": "battle",
+        "before_scene": "ForeverLandScene",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "battle_entry_trial_tower",
+        "before": "battle",
+        "after": "trial_tower",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [
+          "TrialTowerPanel"
+        ],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "trial_close",
+        "before": "trial_tower",
+        "after": "battle",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [
+          "TrialTowerPanel"
+        ],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "battle_entry_zoom",
+        "before": "battle",
+        "after": "zoom",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "RpgZoom",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "zoom_back",
+        "before": "zoom",
+        "after": "camp",
+        "before_scene": "RpgZoom",
+        "after_scene": "RpgCamp",
+        "before_camp_page": null,
+        "after_camp_page": 2,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "tab_battle",
+        "before": "camp",
+        "after": "battle",
+        "before_scene": "RpgCamp",
+        "after_scene": "RpgMapLobby",
+        "before_camp_page": 2,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "open_mainline",
+        "before": "battle",
+        "after": "mainline_select",
+        "before_scene": "RpgMapLobby",
+        "after_scene": "RpgMainLineSelect",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      },
+      {
+        "event": "page_step_observed",
+        "step": "select_mainline",
+        "before": "mainline_select",
+        "after": "mainline",
+        "before_scene": "RpgMainLineSelect",
+        "after_scene": "RpgMainLineScene",
+        "before_camp_page": null,
+        "after_camp_page": null,
+        "before_overlays": [],
+        "after_overlays": [],
+        "evidence_log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+      }
+    ],
+    "input_localization": {
+      "live_fairygui_bounds": 4,
+      "owned_window_ocr_legacy_menu": 24,
+      "owned_window_template_camp_arrow": 3
+    }
+  },
+  "successes": [
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959128755142600.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959178242327600.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959178242327600.jsonl"
+    },
+    {
+      "target": "dragoon",
+      "page": "dragoon",
+      "scene": "RpgDragoonSystemView",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959178242327600.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959178242327600.jsonl"
+    },
+    {
+      "target": "role_equip",
+      "page": "role_equip",
+      "scene": "RpgRoleGalaxySuit",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959325357677200.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959325357677200.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959508690757700.jsonl"
+    },
+    {
+      "target": "forever_land",
+      "page": "forever_land",
+      "scene": "ForeverLandScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959608720307100.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959660881436900.jsonl"
+    },
+    {
+      "target": "forever_land",
+      "page": "forever_land",
+      "scene": "ForeverLandScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959660881436900.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796959660881436900.jsonl"
+    },
+    {
+      "target": "trial_tower",
+      "page": "trial_tower",
+      "scene": "RpgMapLobby",
+      "overlays": [
+        "TrialTowerPanel"
+      ],
+      "log": ".tmp\\game-page-expansion\\batch-1796959945637398900.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960028783505300.jsonl"
+    },
+    {
+      "target": "trial_tower",
+      "page": "trial_tower",
+      "scene": "RpgMapLobby",
+      "overlays": [
+        "TrialTowerPanel"
+      ],
+      "log": ".tmp\\game-page-expansion\\batch-1796960028783505300.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960028783505300.jsonl"
+    },
+    {
+      "target": "zoom",
+      "page": "zoom",
+      "scene": "RpgZoom",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960093439041900.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "forever_land",
+      "page": "forever_land",
+      "scene": "ForeverLandScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "trial_tower",
+      "page": "trial_tower",
+      "scene": "RpgMapLobby",
+      "overlays": [
+        "TrialTowerPanel"
+      ],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "mainline",
+      "page": "mainline",
+      "scene": "RpgMainLineScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960172626031700.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "weapon",
+      "page": "weapon",
+      "scene": "RpgWeapon",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "weapon2",
+      "page": "weapon2",
+      "scene": "RpgWeapon2",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "armor",
+      "page": "armor",
+      "scene": "RpgArmor",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "college",
+      "page": "college",
+      "scene": "RpgRoleCollege",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "role_equip",
+      "page": "role_equip",
+      "scene": "RpgRoleGalaxySuit",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "dragoon",
+      "page": "dragoon",
+      "scene": "RpgDragoonSystemView",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "bar",
+      "page": "bar",
+      "scene": "RpgBar",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "awaken",
+      "page": "awaken",
+      "scene": "RpgAwaken",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "forever_land",
+      "page": "forever_land",
+      "scene": "ForeverLandScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "trial_tower",
+      "page": "trial_tower",
+      "scene": "RpgMapLobby",
+      "overlays": [
+        "TrialTowerPanel"
+      ],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "zoom",
+      "page": "zoom",
+      "scene": "RpgZoom",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "battle",
+      "page": "battle",
+      "scene": "RpgMapLobby",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "mainline",
+      "page": "mainline",
+      "scene": "RpgMainLineScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796960467852543800.jsonl"
+    },
+    {
+      "target": "trial_tower",
+      "page": "trial_tower",
+      "scene": "RpgMapLobby",
+      "overlays": [
+        "TrialTowerPanel"
+      ],
+      "log": ".tmp\\game-page-expansion\\batch-1796961085873137200.jsonl"
+    },
+    {
+      "target": "mainline",
+      "page": "mainline",
+      "scene": "RpgMainLineScene",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\batch-1796961085873137200.jsonl"
+    },
+    {
+      "target": "armor",
+      "page": "armor",
+      "scene": "RpgArmor",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-armor-1796958783901589500.jsonl"
+    },
+    {
+      "target": "awaken",
+      "page": "awaken",
+      "scene": "RpgAwaken",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-awaken-1796959061928740500.jsonl"
+    },
+    {
+      "target": "bar",
+      "page": "bar",
+      "scene": "RpgBar",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-bar-1796958982166698200.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-camp-1796958455450084400.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-camp-1796958714782952300.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-camp-1796958866587401700.jsonl"
+    },
+    {
+      "target": "camp",
+      "page": "camp",
+      "scene": "RpgCamp",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-camp-1796958904218463600.jsonl"
+    },
+    {
+      "target": "college",
+      "page": "college",
+      "scene": "RpgRoleCollege",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-college-1796958892833470500.jsonl"
+    },
+    {
+      "target": "weapon",
+      "page": "weapon",
+      "scene": "RpgWeapon",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-weapon-1796958631801137200.jsonl"
+    },
+    {
+      "target": "weapon2",
+      "page": "weapon2",
+      "scene": "RpgWeapon2",
+      "overlays": [],
+      "log": ".tmp\\game-page-expansion\\live-weapon2-1796958670756583500.jsonl"
+    }
+  ],
+  "failures": [
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "未确认无战斗队伍，拒绝战场页签切换",
+      "no_retry": true,
+      "target_requested": "battle",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959128755142600.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "无法从绑定窗口菜单唯一识别“佣兵装备”",
+      "no_retry": true,
+      "target_requested": "role_equip",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959178242327600.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "后台输入后未到达稳定新页面；未重复点击",
+      "no_retry": true,
+      "target_requested": "team_camp",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959325357677200.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "后台输入后未到达稳定新页面；未重复点击",
+      "no_retry": true,
+      "target_requested": "forever_land",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959508690757700.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "冒险页签未启用或已选中；不以选中样式冒充目标页面",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959608720307100.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "无法从绑定窗口菜单唯一识别“试炼之塔”",
+      "no_retry": true,
+      "target_requested": "trial_tower",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959660881436900.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "BackgroundClickTimeout",
+      "detail": "后台点击 up 消息等待超时",
+      "no_retry": true,
+      "target_requested": "trial_tower",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959762599040200.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "弹窗坐标根尚未核验，不猜测屏幕位置",
+      "no_retry": true,
+      "target_requested": "battle",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796959945637398900.jsonl"
+    },
+    {
+      "event": "batch_failed",
+      "error": "SceneChanged",
+      "detail": "无法从绑定窗口菜单唯一识别“极速挑战”",
+      "no_retry": true,
+      "target_requested": "adventure_guide",
+      "evidence_log": ".tmp\\game-page-expansion\\batch-1796960028783505300.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "awaken",
+      "error": "SceneChanged",
+      "detail": "无法从绑定窗口菜单唯一识别“研究室”",
+      "no_retry": true,
+      "target_requested": "awaken",
+      "evidence_log": ".tmp\\game-page-expansion\\live-awaken-1796959006601409300.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "bank",
+      "error": "SceneChanged",
+      "detail": "营地下一页按钮不可用",
+      "no_retry": true,
+      "target_requested": "bank",
+      "evidence_log": ".tmp\\game-page-expansion\\live-bank-1796958949741595500.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "battle",
+      "error": "SceneChanged",
+      "detail": "系统返回被屏蔽或绑定了自定义回调，禁止猜测执行",
+      "no_retry": true,
+      "target_requested": "battle",
+      "evidence_log": ".tmp\\game-page-expansion\\live-battle-1796958836451160300.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "camp",
+      "error": "AirMemoryError",
+      "detail": "弹窗集合不是数组",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\live-camp-1796958041891833800.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "camp",
+      "error": "SceneChanged",
+      "detail": "识别期间页面或导航控件已变化，未发送输入",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\live-camp-1796958367133606400.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "camp",
+      "error": "BackgroundClickTimeout",
+      "detail": "后台点击 up 消息等待超时",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\live-camp-1796958429005040500.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "camp",
+      "error": "SceneChanged",
+      "detail": "系统返回被屏蔽或绑定了自定义回调，禁止猜测执行",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\live-camp-1796958812539230600.jsonl"
+    },
+    {
+      "event": "verification_failed",
+      "target": "camp",
+      "error": "RuntimeError",
+      "detail": "Foreground/cursor changed before input; pause exploration",
+      "no_retry": true,
+      "target_requested": "camp",
+      "evidence_log": ".tmp\\game-page-expansion\\live-camp-1796959074786324000.jsonl"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "root",
+      "id": "lobby.view.main.hallModel:HallModePanel",
+      "status": "verified",
+      "reason": "原生根视图和切换已实测"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.channel:ChannelView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.roomlist:HallView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.room:RoomView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "globalRoom.view.roomlist:GlobalHallView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "globalRoom.view.room:GlobalRoomView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.match:MatchView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.NewLadder:NewLadderPanel",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.holidayMatch:HolidayMatchView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.stormMatch:StormMatchPanel",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.main.limitExercise:LimitExerciseMatchView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.main.festival:FestivalMatchView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.main.pvpChallenge:PvpChallengeMatchView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.storage.newui:NewStorageSubView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.NewShop:NewShopPanel",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.main.entrance:EntranceView",
+      "status": "unverified",
+      "reason": "尚无已审核的进入和返回执行路径；房间类不通过创建/加入房间强行验证"
+    },
+    {
+      "kind": "root",
+      "id": "lobby.view.rpg:RpgView",
+      "status": "verified",
+      "reason": "原生根视图和切换已实测"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_MAP",
+      "class": "RpgMapLobby",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_CAMP",
+      "class": "RpgCamp",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_CAMP",
+      "class": "RpgTeamCamp",
+      "status": "failed",
+      "reason": "点击战队营地后15秒内未到达；未强行加入战队，未重复点击"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_ARMOR",
+      "class": "RpgArmor",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_BANK",
+      "class": "RpgBank",
+      "status": "failed",
+      "reason": "旧注册项仍在，但实际营地三页不含id=2；到末页后禁用按钮阻止继续，未点击银行"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_MARKET",
+      "class": "RpgMarket",
+      "status": "unverified",
+      "reason": "当前营地三页实际配置不含旧id=4/5，没有猜测旧入口或直接发送通知绕过"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_CHIP",
+      "class": "RpgChip",
+      "status": "unverified",
+      "reason": "当前营地三页实际配置不含旧id=4/5，没有猜测旧入口或直接发送通知绕过"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_XPSKILL",
+      "class": "RpgDragoonSystemView",
+      "status": "unverified",
+      "reason": "与UI_DRAGOON_SYSTEM共用场景类，未验证id=6的独立入口，不合并计数"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_WEAPON",
+      "class": "RpgWeapon",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_WEAPON2",
+      "class": "RpgWeapon2",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_FIGHT",
+      "class": "RpgFightTab",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_BAR",
+      "class": "RpgBar",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_BASE",
+      "class": "RpgTeamBase",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_AWAKEN",
+      "class": "RpgAwaken",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_BUILD",
+      "class": "RpgTeamBuild",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_SECRET_SCENE",
+      "class": "RpgSecretScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_KING_SCENE",
+      "class": "RpgKingScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_NEW_YEAR_PIG_SCENE",
+      "class": "RpgNewYearPigScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_ROLE_COLLEGE",
+      "class": "RpgRoleCollege",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_ROLE_EQUIP",
+      "class": "RpgRoleGalaxySuit",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_BATTLEFIELD",
+      "class": "RpgTeamBattleField",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_BATTLEMATCH",
+      "class": "RpgTeamMatch",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TAEM_MARKET",
+      "class": "RpgTeamMarket",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_TECH",
+      "class": "RpgTech",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_LEGION_TECHNOLOGY",
+      "class": "RpgLegionTechnology",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TEAM_LEGION_STORAGE",
+      "class": "RpgLegionStorage",
+      "status": "unverified",
+      "reason": "战队营地入口未到达，依赖该入口的子页面未执行；未加入或创建战队"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_DRAGOON_SYSTEM",
+      "class": "RpgDragoonSystemView",
+      "status": "verified",
+      "reason": "营地原生id=14入口到RpgDragoonSystemView并返回；不把同类另一ID的路径算成功",
+      "exact_ui_id_from_class_alone": false
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_DRAGOON_CHIP",
+      "class": "RpgDragoonChip",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_ACTIVITY_SHOP",
+      "class": "RpgActivityShop",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_LOST_CITY",
+      "class": "RpgLostCityScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_FESTIVAL",
+      "class": "FestivalBattleGather",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_SOLOLEAGUE",
+      "class": "SoloLeagueMatch",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_ZOOM",
+      "class": "RpgZoom",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_BIOCHEMISTRY",
+      "class": "RpgMap_Biochemistry",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TERRITORY",
+      "class": "RpgTerritory",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_FAMILY",
+      "class": "RpgHomeScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_PEAK",
+      "class": "PeakPanel",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_FOREVER_LAND",
+      "class": "ForeverLandScene",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_RPG_MAIN_LINE",
+      "class": "RpgMainLineScene",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_STAR_WALKER",
+      "class": "StarWalkerScene",
+      "status": "unverified",
+      "reason": "本轮未实际进入；无已审核的可执行往返路径，不以注册存在代替验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_NEW_PLAYER_FAST",
+      "class": "NewPlayerFastScene",
+      "status": "verified",
+      "reason": "恢复客户端后的大厅入口实机出现新手指引；已实际点击并返回战场，早期请求标志误判亦保留"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_RPG_MAIN_LINE_SELECT",
+      "class": "RpgMainLineSelect",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    },
+    {
+      "kind": "rpg",
+      "id": "UI_TRIALTOWER",
+      "class": "TrialTowerPanel",
+      "status": "verified",
+      "reason": "原生实际场景/弹窗读回及对应导航路径已验证"
+    }
+  ],
+  "client_recovery": {
+    "old_lobby_pid": 38208,
+    "new_lobby_pid": 39824,
+    "cause": "unconfirmed; no recent Application Error found",
+    "action": "original authenticated host, same played-server bookmark, no credentials or account/server change",
+    "first_attempt": "outer Login Frame WM click ignored;60s timeout retained",
+    "corrected_attempt": "verified same-PID CEF input child, one click; new native lobby fingerprint matched"
+  },
+  "development_failures": [
+    "research helper redundantly removed consumed --current flag; fixed",
+    "read-only diagnostic incorrectly assumed memory context manager; fixed with finally close",
+    "bare Python diagnostic lacked .deps psutil path; fixed helper",
+    "quoted constructor angle brackets required shell quoting; corrected",
+    "RED test reports retained for route expansion, requested-flag arrival and template/dispatch checks"
+  ],
+  "unverified_platforms": [
+    "private desktop",
+    "minimized capture",
+    "other client sizes or DPI",
+    "all root and game subpages"
+  ],
+  "independent_review": "not performed under user solo direction",
+  "final_game_state": "mainline menu, no battle started, no game close requested",
+  "tests_report": ".tmp/test-logs/dev-check-related-1796961206452352100.json",
+  "coverage_log": "logs\\2026-12-11\\page-navigation-11-56-52-b0cf44ef.jsonl"
+}

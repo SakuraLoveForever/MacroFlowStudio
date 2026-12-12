@@ -1,0 +1,104 @@
+{
+  "name": "微端窗口助手",
+  "description": "安装后常驻：缩放屏蔽（不弹提示）、窗口整理、后台保活、防 6 秒关闭、自动修复代理补丁（来源：傻傻居居老棉裤 1.16 分析）",
+  "type": "script",
+  "entry": "main.py",
+  "settings": {
+    "title": "微端窗口助手设置",
+    "fields": [
+      {
+        "key": "display_mode",
+        "label": "画面",
+        "type": "choice",
+        "default": "keep",
+        "group": "功能",
+        "options": [
+          {
+            "value": "keep",
+            "label": "不修改（保持游戏自己的设置）"
+          },
+          {
+            "value": "native",
+            "label": "原生清晰（Use Native）"
+          },
+          {
+            "value": "stretch",
+            "label": "200% 拉伸（1260×840 + DPI 兼容）"
+          }
+        ],
+        "hint": "安装时按这里设置画面；解除安装会还原成安装前的值"
+      },
+      {
+        "key": "scaling_guard",
+        "label": "缩放屏蔽（不弹提示）",
+        "type": "bool",
+        "default": true,
+        "group": "功能",
+        "hint": "装 version.dll 代理：进程内把缩放固定成 96，并在异常时关掉提示框；同时写 DPI 兼容层"
+      },
+      {
+        "key": "hide_auxiliary",
+        "label": "隐藏外置聊天框",
+        "type": "bool",
+        "default": true,
+        "group": "功能",
+        "hint": "由 version.dll 代理在游戏进程里持续隐藏外置聊天框（微端目录 chat/AirAloneChat.exe 的窗口），装好后不启动本软件也生效，直到解除安装"
+      },
+      {
+        "key": "lock_size",
+        "label": "锁定客户区分辨率",
+        "type": "bool",
+        "default": false,
+        "group": "功能",
+        "hint": "默认关闭；打开后把客户区拉成下面的目标分辨率"
+      },
+      {
+        "key": "keepalive",
+        "label": "后台保活（防失活）",
+        "type": "bool",
+        "default": false,
+        "group": "功能"
+      },
+      {
+        "key": "block_exit",
+        "label": "防 6 秒关闭（会拦截客户端退出）",
+        "type": "bool",
+        "default": false,
+        "group": "功能",
+        "hint": "勾选后关窗 2 秒才放行，或点「结束微端」"
+      },
+      {
+        "key": "auto_repair",
+        "label": "自动修复补丁（被还原时重装）",
+        "type": "bool",
+        "default": true,
+        "group": "功能",
+        "hint": "启动器把 version.dll 换回原版时，守护每 30 秒检查并重装"
+      },
+      {
+        "key": "target_size",
+        "label": "目标客户区",
+        "type": "size",
+        "default": [
+          1920,
+          1080
+        ],
+        "group": "参数",
+        "enabled_by": "lock_size",
+        "hint": "只有勾选「锁定客户区分辨率」时才生效"
+      },
+      {
+        "key": "client_dir",
+        "label": "微端目录",
+        "type": "folder",
+        "default": "",
+        "group": "参数",
+        "hint": "填入包含 MicroClient.exe 的目录（代理、guard.ini、DPI 兼容层都写到这里）；留空自动查找"
+      }
+    ]
+  },
+  "resident": {
+    "service": "microclient_tools"
+  },
+  "version": "2026.11.21"
+}

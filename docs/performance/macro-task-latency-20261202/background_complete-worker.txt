@@ -1,0 +1,33 @@
+         4316 function calls (4308 primitive calls) in 0.001 seconds
+
+   Ordered by: cumulative time
+   List reduced from 84 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:103(job)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:47(compute)
+        1    0.000    0.000    0.001    0.001 {built-in method builtins.sum}
+     4097    0.000    0.000    0.000    0.000 test_task_latency.py:48(<genexpr>)
+        3    0.000    0.000    0.000    0.000 threading.py:641(wait)
+        2    0.000    0.000    0.000    0.000 threading.py:327(wait)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      2/1    0.000    0.000    0.000    0.000 test_task_latency.py:42(must_wait)
+        2    0.000    0.000    0.000    0.000 playback.py:395(_emit)
+        3    0.000    0.000    0.000    0.000 threading.py:620(set)
+        1    0.000    0.000    0.000    0.000 playback.py:695(start_background_job)
+        2    0.000    0.000    0.000    0.000 test_task_latency.py:90(callback)
+        1    0.000    0.000    0.000    0.000 playback.py:585(_start)
+        8    0.000    0.000    0.000    0.000 test_task_latency.py:58(add)
+        3    0.000    0.000    0.000    0.000 threading.py:428(notify_all)
+        1    0.000    0.000    0.000    0.000 contextlib.py:515(enter_context)
+        1    0.000    0.000    0.000    0.000 contextlib.py:625(close)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.next}
+        3    0.000    0.000    0.000    0.000 threading.py:398(notify)
+        1    0.000    0.000    0.000    0.000 contextlib.py:571(__exit__)
+        2    0.000    0.000    0.000    0.000 private_execution.py:34(private_execution_scope)
+        1    0.000    0.000    0.000    0.000 contextlib.py:136(__enter__)
+        1    0.000    0.000    0.000    0.000 loader.py:60(feature_import)
+        4    0.000    0.000    0.000    0.000 playback.py:422(running)
+        1    0.000    0.000    0.000    0.000 contextlib.py:145(__exit__)
+
+

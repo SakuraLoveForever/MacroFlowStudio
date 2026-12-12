@@ -1,0 +1,4 @@
+# Optional background adventure room plugin, installed in .deps for run.bat.
+frida==17.26.1
+Py3AMF==0.9.1
+defusedxml==0.7.1

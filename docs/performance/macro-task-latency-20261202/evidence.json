@@ -1,0 +1,4455 @@
+{
+  "source_manifest": {
+    "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+    "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+    "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+    "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+    "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+    "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+    "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+    "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+    "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+    "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+    "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+    "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+    "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+    "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+    "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+    "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+    "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+    "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+    "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+    "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+    "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+    "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+    "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+    "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+    "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+    "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+    "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+    "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+    "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+  },
+  "reports": [
+    {
+      "nonce": "f4873e1a345545bb962168e944b63a91",
+      "index": 0,
+      "source_manifest": {
+        "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+        "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+        "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+        "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+        "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+        "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+        "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+        "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+        "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+        "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+        "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+        "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+        "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+        "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+        "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+        "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+        "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+        "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+        "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+        "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+        "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+        "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+        "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+        "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+        "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+        "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+        "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+        "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+        "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+      },
+      "mode": "timing",
+      "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+      "psutil": "7.2.2",
+      "rows": [
+        {
+          "workload": "background_complete",
+          "wall_ns": 1226400,
+          "cpu_ns": 0,
+          "rss_before": 102293504,
+          "rss_after": 102395904,
+          "process_peak_wset": 102416384,
+          "metrics": {
+            "start_return_ns": 734800,
+            "worker_enter_ns": 711800,
+            "busy_return_ns": 19500
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 658400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 701800,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1370200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1393200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1400800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1417600,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1420300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1656700,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1678300,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1685600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1829200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "script_adapter_complete",
+          "wall_ns": 662700,
+          "cpu_ns": 15625000,
+          "rss_before": 102416384,
+          "rss_after": 102424576,
+          "process_peak_wset": 102449152,
+          "metrics": {
+            "start_return_ns": 253900,
+            "worker_enter_ns": 236100,
+            "busy_return_ns": 12100
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 539100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 572100,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 775200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 793000,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 796800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 805500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 808900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1041300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1063300,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1069200,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1152900,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "workflow_adapter_complete",
+          "wall_ns": 832200,
+          "cpu_ns": 0,
+          "rss_before": 102428672,
+          "rss_after": 102436864,
+          "process_peak_wset": 102461440,
+          "metrics": {
+            "start_return_ns": 231600,
+            "worker_enter_ns": 214800,
+            "busy_return_ns": 10600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 731100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 771700,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 945900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 962700,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 966700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 975400,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 977300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1197100,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1213900,
+              "thread": "worker",
+              "running": true,
+              "ok": true,
+              "stopped": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1218100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1294200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "64bda894b3b5e4bac82b454d2aa261e39784a8e21fd4fbf25376d97019eacd7e",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_cancel",
+          "wall_ns": 657600,
+          "cpu_ns": 0,
+          "rss_before": 102440960,
+          "rss_after": 102461440,
+          "process_peak_wset": 102486016,
+          "metrics": {
+            "start_return_ns": 274600,
+            "worker_enter_ns": 257400,
+            "busy_return_ns": 10400,
+            "stop_return_ns": 4100,
+            "stop_settled_ns": 327300
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 486200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 506700,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 743600,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 760800,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 763200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 771600,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 773600,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 777400,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 781500,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 794200,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 992700,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1012400,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1015800,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1104700,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "ff2e20665f17f1da216ea708a0a5b42b28e7a454efb7a9d03a8f8236bd736472",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_resume",
+          "wall_ns": 672800,
+          "cpu_ns": 0,
+          "rss_before": 102465536,
+          "rss_after": 102469632,
+          "process_peak_wset": 102494208,
+          "metrics": {
+            "start_return_ns": 226600,
+            "worker_enter_ns": 211900,
+            "busy_return_ns": 11300
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 515600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 533600,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 727500,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 742200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 744200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 753400,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 755500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 768300,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 769800,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 791400,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 834700,
+              "thread": "owner",
+              "running": true,
+              "paused": false
+            },
+            {
+              "name": "resume_return",
+              "at_ns": 836100,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_resumed",
+              "at_ns": 849300,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1052300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1066600,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1069900,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1154100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "018fe8b48a844dc45fb3cadd7fc40a084e912b3d12b86ff20e3e357844116c92",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_cancel",
+          "wall_ns": 438900,
+          "cpu_ns": 0,
+          "rss_before": 102473728,
+          "rss_after": 102481920,
+          "process_peak_wset": 102506496,
+          "metrics": {
+            "start_return_ns": 215000,
+            "worker_enter_ns": 199300,
+            "busy_return_ns": 9600,
+            "stop_return_ns": 7400,
+            "stop_settled_ns": 125000
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 509200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 526100,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 708500,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 724200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 727600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 735200,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 737200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 747300,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 749000,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 767900,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 794400,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 801800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 832300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 835700,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 919400,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a6566d15cc85ae445465cbe333863a29561d98a5d67b11ce6c5423a5889292e",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "background_fail",
+          "wall_ns": 1875600,
+          "cpu_ns": 0,
+          "rss_before": 102481920,
+          "rss_after": 102522880,
+          "process_peak_wset": 102559744,
+          "metrics": {
+            "start_return_ns": 164800,
+            "worker_enter_ns": 150300,
+            "busy_return_ns": 9200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 461200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 475500,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 611500,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 626000,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 629400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 636800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 638600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_log",
+              "at_ns": 2201800,
+              "thread": "worker",
+              "running": true
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2209600,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2213000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2305100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a9924f1a967747d1765486204ce739aa584ac7348b771deab4f1f2c094509e6",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "context_stop_idle",
+          "wall_ns": 561800,
+          "cpu_ns": 0,
+          "rss_before": 102526976,
+          "rss_after": 102535168,
+          "process_peak_wset": 102559744,
+          "metrics": {
+            "start_return_ns": 170900,
+            "worker_enter_ns": 153300,
+            "busy_return_ns": 13300,
+            "stop_return_ns": 34700,
+            "stop_settled_ns": 341200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 623900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 637500,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 777200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 794800,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 798800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 809900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 812100,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 817600,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 828800,
+              "thread": "owner"
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 847900,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 852300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 865900,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1063900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1078900,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1081700,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1158800,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "82e4ff9868d711f23d647953566eab045a638fc49f4dbc0e3329d01c9970b46f",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "context_stop_recovery_snapshot",
+          "wall_ns": 1921700,
+          "cpu_ns": 15625000,
+          "rss_before": 102567936,
+          "rss_after": 102576128,
+          "process_peak_wset": 102596608,
+          "metrics": {
+            "start_return_ns": 229100,
+            "worker_enter_ns": 212200,
+            "busy_return_ns": 11900,
+            "stop_return_ns": 1624900,
+            "stop_settled_ns": 1636400
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 2536000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 2555900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 2748200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 2765100,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 2770400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 2780100,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 2782300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 2788700,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 2796900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 2831700,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 3037200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 3054500,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 3058100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 4408500,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 4413600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 4425100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "c035b0dfea43c6793856e36eab78fc3fa8b17f6db8f4ebc9a460539f8efd847c",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        }
+      ]
+    },
+    {
+      "nonce": "72fa4adcb4b147f2880febb273715853",
+      "index": 1,
+      "source_manifest": {
+        "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+        "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+        "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+        "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+        "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+        "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+        "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+        "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+        "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+        "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+        "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+        "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+        "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+        "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+        "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+        "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+        "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+        "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+        "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+        "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+        "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+        "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+        "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+        "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+        "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+        "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+        "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+        "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+        "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+      },
+      "mode": "timing",
+      "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+      "psutil": "7.2.2",
+      "rows": [
+        {
+          "workload": "background_complete",
+          "wall_ns": 1074700,
+          "cpu_ns": 0,
+          "rss_before": 102780928,
+          "rss_after": 102887424,
+          "process_peak_wset": 102903808,
+          "metrics": {
+            "start_return_ns": 646000,
+            "worker_enter_ns": 621200,
+            "busy_return_ns": 14600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 588300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 624300,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1209500,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1234300,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1240400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1253100,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1255000,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1470800,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1489600,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1495500,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1612500,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "script_adapter_complete",
+          "wall_ns": 552800,
+          "cpu_ns": 0,
+          "rss_before": 102907904,
+          "rss_after": 102916096,
+          "process_peak_wset": 102940672,
+          "metrics": {
+            "start_return_ns": 200600,
+            "worker_enter_ns": 183100,
+            "busy_return_ns": 9200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 480600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 510400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 663700,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 681200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 684800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 692200,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 694000,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 900200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 919500,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 923700,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 991600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "workflow_adapter_complete",
+          "wall_ns": 739700,
+          "cpu_ns": 15625000,
+          "rss_before": 102924288,
+          "rss_after": 102936576,
+          "process_peak_wset": 102961152,
+          "metrics": {
+            "start_return_ns": 198800,
+            "worker_enter_ns": 181100,
+            "busy_return_ns": 9700
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 599900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 629900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 781000,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 798700,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 801900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 809900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 811600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1021900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1038100,
+              "thread": "worker",
+              "running": true,
+              "ok": true,
+              "stopped": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1042100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1119300,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "64bda894b3b5e4bac82b454d2aa261e39784a8e21fd4fbf25376d97019eacd7e",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_cancel",
+          "wall_ns": 513300,
+          "cpu_ns": 0,
+          "rss_before": 102936576,
+          "rss_after": 102948864,
+          "process_peak_wset": 102973440,
+          "metrics": {
+            "start_return_ns": 163000,
+            "worker_enter_ns": 146600,
+            "busy_return_ns": 9000,
+            "stop_return_ns": 4000,
+            "stop_settled_ns": 304100
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 421200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 435300,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 567800,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 584200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 588200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 595300,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 597200,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 604100,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 608100,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 622700,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 818000,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 837400,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 841600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 908200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "ff2e20665f17f1da216ea708a0a5b42b28e7a454efb7a9d03a8f8236bd736472",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_resume",
+          "wall_ns": 568300,
+          "cpu_ns": 0,
+          "rss_before": 102961152,
+          "rss_after": 102961152,
+          "process_peak_wset": 102985728,
+          "metrics": {
+            "start_return_ns": 163000,
+            "worker_enter_ns": 145800,
+            "busy_return_ns": 11500
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 431200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 445400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 577000,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 594200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 598400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 607800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 609900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 619800,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 621300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 636400,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 670500,
+              "thread": "owner",
+              "running": true,
+              "paused": false
+            },
+            {
+              "name": "resume_return",
+              "at_ns": 671900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_resumed",
+              "at_ns": 685700,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 886300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 897500,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 900400,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 972800,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "018fe8b48a844dc45fb3cadd7fc40a084e912b3d12b86ff20e3e357844116c92",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_cancel",
+          "wall_ns": 373400,
+          "cpu_ns": 0,
+          "rss_before": 102973440,
+          "rss_after": 102981632,
+          "process_peak_wset": 103006208,
+          "metrics": {
+            "start_return_ns": 181700,
+            "worker_enter_ns": 167500,
+            "busy_return_ns": 9800,
+            "stop_return_ns": 7100,
+            "stop_settled_ns": 109500
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 433200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 449900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 600700,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 614900,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 618000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 625800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 627800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 635300,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 637000,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 654500,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 670600,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 677700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 702400,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 706000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 780100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a6566d15cc85ae445465cbe333863a29561d98a5d67b11ce6c5423a5889292e",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "background_fail",
+          "wall_ns": 1873800,
+          "cpu_ns": 0,
+          "rss_before": 102981632,
+          "rss_after": 103026688,
+          "process_peak_wset": 103059456,
+          "metrics": {
+            "start_return_ns": 192400,
+            "worker_enter_ns": 176800,
+            "busy_return_ns": 10000
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 436200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 451100,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 613000,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 628600,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 632200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 640400,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 642200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_log",
+              "at_ns": 2161000,
+              "thread": "worker",
+              "running": true
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2169200,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2173300,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2278200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a9924f1a967747d1765486204ce739aa584ac7348b771deab4f1f2c094509e6",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "context_stop_idle",
+          "wall_ns": 1004100,
+          "cpu_ns": 0,
+          "rss_before": 103030784,
+          "rss_after": 103034880,
+          "process_peak_wset": 103059456,
+          "metrics": {
+            "start_return_ns": 597400,
+            "worker_enter_ns": 575700,
+            "busy_return_ns": 12900,
+            "stop_return_ns": 27800,
+            "stop_settled_ns": 355800
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 574200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 592700,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1149900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1171600,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1174200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1184800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1187100,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 1192600,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 1200300,
+              "thread": "owner"
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 1217400,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 1220400,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 1248300,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1452500,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1472300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1475200,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1548400,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "82e4ff9868d711f23d647953566eab045a638fc49f4dbc0e3329d01c9970b46f",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "context_stop_recovery_snapshot",
+          "wall_ns": 1675600,
+          "cpu_ns": 0,
+          "rss_before": 103055360,
+          "rss_after": 103063552,
+          "process_peak_wset": 103084032,
+          "metrics": {
+            "start_return_ns": 197800,
+            "worker_enter_ns": 181600,
+            "busy_return_ns": 10600,
+            "stop_return_ns": 1420300,
+            "stop_settled_ns": 1430600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 2147700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 2165200,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 2329300,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 2345500,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 2347900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 2356500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 2358500,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 2362400,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 2368900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 2407300,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 2607800,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2627300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2630900,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 3778200,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 3782700,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 3793000,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "c035b0dfea43c6793856e36eab78fc3fa8b17f6db8f4ebc9a460539f8efd847c",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        }
+      ]
+    },
+    {
+      "nonce": "bc0bc74973b44ca0b447e230ca48a02e",
+      "index": 2,
+      "source_manifest": {
+        "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+        "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+        "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+        "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+        "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+        "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+        "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+        "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+        "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+        "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+        "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+        "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+        "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+        "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+        "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+        "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+        "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+        "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+        "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+        "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+        "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+        "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+        "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+        "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+        "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+        "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+        "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+        "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+        "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+      },
+      "mode": "timing",
+      "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+      "psutil": "7.2.2",
+      "rows": [
+        {
+          "workload": "background_complete",
+          "wall_ns": 1075500,
+          "cpu_ns": 0,
+          "rss_before": 102584320,
+          "rss_after": 102690816,
+          "process_peak_wset": 102707200,
+          "metrics": {
+            "start_return_ns": 650300,
+            "worker_enter_ns": 631400,
+            "busy_return_ns": 14300
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 552000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 585900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1183400,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1202300,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1208400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1220500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1222700,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1436500,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1457800,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1464100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1580700,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "script_adapter_complete",
+          "wall_ns": 539500,
+          "cpu_ns": 0,
+          "rss_before": 102711296,
+          "rss_after": 102719488,
+          "process_peak_wset": 102744064,
+          "metrics": {
+            "start_return_ns": 213100,
+            "worker_enter_ns": 199700,
+            "busy_return_ns": 9800
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 434100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 462300,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 633800,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 647200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 650200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 658200,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 660000,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 850900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 869000,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 873600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 934600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "workflow_adapter_complete",
+          "wall_ns": 660300,
+          "cpu_ns": 0,
+          "rss_before": 102727680,
+          "rss_after": 102739968,
+          "process_peak_wset": 102764544,
+          "metrics": {
+            "start_return_ns": 192800,
+            "worker_enter_ns": 180600,
+            "busy_return_ns": 7900
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 554000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 582700,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 734600,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 746800,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 749700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 756100,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 757600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 945000,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 958200,
+              "thread": "worker",
+              "running": true,
+              "ok": true,
+              "stopped": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 961500,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1012500,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "64bda894b3b5e4bac82b454d2aa261e39784a8e21fd4fbf25376d97019eacd7e",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_cancel",
+          "wall_ns": 430000,
+          "cpu_ns": 0,
+          "rss_before": 102739968,
+          "rss_after": 102752256,
+          "process_peak_wset": 102776832,
+          "metrics": {
+            "start_return_ns": 125900,
+            "worker_enter_ns": 114500,
+            "busy_return_ns": 9400,
+            "stop_return_ns": 3600,
+            "stop_settled_ns": 262900
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 372400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 385500,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 486900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 498300,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 501300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 509000,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 510700,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 515700,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 519300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 532100,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 708300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 724300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 727000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 778600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "ff2e20665f17f1da216ea708a0a5b42b28e7a454efb7a9d03a8f8236bd736472",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_resume",
+          "wall_ns": 530100,
+          "cpu_ns": 0,
+          "rss_before": 102764544,
+          "rss_after": 102768640,
+          "process_peak_wset": 102793216,
+          "metrics": {
+            "start_return_ns": 133900,
+            "worker_enter_ns": 123200,
+            "busy_return_ns": 9000
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 406600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 418500,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 529800,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 540500,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 542400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 549500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 551400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 561400,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 562800,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 577000,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 611400,
+              "thread": "owner",
+              "running": true,
+              "paused": false
+            },
+            {
+              "name": "resume_return",
+              "at_ns": 612700,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_resumed",
+              "at_ns": 625800,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 822800,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 835700,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 840600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 912100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "018fe8b48a844dc45fb3cadd7fc40a084e912b3d12b86ff20e3e357844116c92",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_cancel",
+          "wall_ns": 318800,
+          "cpu_ns": 0,
+          "rss_before": 102776832,
+          "rss_after": 102780928,
+          "process_peak_wset": 102805504,
+          "metrics": {
+            "start_return_ns": 141200,
+            "worker_enter_ns": 127800,
+            "busy_return_ns": 7200,
+            "stop_return_ns": 4800,
+            "stop_settled_ns": 106500
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 392200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 404600,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 520000,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 533400,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 536400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 542000,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 543600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 551900,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 553300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 565100,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 580100,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 584900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 605400,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 608400,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 686600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a6566d15cc85ae445465cbe333863a29561d98a5d67b11ce6c5423a5889292e",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "background_fail",
+          "wall_ns": 1550500,
+          "cpu_ns": 0,
+          "rss_before": 102780928,
+          "rss_after": 102830080,
+          "process_peak_wset": 102866944,
+          "metrics": {
+            "start_return_ns": 142700,
+            "worker_enter_ns": 130300,
+            "busy_return_ns": 8800
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 386400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 399600,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 516700,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 529100,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 532400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 539600,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 541200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_log",
+              "at_ns": 1824400,
+              "thread": "worker",
+              "running": true
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1831200,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1834400,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1911500,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a9924f1a967747d1765486204ce739aa584ac7348b771deab4f1f2c094509e6",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "context_stop_idle",
+          "wall_ns": 806200,
+          "cpu_ns": 0,
+          "rss_before": 102830080,
+          "rss_after": 102834176,
+          "process_peak_wset": 102866944,
+          "metrics": {
+            "start_return_ns": 440900,
+            "worker_enter_ns": 424500,
+            "busy_return_ns": 36500,
+            "stop_return_ns": 24400,
+            "stop_settled_ns": 295300
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 490900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 503400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 915400,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 931800,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 935000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 969700,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 971500,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 976800,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 983600,
+              "thread": "owner"
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 998600,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 1001200,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 1015000,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1189300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1203800,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1206800,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1272100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "82e4ff9868d711f23d647953566eab045a638fc49f4dbc0e3329d01c9970b46f",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "context_stop_recovery_snapshot",
+          "wall_ns": 1422300,
+          "cpu_ns": 15625000,
+          "rss_before": 102854656,
+          "rss_after": 102862848,
+          "process_peak_wset": 102883328,
+          "metrics": {
+            "start_return_ns": 150700,
+            "worker_enter_ns": 135900,
+            "busy_return_ns": 7800,
+            "stop_return_ns": 1221800,
+            "stop_settled_ns": 1231200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 1506500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 1520500,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1642400,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1657200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1660500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1666600,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1668300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 1673100,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 1679200,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 1708400,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1884200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1897700,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1900600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 2890800,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 2894900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2904300,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "c035b0dfea43c6793856e36eab78fc3fa8b17f6db8f4ebc9a460539f8efd847c",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        }
+      ]
+    },
+    {
+      "nonce": "33a4d321afc44f949ca582fedf8b61ae",
+      "index": 3,
+      "source_manifest": {
+        "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+        "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+        "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+        "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+        "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+        "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+        "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+        "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+        "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+        "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+        "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+        "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+        "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+        "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+        "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+        "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+        "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+        "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+        "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+        "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+        "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+        "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+        "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+        "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+        "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+        "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+        "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+        "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+        "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+      },
+      "mode": "timing",
+      "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+      "psutil": "7.2.2",
+      "rows": [
+        {
+          "workload": "background_complete",
+          "wall_ns": 1380500,
+          "cpu_ns": 0,
+          "rss_before": 102707200,
+          "rss_after": 102813696,
+          "process_peak_wset": 102830080,
+          "metrics": {
+            "start_return_ns": 940800,
+            "worker_enter_ns": 835400,
+            "busy_return_ns": 17200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 689800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 726400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1525200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1630600,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1639300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1654300,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1656500,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1872200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1893100,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1900000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2024200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "script_adapter_complete",
+          "wall_ns": 676900,
+          "cpu_ns": 0,
+          "rss_before": 102866944,
+          "rss_after": 102875136,
+          "process_peak_wset": 102899712,
+          "metrics": {
+            "start_return_ns": 300700,
+            "worker_enter_ns": 283700,
+            "busy_return_ns": 12000
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 491500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 520900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 775200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 792200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 794600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 802900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 806600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1013900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1037600,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1042600,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1126900,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "workflow_adapter_complete",
+          "wall_ns": 741500,
+          "cpu_ns": 0,
+          "rss_before": 102883328,
+          "rss_after": 102895616,
+          "process_peak_wset": 102920192,
+          "metrics": {
+            "start_return_ns": 192000,
+            "worker_enter_ns": 171500,
+            "busy_return_ns": 13000
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 628800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 658400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 800300,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 820800,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 826200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 836800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 839200,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1052400,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1066600,
+              "thread": "worker",
+              "running": true,
+              "ok": true,
+              "stopped": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1070800,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1142200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "64bda894b3b5e4bac82b454d2aa261e39784a8e21fd4fbf25376d97019eacd7e",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_cancel",
+          "wall_ns": 4070700,
+          "cpu_ns": 0,
+          "rss_before": 102895616,
+          "rss_after": 102907904,
+          "process_peak_wset": 102932480,
+          "metrics": {
+            "start_return_ns": 3699600,
+            "worker_enter_ns": 3681000,
+            "busy_return_ns": 13400,
+            "stop_return_ns": 4000,
+            "stop_settled_ns": 320100
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 431300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 444700,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 4112300,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 4130900,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 4135900,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 4147200,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 4149300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 4155300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 4159300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 4175600,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 4370400,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 4392200,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 4396100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 4475400,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "ff2e20665f17f1da216ea708a0a5b42b28e7a454efb7a9d03a8f8236bd736472",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_resume",
+          "wall_ns": 3096500,
+          "cpu_ns": 0,
+          "rss_before": 102920192,
+          "rss_after": 102920192,
+          "process_peak_wset": 102944768,
+          "metrics": {
+            "start_return_ns": 2609000,
+            "worker_enter_ns": 2579500,
+            "busy_return_ns": 9600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 439700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 453800,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 3019200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 3048700,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 3052100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 3059900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 3061700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 3072400,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 3073800,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 3088800,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 3123600,
+              "thread": "owner",
+              "running": true,
+              "paused": false
+            },
+            {
+              "name": "resume_return",
+              "at_ns": 3125900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_resumed",
+              "at_ns": 3220700,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 3414900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 3427600,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 3431000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 3508300,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "018fe8b48a844dc45fb3cadd7fc40a084e912b3d12b86ff20e3e357844116c92",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_cancel",
+          "wall_ns": 393700,
+          "cpu_ns": 0,
+          "rss_before": 102928384,
+          "rss_after": 102936576,
+          "process_peak_wset": 102961152,
+          "metrics": {
+            "start_return_ns": 164200,
+            "worker_enter_ns": 143600,
+            "busy_return_ns": 33700,
+            "stop_return_ns": 7100,
+            "stop_settled_ns": 112600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 427400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 443900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 571000,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 591600,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 596100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 627800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 629800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 637800,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 639100,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 660200,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 679600,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 686700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 713100,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 717000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 792200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a6566d15cc85ae445465cbe333863a29561d98a5d67b11ce6c5423a5889292e",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "background_fail",
+          "wall_ns": 1652700,
+          "cpu_ns": 0,
+          "rss_before": 102936576,
+          "rss_after": 102985728,
+          "process_peak_wset": 103018496,
+          "metrics": {
+            "start_return_ns": 165000,
+            "worker_enter_ns": 150200,
+            "busy_return_ns": 9200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 398500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 412100,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 548700,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 563500,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 566400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 573900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 575600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_log",
+              "at_ns": 1917800,
+              "thread": "worker",
+              "running": true
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1925300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1929300,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2022600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a9924f1a967747d1765486204ce739aa584ac7348b771deab4f1f2c094509e6",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "context_stop_idle",
+          "wall_ns": 959500,
+          "cpu_ns": 0,
+          "rss_before": 102985728,
+          "rss_after": 102989824,
+          "process_peak_wset": 103018496,
+          "metrics": {
+            "start_return_ns": 579400,
+            "worker_enter_ns": 521000,
+            "busy_return_ns": 9200,
+            "stop_return_ns": 27600,
+            "stop_settled_ns": 334400
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 524700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 545200,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1045700,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1104100,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1107100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1114500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1116300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 1122000,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 1130100,
+              "thread": "owner"
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 1146700,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 1149600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 1165500,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1354300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1372000,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1375700,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1456400,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "82e4ff9868d711f23d647953566eab045a638fc49f4dbc0e3329d01c9970b46f",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "context_stop_recovery_snapshot",
+          "wall_ns": 2318300,
+          "cpu_ns": 0,
+          "rss_before": 103010304,
+          "rss_after": 103018496,
+          "process_peak_wset": 103038976,
+          "metrics": {
+            "start_return_ns": 292200,
+            "worker_enter_ns": 272400,
+            "busy_return_ns": 12600,
+            "stop_return_ns": 1951900,
+            "stop_settled_ns": 1965600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 1694500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 1712600,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1966900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1986700,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1992200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 2002700,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 2004800,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 2011000,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 2019200,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 2063700,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 2256200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2275500,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2280000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 3956800,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 3962900,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 3976600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "c035b0dfea43c6793856e36eab78fc3fa8b17f6db8f4ebc9a460539f8efd847c",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        }
+      ]
+    },
+    {
+      "nonce": "d8575b446aaa481ea5e4b51e9db71c4e",
+      "index": 4,
+      "source_manifest": {
+        "src/macroflow/services/playback.py": "72bf7df9d8ebb2388472e4add9d2ab25298d18c3a320c0b56af9bef119f9ecf4",
+        "src/macroflow/services/recovery.py": "339d77f304b6569d2164239590ead323768cb9bb8707248f15bf2561fd7fc694",
+        "src/macroflow/services/guards.py": "fb1242b2ef77c1ed97f2b0376601ec804c512d37a2de5713be716152768f3adc",
+        "src/macroflow/services/interval_plugins.py": "d206d825a480ab9674961bb0ae3d41e0a7b3f48ec2805e4afc29183d015c2bc4",
+        "src/macroflow/services/forever_land.py": "9e628b8a74e8d94aa6563539e40e2f420504825dfc139eb76b1dad76ca8172f6",
+        "src/macroflow/services/warehouse.py": "a2b843e779fd501b10634237daa278c40f6ea4bd19bd5dd55933728d8fc4d9bc",
+        "src/macroflow/services/rewards.py": "4c07886813a1cc8e98438572732b7aaa77d3435e32b2aada551a4ef6f0215033",
+        "src/macroflow/services/adventure_sweep.py": "9502a51ced0cc15a3b5ad17d3e23714f5d18a183d8cae7306435f2271e763d20",
+        "src/macroflow/services/collection_vouchers.py": "434286a30f2287a3f896d478556275f7c6467a7b25b2f5a80b0def7b6297d6a2",
+        "src/macroflow/services/workshop.py": "7ac7eb641cf54daac25489216843cc0ef638c3a79a0f567a2cc4678cfe965825",
+        "src/macroflow/services/rift_dispatch.py": "f9dfda7aa5c15508dbaa6a90855b24e21c8be0602efc87cbb6f1e0fe8c1c133e",
+        "src/macroflow/services/workflow.py": "95ce226205d03f1a9c7f6f26eb314beed234924a513ea89f5d3baa3f7687ce3b",
+        "src/macroflow/services/session.py": "520ea356d6177b4068ad2d03908f3236dc27d6692294ba6f04ae661f1c6779e2",
+        "src/macroflow/execution/player/core.py": "999eb06742a9c37dacf3a4d7dc7aa3936d1347d01ecfc7bdd2fc169bd9cc1732",
+        "src/macroflow/execution/player/__init__.py": "6867bfb39e6078d6a273446ca84a9c1b1bb692ee981bf37308f271408aa32e42",
+        "src/macroflow/execution/private_execution.py": "cc6e12f55295ca884ffd06846ffddb5386a93eab1188e7aa9c71c2eb1b3f514f",
+        "src/macroflow/execution/background_policy.py": "86a7df0f0a8a241a36293effdbc4acf50d32606d6992e08ff37ad2db1f8380ba",
+        "src/macroflow/execution/interval_plugin.py": "541a88bb630b949fcaffcbab10d97eb3636532617cbc496087724f7b2771d64e",
+        "src/macroflow/execution/recovery.py": "55f15d6c2266ecf1be6ba20748b5f8818d110519d3b0d5e45a768f2f2a59dce5",
+        "src/macroflow/execution/adventure_plugin.py": "3239fe337dd3b0536b324a4f43ce0f4f523f28859b53ab6cf24dd3e263a06399",
+        "src/macroflow/core/run_diagnostics.py": "2de0bfca5427fa115f0066333287040d728d4d951f43ca1766956c854e3ae8cc",
+        "src/macroflow/core/models.py": "22f22db907446b7a8505e9d17f794c061461a770c474304e5acb93ce644db799",
+        "src/macroflow/ui/qt/context.py": "7c2891d6d99d452e41faf8764f779b5f9923cf7b9d6c275412ce0fac9253488b",
+        "src/macroflow/ui/qt/workflow_run_state.py": "30aa9836c644952065b35324abb813aa85158d2b3fc724a531d1bb2aa80fcf4e",
+        "tests/run_headless.py": "06027edd6bf642b1946ce79f08663a38ec93b5f79071d13f962a253ea52df0ea",
+        "workflows/20261116_001542.json": "f07ef2db7d4118d2c6927799e6e6e36597ee6eba17328e271e81b56e95645420",
+        "docs/performance/macro-task-latency-20261202/run_benchmark.py": "6967f75055844bb984f12ebd41125164ff9ce23b07062c37ef4dde05200aa817",
+        "docs/performance/macro-task-latency-20261202/test_task_latency.py": "81ec4c777e9d029b38995985dc3f47e006b69d859a11033106f24388dd25301c",
+        "docs/performance/macro-task-latency-20261202/test_driver_contract.py": "a737b503fb368f92f37482baa7b322c1e0b051725e00b4502bea00f2453bafdc"
+      },
+      "mode": "timing",
+      "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+      "psutil": "7.2.2",
+      "rows": [
+        {
+          "workload": "background_complete",
+          "wall_ns": 1052300,
+          "cpu_ns": 0,
+          "rss_before": 102993920,
+          "rss_after": 103100416,
+          "process_peak_wset": 103116800,
+          "metrics": {
+            "start_return_ns": 631600,
+            "worker_enter_ns": 609700,
+            "busy_return_ns": 16800
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 519600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 550200,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 1129300,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 1151200,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 1158800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 1173100,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 1175600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1394100,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1416200,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1422000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1529200,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "script_adapter_complete",
+          "wall_ns": 600800,
+          "cpu_ns": 15625000,
+          "rss_before": 103120896,
+          "rss_after": 103124992,
+          "process_peak_wset": 103149568,
+          "metrics": {
+            "start_return_ns": 248700,
+            "worker_enter_ns": 231800,
+            "busy_return_ns": 9700
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 455800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 482800,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 687600,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 704500,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 708700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 716400,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 718400,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 925600,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 945200,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 949700,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1017900,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "78ce7dafef94892fae184d4865997e747f90c82863fe729d4ff683635d6d2c14",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "workflow_adapter_complete",
+          "wall_ns": 727900,
+          "cpu_ns": 0,
+          "rss_before": 103133184,
+          "rss_after": 103145472,
+          "process_peak_wset": 103170048,
+          "metrics": {
+            "start_return_ns": 211900,
+            "worker_enter_ns": 196900,
+            "busy_return_ns": 10300
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 577000,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 605400,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 773900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 788900,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 792400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 800800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 802700,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1002300,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1016700,
+              "thread": "worker",
+              "running": true,
+              "ok": true,
+              "stopped": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1020400,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1091100,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "64bda894b3b5e4bac82b454d2aa261e39784a8e21fd4fbf25376d97019eacd7e",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_cancel",
+          "wall_ns": 498400,
+          "cpu_ns": 0,
+          "rss_before": 103145472,
+          "rss_after": 103157760,
+          "process_peak_wset": 103182336,
+          "metrics": {
+            "start_return_ns": 159000,
+            "worker_enter_ns": 144700,
+            "busy_return_ns": 10500,
+            "stop_return_ns": 4200,
+            "stop_settled_ns": 294700
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 395700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 409900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 540400,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 554700,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 559300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 567800,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 569800,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 574900,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 579100,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 593600,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 779900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 797100,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 800300,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 869600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "ff2e20665f17f1da216ea708a0a5b42b28e7a454efb7a9d03a8f8236bd736472",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_resume",
+          "wall_ns": 523300,
+          "cpu_ns": 0,
+          "rss_before": 103170048,
+          "rss_after": 103174144,
+          "process_peak_wset": 103198720,
+          "metrics": {
+            "start_return_ns": 147800,
+            "worker_enter_ns": 134000,
+            "busy_return_ns": 9200
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 420300,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 432900,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 554300,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 568100,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 571400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 578900,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 580600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 589800,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 591100,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 604800,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 637000,
+              "thread": "owner",
+              "running": true,
+              "paused": false
+            },
+            {
+              "name": "resume_return",
+              "at_ns": 638300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_resumed",
+              "at_ns": 649400,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 834900,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 846500,
+              "thread": "worker",
+              "running": true,
+              "ok": true
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 849000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 916000,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "018fe8b48a844dc45fb3cadd7fc40a084e912b3d12b86ff20e3e357844116c92",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "background_pause_cancel",
+          "wall_ns": 314400,
+          "cpu_ns": 0,
+          "rss_before": 103182336,
+          "rss_after": 103186432,
+          "process_peak_wset": 103211008,
+          "metrics": {
+            "start_return_ns": 144500,
+            "worker_enter_ns": 130600,
+            "busy_return_ns": 7900,
+            "stop_return_ns": 6300,
+            "stop_settled_ns": 100600
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 411500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 425300,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 542100,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 556000,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 559200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 565600,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 567100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_paused",
+              "at_ns": 574500,
+              "thread": "owner",
+              "running": true,
+              "paused": true
+            },
+            {
+              "name": "pause_return",
+              "at_ns": 575700,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_pause_observed",
+              "at_ns": 588000,
+              "thread": "worker",
+              "paused": true
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 600900,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 607200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 628900,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 632100,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 701500,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a6566d15cc85ae445465cbe333863a29561d98a5d67b11ce6c5423a5889292e",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "background_fail",
+          "wall_ns": 1744400,
+          "cpu_ns": 0,
+          "rss_before": 103186432,
+          "rss_after": 103235584,
+          "process_peak_wset": 103272448,
+          "metrics": {
+            "start_return_ns": 156500,
+            "worker_enter_ns": 142800,
+            "busy_return_ns": 12100
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 415800,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 428800,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 558600,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 572300,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 576500,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 586700,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 588600,
+              "thread": "owner"
+            },
+            {
+              "name": "event_log",
+              "at_ns": 2021400,
+              "thread": "worker",
+              "running": true
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2028700,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2031800,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 2134600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "1a9924f1a967747d1765486204ce739aa584ac7348b771deab4f1f2c094509e6",
+          "output_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "workload": "context_stop_idle",
+          "wall_ns": 801000,
+          "cpu_ns": 0,
+          "rss_before": 103239680,
+          "rss_after": 103239680,
+          "process_peak_wset": 103272448,
+          "metrics": {
+            "start_return_ns": 410200,
+            "worker_enter_ns": 397700,
+            "busy_return_ns": 8600,
+            "stop_return_ns": 24200,
+            "stop_settled_ns": 352100
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 494200,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 508000,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 891900,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 904400,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 906400,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 913200,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 915000,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 917400,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 923700,
+              "thread": "owner"
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 938800,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 941600,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 949800,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 1165200,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 1185300,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 1188800,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 1269500,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "82e4ff9868d711f23d647953566eab045a638fc49f4dbc0e3329d01c9970b46f",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        },
+        {
+          "workload": "context_stop_recovery_snapshot",
+          "wall_ns": 1601000,
+          "cpu_ns": 0,
+          "rss_before": 103260160,
+          "rss_after": 103268352,
+          "process_peak_wset": 103292928,
+          "metrics": {
+            "start_return_ns": 165600,
+            "worker_enter_ns": 156500,
+            "busy_return_ns": 8200,
+            "stop_return_ns": 1388100,
+            "stop_settled_ns": 1397400
+          },
+          "events": [
+            {
+              "name": "start_request",
+              "at_ns": 1878700,
+              "thread": "owner"
+            },
+            {
+              "name": "event_started",
+              "at_ns": 1893300,
+              "thread": "owner",
+              "running": false
+            },
+            {
+              "name": "worker_enter",
+              "at_ns": 2035200,
+              "thread": "worker"
+            },
+            {
+              "name": "start_return",
+              "at_ns": 2044300,
+              "thread": "owner"
+            },
+            {
+              "name": "busy_request",
+              "at_ns": 2046100,
+              "thread": "owner"
+            },
+            {
+              "name": "event_busy",
+              "at_ns": 2052500,
+              "thread": "owner",
+              "running": true
+            },
+            {
+              "name": "busy_return",
+              "at_ns": 2054300,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_request",
+              "at_ns": 2056200,
+              "thread": "owner"
+            },
+            {
+              "name": "context_stopped",
+              "at_ns": 2061300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_cancel_observed",
+              "at_ns": 2756100,
+              "thread": "worker"
+            },
+            {
+              "name": "worker_return",
+              "at_ns": 2944100,
+              "thread": "worker"
+            },
+            {
+              "name": "event_finished",
+              "at_ns": 2960700,
+              "thread": "worker",
+              "running": true,
+              "ok": false
+            },
+            {
+              "name": "guard_cleared",
+              "at_ns": 2964000,
+              "thread": "worker",
+              "remaining": 0
+            },
+            {
+              "name": "interval_disarmed",
+              "at_ns": 3440000,
+              "thread": "owner"
+            },
+            {
+              "name": "stop_return",
+              "at_ns": 3444300,
+              "thread": "owner"
+            },
+            {
+              "name": "worker_settled",
+              "at_ns": 3453600,
+              "thread": "owner",
+              "running": false,
+              "finished": true
+            }
+          ],
+          "sequence_sha256": "c035b0dfea43c6793856e36eab78fc3fa8b17f6db8f4ebc9a460539f8efd847c",
+          "output_sha256": "7698bbc0d98d06ac9615e6629be96c2a03bde207fa5a94a104390fce0696d103"
+        }
+      ]
+    }
+  ]
+}

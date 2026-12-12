@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-12-11T18:22:24.827008+00:00",
+  "source_revision": "9898cb98d5946751c5ceeb12bea927afd927bc37",
+  "status": "approved_implemented_headless_verified",
+  "revision": "button_opened_template_popup_only",
+  "preview_only": true,
+  "source_modified": false,
+  "gui_started": false,
+  "game_operated": false,
+  "sources": {
+    "src/macroflow/ui/qt/module_editor.py": "22d4ca210df8161442ad43f5922c5b8bd1965f7cfaf8401e294343e7b2e86769",
+    "src/macroflow/ui/qt/module_branch_editor.py": "a64bceac1592bff21c4a00a8e48ffcb1d5be9d7c32affebc1ef6f47337add249",
+    "src/macroflow/ui/qt/pages/modules.py": "5d060fc95a04674deafcb19de85084e064bcf91bd43c27cc40017407adacd787",
+    "src/macroflow/ui/qt/pages/workflows.py": "623fa0f9a6fa5d37aaccfeeea58b482a797a0dfe3f6750fc06fce60e10e3ee20",
+    "src/macroflow/ui/qt/image_preview.py": "017cb1c5bd534b37f328530382fe05be6ce90c0a72e7362d344166bcf3542c4d"
+  },
+  "assets": {
+    "action-branches.png": {
+      "size_logical": [
+        1000,
+        664
+      ],
+      "size_pixels": [
+        2000,
+        1328
+      ],
+      "sha256": "d93b64d4ff90d847ab32957bec62aa9349e618c1b5db8d07c7d95fa67e0a04bc",
+      "text_count": 39,
+      "controls": 21
+    },
+    "action-timing-compact.png": {
+      "size_logical": [
+        760,
+        600
+      ],
+      "size_pixels": [
+        1520,
+        1200
+      ],
+      "sha256": "e0823d185a0b3aad273b1dc0ad9b881cc7bbdc56095356bbcf8a33ddbafeb3f9",
+      "text_count": 25,
+      "controls": 14
+    },
+    "recognition-image.png": {
+      "size_logical": [
+        760,
+        552
+      ],
+      "size_pixels": [
+        1520,
+        1104
+      ],
+      "sha256": "1c24d88775be5fabbb1f84c70c64a9420484d9d7880ee3a1dace39767f70f444",
+      "text_count": 27,
+      "controls": 18
+    },
+    "recognition-empty.png": {
+      "size_logical": [
+        760,
+        552
+      ],
+      "size_pixels": [
+        1520,
+        1104
+      ],
+      "sha256": "6c584430f82dde1bc72f75d28854eef1630bd6415182b2783433ccf667645cd8",
+      "text_count": 27,
+      "controls": 18
+    },
+    "recognition-process-compact.png": {
+      "size_logical": [
+        760,
+        600
+      ],
+      "size_pixels": [
+        1520,
+        1200
+      ],
+      "sha256": "3561d884267726da7efd19f47d063d9bdce92863d8e0c32881137ec982e22125",
+      "text_count": 19,
+      "controls": 11
+    },
+    "template-popup.png": {
+      "size_logical": [
+        480,
+        480
+      ],
+      "size_pixels": [
+        960,
+        960
+      ],
+      "sha256": "62568928b9cdaf6f7999042c8aa9c7da50778858da8dae9de22771c8fe3569fd",
+      "text_count": 3,
+      "controls": 1
+    }
+  },
+  "status_at_render": "pending_user_confirmation",
+  "approval": {
+    "date": "2026-12-12",
+    "reply": "可以"
+  },
+  "implementation": {
+    "independent_review": "PASS",
+    "round": 1,
+    "summary": "348 related checks / 335 passed / 13 GUI skips",
+    "actual_gui_verified": false
+  }
+}

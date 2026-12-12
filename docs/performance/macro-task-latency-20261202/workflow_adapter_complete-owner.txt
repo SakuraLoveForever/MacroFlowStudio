@@ -1,0 +1,33 @@
+         10212 function calls (10105 primitive calls) in 0.003 seconds
+
+   Ordered by: cumulative time
+   List reduced from 275 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.003    0.003 test_task_latency.py:83(probe)
+        2    0.000    0.000    0.001    0.001 test_task_latency.py:47(compute)
+        2    0.001    0.000    0.001    0.001 {built-in method builtins.sum}
+        1    0.000    0.000    0.001    0.001 playback.py:549(wait)
+      4/1    0.000    0.000    0.001    0.001 threading.py:641(wait)
+      3/1    0.000    0.000    0.001    0.001 threading.py:327(wait)
+    22/10    0.000    0.000    0.001    0.000 {method 'acquire' of '_thread.lock' objects}
+        1    0.000    0.000    0.001    0.001 threading.py:998(_bootstrap)
+        1    0.000    0.000    0.001    0.001 threading.py:1025(_bootstrap_inner)
+        1    0.000    0.000    0.001    0.001 threading.py:981(run)
+        1    0.000    0.000    0.001    0.001 playback.py:632(_run_job)
+        1    0.000    0.000    0.001    0.001 playback.py:809(job)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:103(job)
+     8194    0.001    0.000    0.001    0.000 test_task_latency.py:48(<genexpr>)
+        4    0.000    0.000    0.001    0.000 contextlib.py:515(enter_context)
+        3    0.000    0.000    0.001    0.000 mock.py:1471(__enter__)
+        2    0.000    0.000    0.001    0.000 pkgutil.py:458(resolve_name)
+        1    0.000    0.000    0.001    0.001 __init__.py:287(compile)
+        1    0.000    0.000    0.001    0.001 __init__.py:330(_compile)
+        1    0.000    0.000    0.000    0.000 _compiler.py:743(compile)
+        1    0.000    0.000    0.000    0.000 _parser.py:970(parse)
+     14/1    0.000    0.000    0.000    0.000 _parser.py:451(_parse_sub)
+     14/1    0.000    0.000    0.000    0.000 _parser.py:511(_parse)
+        1    0.000    0.000    0.000    0.000 _local.py:539(read_text)
+        1    0.000    0.000    0.000    0.000 _abc.py:628(read_text)
+
+

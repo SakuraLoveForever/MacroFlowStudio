@@ -1,0 +1,33 @@
+         4392 function calls (4383 primitive calls) in 0.001 seconds
+
+   Ordered by: cumulative time
+   List reduced from 110 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.001    0.001 playback.py:697(run)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:103(job)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:47(compute)
+        1    0.000    0.000    0.001    0.001 {built-in method builtins.sum}
+     4097    0.000    0.000    0.000    0.000 test_task_latency.py:48(<genexpr>)
+      3/2    0.000    0.000    0.000    0.000 test_task_latency.py:42(must_wait)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        2    0.000    0.000    0.000    0.000 playback.py:395(_emit)
+        6    0.000    0.000    0.000    0.000 threading.py:620(set)
+       11    0.000    0.000    0.000    0.000 test_task_latency.py:58(add)
+        1    0.000    0.000    0.000    0.000 _abc.py:222(with_suffix)
+        2    0.000    0.000    0.000    0.000 test_task_latency.py:90(callback)
+      4/2    0.000    0.000    0.000    0.000 threading.py:641(wait)
+        1    0.000    0.000    0.000    0.000 playback.py:695(start_background_job)
+        1    0.000    0.000    0.000    0.000 _local.py:354(with_name)
+        1    0.000    0.000    0.000    0.000 playback.py:585(_start)
+        6    0.000    0.000    0.000    0.000 threading.py:428(notify_all)
+        1    0.000    0.000    0.000    0.000 _local.py:245(_from_parsed_parts)
+      2/1    0.000    0.000    0.000    0.000 threading.py:327(wait)
+        1    0.000    0.000    0.000    0.000 contextlib.py:515(enter_context)
+        1    0.000    0.000    0.000    0.000 _local.py:252(_from_parsed_string)
+        6    0.000    0.000    0.000    0.000 threading.py:398(notify)
+        1    0.000    0.000    0.000    0.000 _abc.py:130(with_segments)
+     11/6    0.000    0.000    0.000    0.000 {method 'acquire' of '_thread.lock' objects}
+        1    0.000    0.000    0.000    0.000 playback.py:524(stop)
+
+

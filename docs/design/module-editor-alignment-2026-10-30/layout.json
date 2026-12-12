@@ -1,0 +1,1169 @@
+[
+  {
+    "name": "recognition-image",
+    "caption": "图像识别",
+    "width": 560,
+    "height": 348,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          436,
+          32
+        ],
+        "text": "结算 · 关闭图标"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          102,
+          436,
+          32
+        ],
+        "text": "图像识别"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          260,
+          32
+        ],
+        "text": "images/结算关闭.png"
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          142,
+          80,
+          32
+        ],
+        "text": "选择",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          142,
+          80,
+          32
+        ],
+        "text": "截图新建",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          182,
+          260,
+          32
+        ],
+        "text": "720, 410, 480, 260"
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          182,
+          80,
+          32
+        ],
+        "text": "框选",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          182,
+          80,
+          32
+        ],
+        "text": "显示",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          222,
+          436,
+          32
+        ],
+        "text": "85 %"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          296,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          296,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          296,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "recognition-text",
+    "caption": "文字识别",
+    "width": 560,
+    "height": 348,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          436,
+          32
+        ],
+        "text": "结算 · 关闭文字"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          102,
+          436,
+          32
+        ],
+        "text": "文字识别"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          260,
+          32
+        ],
+        "text": "720, 410, 480, 260"
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          142,
+          80,
+          32
+        ],
+        "text": "框选",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          142,
+          80,
+          32
+        ],
+        "text": "显示",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          182,
+          436,
+          32
+        ],
+        "text": "关闭"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          222,
+          436,
+          32
+        ],
+        "text": "包含"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          296,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          296,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          296,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "recognition-number",
+    "caption": "数字识别",
+    "width": 560,
+    "height": 268,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          436,
+          32
+        ],
+        "text": "仓库 · 剩余数量"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          102,
+          436,
+          32
+        ],
+        "text": "数字识别"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          260,
+          32
+        ],
+        "text": "720, 410, 480, 260"
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          142,
+          80,
+          32
+        ],
+        "text": "框选",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          142,
+          80,
+          32
+        ],
+        "text": "显示",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          216,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          216,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          216,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "recognition-process",
+    "caption": "进程检测",
+    "width": 560,
+    "height": 268,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          436,
+          32
+        ],
+        "text": "游戏 · 进程存在"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          102,
+          436,
+          32
+        ],
+        "text": "进程检测"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          348,
+          32
+        ],
+        "text": "SSJJ_BattleClient_Unity.exe"
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          142,
+          80,
+          32
+        ],
+        "text": "进程名库",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          216,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          372,
+          216,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          460,
+          216,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "action-success",
+    "caption": "识别成功",
+    "width": 640,
+    "height": 584,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          516,
+          32
+        ],
+        "text": "开启结算跳过"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          428,
+          32
+        ],
+        "text": "结算 · 关闭文字"
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          142,
+          80,
+          32
+        ],
+        "text": "编辑识别",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          204,
+          167,
+          32
+        ],
+        "text": "0 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          279,
+          204,
+          166,
+          32
+        ],
+        "text": "3000 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          453,
+          204,
+          167,
+          32
+        ],
+        "text": "5000 ms"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          304,
+          80,
+          32
+        ],
+        "text": "添加动作",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          276,
+          304,
+          80,
+          32
+        ],
+        "text": "编辑",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          364,
+          304,
+          80,
+          32
+        ],
+        "text": "上移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          304,
+          80,
+          32
+        ],
+        "text": "下移",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          304,
+          80,
+          32
+        ],
+        "text": "删除",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          532,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          532,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          532,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "action-timeout",
+    "caption": "识别超时",
+    "width": 640,
+    "height": 584,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          516,
+          32
+        ],
+        "text": "开启结算跳过"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          428,
+          32
+        ],
+        "text": "结算 · 关闭文字"
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          142,
+          80,
+          32
+        ],
+        "text": "编辑识别",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          204,
+          167,
+          32
+        ],
+        "text": "0 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          279,
+          204,
+          166,
+          32
+        ],
+        "text": "3000 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          453,
+          204,
+          167,
+          32
+        ],
+        "text": "5000 ms"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          304,
+          80,
+          32
+        ],
+        "text": "添加动作",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          276,
+          304,
+          80,
+          32
+        ],
+        "text": "编辑",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          364,
+          304,
+          80,
+          32
+        ],
+        "text": "上移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          304,
+          80,
+          32
+        ],
+        "text": "下移",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          304,
+          80,
+          32
+        ],
+        "text": "删除",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          532,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          532,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          532,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "action-direct",
+    "caption": "关闭前置识别",
+    "width": 640,
+    "height": 476,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          516,
+          32
+        ],
+        "text": "直接点击游戏画面"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          196,
+          80,
+          32
+        ],
+        "text": "添加动作",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          276,
+          196,
+          80,
+          32
+        ],
+        "text": "编辑",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          364,
+          196,
+          80,
+          32
+        ],
+        "text": "上移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          196,
+          80,
+          32
+        ],
+        "text": "下移",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          196,
+          80,
+          32
+        ],
+        "text": "删除",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          424,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          424,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          424,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "action-number",
+    "caption": "数字识别绑定",
+    "width": 640,
+    "height": 624,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          516,
+          32
+        ],
+        "text": "开启结算跳过"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          428,
+          32
+        ],
+        "text": "仓库 · 剩余数量"
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          142,
+          80,
+          32
+        ],
+        "text": "编辑识别",
+        "disabled": false
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          204,
+          167,
+          32
+        ],
+        "text": "0 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          279,
+          204,
+          166,
+          32
+        ],
+        "text": "3000 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          453,
+          204,
+          167,
+          32
+        ],
+        "text": "5000 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          244,
+          516,
+          32
+        ],
+        "text": "10"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          344,
+          80,
+          32
+        ],
+        "text": "添加动作",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          276,
+          344,
+          80,
+          32
+        ],
+        "text": "编辑",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          364,
+          344,
+          80,
+          32
+        ],
+        "text": "上移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          344,
+          80,
+          32
+        ],
+        "text": "下移",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          344,
+          80,
+          32
+        ],
+        "text": "删除",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          572,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          572,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          572,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "name": "action-empty",
+    "caption": "未绑定识别 / 按钮禁用",
+    "width": 640,
+    "height": 584,
+    "controls": [
+      {
+        "type": "field",
+        "rect": [
+          104,
+          62,
+          516,
+          32
+        ],
+        "text": "开启结算跳过"
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          142,
+          428,
+          32
+        ],
+        "text": "（未选择识别模块）"
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          142,
+          80,
+          32
+        ],
+        "text": "编辑识别",
+        "disabled": true
+      },
+      {
+        "type": "field",
+        "rect": [
+          104,
+          204,
+          167,
+          32
+        ],
+        "text": "0 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          279,
+          204,
+          166,
+          32
+        ],
+        "text": "3000 ms"
+      },
+      {
+        "type": "field",
+        "rect": [
+          453,
+          204,
+          167,
+          32
+        ],
+        "text": "5000 ms"
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          304,
+          80,
+          32
+        ],
+        "text": "添加动作",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          276,
+          304,
+          80,
+          32
+        ],
+        "text": "编辑",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          364,
+          304,
+          80,
+          32
+        ],
+        "text": "上移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          304,
+          80,
+          32
+        ],
+        "text": "下移",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          304,
+          80,
+          32
+        ],
+        "text": "删除",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          20,
+          532,
+          80,
+          32
+        ],
+        "text": "识别测试",
+        "disabled": true
+      },
+      {
+        "type": "button",
+        "rect": [
+          452,
+          532,
+          80,
+          32
+        ],
+        "text": "取消",
+        "disabled": false
+      },
+      {
+        "type": "button",
+        "rect": [
+          540,
+          532,
+          80,
+          32
+        ],
+        "text": "保存模块",
+        "disabled": true
+      }
+    ]
+  }
+]

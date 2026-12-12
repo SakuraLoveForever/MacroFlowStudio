@@ -1,0 +1,4325 @@
+{
+  "kind": "static owning-source snapshot; not runtime coverage",
+  "files": {
+    "src/macroflow/ui/qt/app.py": {
+      "sha256": "d59ad624383d73b3e3a83c267af64a5ac0f4688fe8fd60af04c707673779cd67",
+      "symbols": [
+        {
+          "name": "MainWindow",
+          "line": 100,
+          "end": 1366
+        },
+        {
+          "name": "MainWindow.__init__",
+          "line": 101,
+          "end": 141
+        },
+        {
+          "name": "MainWindow._build_workbench",
+          "line": 144,
+          "end": 213
+        },
+        {
+          "name": "MainWindow._build_dock",
+          "line": 215,
+          "end": 252
+        },
+        {
+          "name": "MainWindow._build_pages",
+          "line": 254,
+          "end": 290
+        },
+        {
+          "name": "MainWindow._scroll",
+          "line": 293,
+          "end": 298
+        },
+        {
+          "name": "MainWindow._build_scripts_workspace",
+          "line": 300,
+          "end": 387
+        },
+        {
+          "name": "MainWindow._set_script_globals",
+          "line": 389,
+          "end": 390
+        },
+        {
+          "name": "MainWindow._task_session",
+          "line": 392,
+          "end": 393
+        },
+        {
+          "name": "MainWindow._refresh_task_picker",
+          "line": 395,
+          "end": 404
+        },
+        {
+          "name": "MainWindow._refresh_script_choices",
+          "line": 406,
+          "end": 430
+        },
+        {
+          "name": "MainWindow._script_filter_changed",
+          "line": 432,
+          "end": 436
+        },
+        {
+          "name": "MainWindow._reflow_task_toolbar",
+          "line": 438,
+          "end": 440
+        },
+        {
+          "name": "MainWindow._unused_reflow_task_toolbar",
+          "line": 442,
+          "end": 455
+        },
+        {
+          "name": "MainWindow._schedule_task_toolbar_reflow",
+          "line": 457,
+          "end": 459
+        },
+        {
+          "name": "MainWindow._sync_script_chapter",
+          "line": 461,
+          "end": 478
+        },
+        {
+          "name": "MainWindow._refresh_workflow_choices",
+          "line": 480,
+          "end": 514
+        },
+        {
+          "name": "MainWindow._show_task",
+          "line": 516,
+          "end": 528
+        },
+        {
+          "name": "MainWindow._change_task",
+          "line": 530,
+          "end": 540
+        },
+        {
+          "name": "MainWindow._select_task",
+          "line": 542,
+          "end": 548
+        },
+        {
+          "name": "MainWindow._can_change_task",
+          "line": 550,
+          "end": 552
+        },
+        {
+          "name": "MainWindow._build_navigation",
+          "line": 554,
+          "end": 613
+        },
+        {
+          "name": "MainWindow._open_management_menu",
+          "line": 615,
+          "end": 620
+        },
+        {
+          "name": "MainWindow._filter_management",
+          "line": 622,
+          "end": 625
+        },
+        {
+          "name": "MainWindow._management_selected",
+          "line": 627,
+          "end": 630
+        },
+        {
+          "name": "MainWindow.open_management_tool",
+          "line": 632,
+          "end": 656
+        },
+        {
+          "name": "MainWindow._build_management_tools",
+          "line": 658,
+          "end": 718
+        },
+        {
+          "name": "MainWindow._open_recognition_regions",
+          "line": 720,
+          "end": 722
+        },
+        {
+          "name": "MainWindow._schedule_task",
+          "line": 724,
+          "end": 736
+        },
+        {
+          "name": "MainWindow._cancel_delayed_task",
+          "line": 738,
+          "end": 743
+        },
+        {
+          "name": "MainWindow._run_delayed_task",
+          "line": 745,
+          "end": 760
+        },
+        {
+          "name": "MainWindow._add_room_action",
+          "line": 762,
+          "end": 771
+        },
+        {
+          "name": "MainWindow._configure_room_action",
+          "line": 773,
+          "end": 780
+        },
+        {
+          "name": "MainWindow._open_room_plugin_settings",
+          "line": 782,
+          "end": 784
+        },
+        {
+          "name": "MainWindow._pick_target_window",
+          "line": 786,
+          "end": 787
+        },
+        {
+          "name": "MainWindow._on_workbench_topmost",
+          "line": 789,
+          "end": 797
+        },
+        {
+          "name": "MainWindow._build_tray",
+          "line": 799,
+          "end": 829
+        },
+        {
+          "name": "MainWindow._on_always_on_top_changed",
+          "line": 831,
+          "end": 838
+        },
+        {
+          "name": "MainWindow._wire",
+          "line": 840,
+          "end": 862
+        },
+        {
+          "name": "MainWindow.select_page",
+          "line": 865,
+          "end": 883
+        },
+        {
+          "name": "MainWindow.current_key",
+          "line": 885,
+          "end": 886
+        },
+        {
+          "name": "MainWindow.toggle_recording",
+          "line": 889,
+          "end": 890
+        },
+        {
+          "name": "MainWindow.run_current",
+          "line": 892,
+          "end": 907
+        },
+        {
+          "name": "MainWindow.toggle_pause",
+          "line": 909,
+          "end": 910
+        },
+        {
+          "name": "MainWindow.stop_all",
+          "line": 912,
+          "end": 914
+        },
+        {
+          "name": "MainWindow._confirm_stop",
+          "line": 916,
+          "end": 924
+        },
+        {
+          "name": "MainWindow._open_command_palette",
+          "line": 926,
+          "end": 939
+        },
+        {
+          "name": "MainWindow._dispatch_studio_command",
+          "line": 941,
+          "end": 949
+        },
+        {
+          "name": "MainWindow._open_log_message",
+          "line": 951,
+          "end": 956
+        },
+        {
+          "name": "MainWindow._track_studio_playback",
+          "line": 958,
+          "end": 968
+        },
+        {
+          "name": "MainWindow._manage_template_regions",
+          "line": 971,
+          "end": 975
+        },
+        {
+          "name": "MainWindow._show_notice",
+          "line": 977,
+          "end": 988
+        },
+        {
+          "name": "MainWindow._show_overlay",
+          "line": 990,
+          "end": 994
+        },
+        {
+          "name": "MainWindow._ensure_mini",
+          "line": 997,
+          "end": 1010
+        },
+        {
+          "name": "MainWindow._on_playback_event",
+          "line": 1012,
+          "end": 1041
+        },
+        {
+          "name": "MainWindow._on_recording_event",
+          "line": 1043,
+          "end": 1068
+        },
+        {
+          "name": "MainWindow._move_away_for_task",
+          "line": 1070,
+          "end": 1081
+        },
+        {
+          "name": "MainWindow._restore_after_task",
+          "line": 1083,
+          "end": 1089
+        },
+        {
+          "name": "MainWindow._update_controls",
+          "line": 1091,
+          "end": 1162
+        },
+        {
+          "name": "MainWindow._toggle_library_refresh",
+          "line": 1164,
+          "end": 1168
+        },
+        {
+          "name": "MainWindow._update_library_refresh_controls",
+          "line": 1170,
+          "end": 1177
+        },
+        {
+          "name": "MainWindow.resizeEvent",
+          "line": 1180,
+          "end": 1183
+        },
+        {
+          "name": "MainWindow._update_navigation_density",
+          "line": 1185,
+          "end": 1196
+        },
+        {
+          "name": "MainWindow._restore_geometry",
+          "line": 1198,
+          "end": 1223
+        },
+        {
+          "name": "MainWindow._save_geometry",
+          "line": 1225,
+          "end": 1230
+        },
+        {
+          "name": "MainWindow._set_status",
+          "line": 1232,
+          "end": 1233
+        },
+        {
+          "name": "MainWindow._on_tray_activated",
+          "line": 1236,
+          "end": 1238
+        },
+        {
+          "name": "MainWindow._show_from_tray",
+          "line": 1240,
+          "end": 1243
+        },
+        {
+          "name": "MainWindow.quit_app",
+          "line": 1245,
+          "end": 1247
+        },
+        {
+          "name": "MainWindow._poll_workspace",
+          "line": 1249,
+          "end": 1262
+        },
+        {
+          "name": "MainWindow._close_private_desktop",
+          "line": 1265,
+          "end": 1273
+        },
+        {
+          "name": "MainWindow.closeEvent",
+          "line": 1275,
+          "end": 1292
+        },
+        {
+          "name": "MainWindow._shutdown",
+          "line": 1294,
+          "end": 1307
+        },
+        {
+          "name": "MainWindow.open_script_path",
+          "line": 1310,
+          "end": 1311
+        },
+        {
+          "name": "MainWindow.open_script_reference",
+          "line": 1313,
+          "end": 1315
+        },
+        {
+          "name": "MainWindow.start_new_script",
+          "line": 1317,
+          "end": 1318
+        },
+        {
+          "name": "MainWindow.edit_module",
+          "line": 1320,
+          "end": 1322
+        },
+        {
+          "name": "MainWindow.open_recovered_workflow",
+          "line": 1324,
+          "end": 1340
+        },
+        {
+          "name": "MainWindow.apply_startup_args",
+          "line": 1342,
+          "end": 1366
+        },
+        {
+          "name": "run",
+          "line": 1369,
+          "end": 1399
+        }
+      ],
+      "controls": [
+        {
+          "line": 163,
+          "call": "PushButton",
+          "strings": [
+            "返回任务"
+          ]
+        },
+        {
+          "line": 167,
+          "call": "QLabel",
+          "strings": [
+            ""
+          ]
+        },
+        {
+          "line": 169,
+          "call": "PushButton",
+          "strings": [
+            "命令  Ctrl+K"
+          ]
+        },
+        {
+          "line": 170,
+          "call": "self.command_button.setAccessibleName",
+          "strings": [
+            "搜索命令，Ctrl+K"
+          ]
+        },
+        {
+          "line": 171,
+          "call": "self.command_button.setToolTip",
+          "strings": [
+            "搜索命令（Ctrl+K）"
+          ]
+        },
+        {
+          "line": 183,
+          "call": "PushButton",
+          "strings": [
+            "软件设置"
+          ]
+        },
+        {
+          "line": 185,
+          "call": "PushButton",
+          "strings": [
+            "管理功能"
+          ]
+        },
+        {
+          "line": 186,
+          "call": "self.management_button.setAccessibleName",
+          "strings": [
+            "搜索和选择管理功能"
+          ]
+        },
+        {
+          "line": 238,
+          "call": "PushButton",
+          "strings": [
+            "日志"
+          ]
+        },
+        {
+          "line": 240,
+          "call": "PrimaryPushButton",
+          "strings": [
+            "运行"
+          ]
+        },
+        {
+          "line": 242,
+          "call": "PushButton",
+          "strings": [
+            "暂停"
+          ]
+        },
+        {
+          "line": 244,
+          "call": "PushButton",
+          "strings": [
+            "停止 F12"
+          ]
+        },
+        {
+          "line": 245,
+          "call": "self.dock_stop_button.setObjectName",
+          "strings": [
+            "StudioStop"
+          ]
+        },
+        {
+          "line": 310,
+          "call": "QLabel",
+          "strings": [
+            "工作流"
+          ]
+        },
+        {
+          "line": 336,
+          "call": "self.refresh_tasks_button.setToolTip",
+          "strings": [
+            "刷新"
+          ]
+        },
+        {
+          "line": 337,
+          "call": "self.refresh_tasks_button.setAccessibleName",
+          "strings": [
+            "刷新"
+          ]
+        },
+        {
+          "line": 339,
+          "call": "PushButton",
+          "strings": [
+            "文件"
+          ]
+        },
+        {
+          "line": 350,
+          "call": "QCheckBox",
+          "strings": [
+            "启用全局模块"
+          ]
+        },
+        {
+          "line": 357,
+          "call": "PushButton",
+          "strings": [
+            "开始 / 结束录制"
+          ]
+        },
+        {
+          "line": 360,
+          "call": "PushButton",
+          "strings": [
+            "单步执行"
+          ]
+        },
+        {
+          "line": 666,
+          "call": "PushButton",
+          "strings": [
+            "配置房间动作"
+          ]
+        },
+        {
+          "line": 669,
+          "call": "PushButton",
+          "strings": [
+            "加入当前多任务"
+          ]
+        },
+        {
+          "line": 676,
+          "call": "QLabel",
+          "strings": [
+            "延迟启动当前工作流。等待期间可取消；F12 同样取消。"
+          ]
+        },
+        {
+          "line": 688,
+          "call": "PushButton",
+          "strings": [
+            "开始等待"
+          ]
+        },
+        {
+          "line": 691,
+          "call": "PushButton",
+          "strings": [
+            "取消等待"
+          ]
+        },
+        {
+          "line": 699,
+          "call": "PushButton",
+          "strings": [
+            "管理图像识别区域"
+          ]
+        },
+        {
+          "line": 707,
+          "call": "PushButton",
+          "strings": [
+            "导入脚本包"
+          ]
+        },
+        {
+          "line": 710,
+          "call": "PushButton",
+          "strings": [
+            "导出当前脚本包"
+          ]
+        },
+        {
+          "line": 742,
+          "call": "self.delay_status.setText",
+          "strings": [
+            "延迟启动已取消。"
+          ]
+        },
+        {
+          "line": 918,
+          "call": "dialog.yesButton.setText",
+          "strings": [
+            "停止执行"
+          ]
+        },
+        {
+          "line": 920,
+          "call": "dialog.cancelButton.setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 473,
+          "call": "self.script_chapter_combo.addItem",
+          "strings": [
+            "全部章节",
+            ""
+          ]
+        },
+        {
+          "line": 570,
+          "call": "button.setObjectName",
+          "strings": [
+            "ConsoleNavigation"
+          ]
+        },
+        {
+          "line": 665,
+          "call": "QLabel",
+          "strings": [
+            "复用原生建房动作编辑器。保存配置后可加入当前多任务。"
+          ]
+        },
+        {
+          "line": 680,
+          "call": "QLabel",
+          "strings": [
+            "等待秒数"
+          ]
+        },
+        {
+          "line": 698,
+          "call": "QLabel",
+          "strings": [
+            "调整已保存图像模板的搜索区域。"
+          ]
+        },
+        {
+          "line": 706,
+          "call": "QLabel",
+          "strings": [
+            "导入、导出包含脚本和图像资源的原生脚本包。"
+          ]
+        },
+        {
+          "line": 753,
+          "call": "self.delay_status.setText",
+          "strings": [
+            "任务已变化，已跳过延迟启动。"
+          ]
+        },
+        {
+          "line": 470,
+          "call": "self.script_chapter_combo.addItem",
+          "strings": [
+            "—",
+            ""
+          ]
+        },
+        {
+          "line": 755,
+          "call": "self.delay_status.setText",
+          "strings": [
+            "执行器正忙，已跳过延迟启动。"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/pages/modules.py": {
+      "sha256": "fb3903be1d449558c4aef4648cefd7c5818c230d03c3c188674a098d18e7fce2",
+      "symbols": [
+        {
+          "name": "_SelectAllCheckBox",
+          "line": 57,
+          "end": 59
+        },
+        {
+          "name": "_SelectAllCheckBox.nextCheckState",
+          "line": 58,
+          "end": 59
+        },
+        {
+          "name": "_new_key",
+          "line": 62,
+          "end": 63
+        },
+        {
+          "name": "ModuleTestCountDialog",
+          "line": 66,
+          "end": 103
+        },
+        {
+          "name": "ModuleTestCountDialog.__init__",
+          "line": 69,
+          "end": 94
+        },
+        {
+          "name": "ModuleTestCountDialog.accept",
+          "line": 96,
+          "end": 100
+        },
+        {
+          "name": "ModuleTestCountDialog.count",
+          "line": 102,
+          "end": 103
+        },
+        {
+          "name": "moved_category",
+          "line": 106,
+          "end": 117
+        },
+        {
+          "name": "duplicated_global",
+          "line": 120,
+          "end": 126
+        },
+        {
+          "name": "_error_summary",
+          "line": 129,
+          "end": 132
+        },
+        {
+          "name": "ScriptPickDialog",
+          "line": 135,
+          "end": 240
+        },
+        {
+          "name": "ScriptPickDialog.__init__",
+          "line": 142,
+          "end": 193
+        },
+        {
+          "name": "ScriptPickDialog._fill",
+          "line": 195,
+          "end": 219
+        },
+        {
+          "name": "ScriptPickDialog._remember_check",
+          "line": 221,
+          "end": 228
+        },
+        {
+          "name": "ScriptPickDialog._check_all",
+          "line": 230,
+          "end": 233
+        },
+        {
+          "name": "ScriptPickDialog.selected",
+          "line": 235,
+          "end": 236
+        },
+        {
+          "name": "ScriptPickDialog.checked_first",
+          "line": 238,
+          "end": 240
+        },
+        {
+          "name": "ModuleReferencesDialog",
+          "line": 243,
+          "end": 353
+        },
+        {
+          "name": "ModuleReferencesDialog.__init__",
+          "line": 246,
+          "end": 281
+        },
+        {
+          "name": "ModuleReferencesDialog._fill",
+          "line": 283,
+          "end": 303
+        },
+        {
+          "name": "ModuleReferencesDialog._selected_references",
+          "line": 305,
+          "end": 308
+        },
+        {
+          "name": "ModuleReferencesDialog._jump",
+          "line": 310,
+          "end": 317
+        },
+        {
+          "name": "ModuleReferencesDialog._delete",
+          "line": 319,
+          "end": 331
+        },
+        {
+          "name": "ModuleReferencesDialog._remove_selected",
+          "line": 333,
+          "end": 343
+        },
+        {
+          "name": "ModuleReferencesDialog._remove_all",
+          "line": 345,
+          "end": 353
+        },
+        {
+          "name": "ImageInventoryDialog",
+          "line": 356,
+          "end": 479
+        },
+        {
+          "name": "ImageInventoryDialog.__init__",
+          "line": 359,
+          "end": 404
+        },
+        {
+          "name": "ImageInventoryDialog._reload",
+          "line": 406,
+          "end": 429
+        },
+        {
+          "name": "ImageInventoryDialog._choose_dir",
+          "line": 431,
+          "end": 436
+        },
+        {
+          "name": "ImageInventoryDialog._selected",
+          "line": 438,
+          "end": 440
+        },
+        {
+          "name": "ImageInventoryDialog._adopt",
+          "line": 442,
+          "end": 461
+        },
+        {
+          "name": "ImageInventoryDialog._edit",
+          "line": 463,
+          "end": 479
+        },
+        {
+          "name": "ModulesPage",
+          "line": 482,
+          "end": 1125
+        },
+        {
+          "name": "ModulesPage.__init__",
+          "line": 485,
+          "end": 604
+        },
+        {
+          "name": "ModulesPage._show_section",
+          "line": 606,
+          "end": 608
+        },
+        {
+          "name": "ModulesPage._set_filter_text",
+          "line": 610,
+          "end": 614
+        },
+        {
+          "name": "ModulesPage._set_filter_recognition",
+          "line": 616,
+          "end": 619
+        },
+        {
+          "name": "ModulesPage._set_filter_action_type",
+          "line": 621,
+          "end": 624
+        },
+        {
+          "name": "ModulesPage._build_module_view",
+          "line": 626,
+          "end": 653
+        },
+        {
+          "name": "ModulesPage._template_regions",
+          "line": 656,
+          "end": 661
+        },
+        {
+          "name": "ModulesPage._reload",
+          "line": 663,
+          "end": 666
+        },
+        {
+          "name": "ModulesPage._visible_action_keys",
+          "line": 668,
+          "end": 670
+        },
+        {
+          "name": "ModulesPage._sync_bulk_controls",
+          "line": 672,
+          "end": 681
+        },
+        {
+          "name": "ModulesPage._select_all_actions",
+          "line": 683,
+          "end": 684
+        },
+        {
+          "name": "ModulesPage._set_selected_enabled",
+          "line": 686,
+          "end": 703
+        },
+        {
+          "name": "ModulesPage._module_data_changed",
+          "line": 705,
+          "end": 708
+        },
+        {
+          "name": "ModulesPage.showEvent",
+          "line": 710,
+          "end": 713
+        },
+        {
+          "name": "ModulesPage.resizeEvent",
+          "line": 715,
+          "end": 717
+        },
+        {
+          "name": "ModulesPage._sync_compact_columns",
+          "line": 719,
+          "end": 726
+        },
+        {
+          "name": "ModulesPage._invalidate_column_sizes",
+          "line": 728,
+          "end": 730
+        },
+        {
+          "name": "ModulesPage._resize_columns",
+          "line": 732,
+          "end": 740
+        },
+        {
+          "name": "ModulesPage._view_for",
+          "line": 742,
+          "end": 743
+        },
+        {
+          "name": "ModulesPage._source_row",
+          "line": 745,
+          "end": 751
+        },
+        {
+          "name": "ModulesPage._current_key",
+          "line": 753,
+          "end": 755
+        },
+        {
+          "name": "ModulesPage._select_key",
+          "line": 757,
+          "end": 782
+        },
+        {
+          "name": "ModulesPage.open_key",
+          "line": 784,
+          "end": 789
+        },
+        {
+          "name": "ModulesPage._edit",
+          "line": 791,
+          "end": 796
+        },
+        {
+          "name": "ModulesPage._edit_object",
+          "line": 798,
+          "end": 817
+        },
+        {
+          "name": "ModulesPage._image_inventory",
+          "line": 819,
+          "end": 820
+        },
+        {
+          "name": "ModulesPage._blank_template",
+          "line": 823,
+          "end": 824
+        },
+        {
+          "name": "ModulesPage._create",
+          "line": 826,
+          "end": 842
+        },
+        {
+          "name": "ModulesPage._duplicate",
+          "line": 844,
+          "end": 856
+        },
+        {
+          "name": "ModulesPage._toggle",
+          "line": 858,
+          "end": 867
+        },
+        {
+          "name": "ModulesPage._row_double_clicked",
+          "line": 869,
+          "end": 876
+        },
+        {
+          "name": "ModulesPage._delete",
+          "line": 878,
+          "end": 903
+        },
+        {
+          "name": "ModulesPage._undo_remove",
+          "line": 905,
+          "end": 920
+        },
+        {
+          "name": "ModulesPage._script_files",
+          "line": 923,
+          "end": 924
+        },
+        {
+          "name": "ModulesPage._pick_scripts",
+          "line": 926,
+          "end": 941
+        },
+        {
+          "name": "ModulesPage._batch_add",
+          "line": 943,
+          "end": 960
+        },
+        {
+          "name": "ModulesPage._batch_remove",
+          "line": 962,
+          "end": 980
+        },
+        {
+          "name": "ModulesPage._show_references",
+          "line": 982,
+          "end": 999
+        },
+        {
+          "name": "ModulesPage._context_menu",
+          "line": 1003,
+          "end": 1031
+        },
+        {
+          "name": "ModulesPage._test_with_count",
+          "line": 1033,
+          "end": 1058
+        },
+        {
+          "name": "ModulesPage._move_category",
+          "line": 1060,
+          "end": 1074
+        },
+        {
+          "name": "ModulesPage._move_global",
+          "line": 1076,
+          "end": 1091
+        },
+        {
+          "name": "ModulesPage._test",
+          "line": 1093,
+          "end": 1110
+        },
+        {
+          "name": "ModulesPage._show_test_result",
+          "line": 1112,
+          "end": 1120
+        },
+        {
+          "name": "ModulesPage._table_clicked",
+          "line": 1122,
+          "end": 1125
+        }
+      ],
+      "controls": [
+        {
+          "line": 85,
+          "call": "confirm.setText",
+          "strings": [
+            "确定"
+          ]
+        },
+        {
+          "line": 86,
+          "call": "buttons.button(QDialogButtonBox.Cancel).setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 167,
+          "call": "self.category_combo.addItem",
+          "strings": [
+            "all"
+          ]
+        },
+        {
+          "line": 187,
+          "call": "buttons.addButton",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 188,
+          "call": "buttons.addButton",
+          "strings": [
+            "执行"
+          ]
+        },
+        {
+          "line": 277,
+          "call": "buttons.addButton",
+          "strings": [
+            "关闭"
+          ]
+        },
+        {
+          "line": 367,
+          "call": "QLabel",
+          "strings": [
+            "图像采用情况"
+          ]
+        },
+        {
+          "line": 370,
+          "call": "QLabel",
+          "strings": [
+            ""
+          ]
+        },
+        {
+          "line": 508,
+          "call": "self.tabs.addTab",
+          "strings": [
+            "识别模块"
+          ]
+        },
+        {
+          "line": 509,
+          "call": "self.tabs.addTab",
+          "strings": [
+            "动作模块"
+          ]
+        },
+        {
+          "line": 527,
+          "call": "self.recognition_mode_combo.addItem",
+          "strings": [
+            "全部类型",
+            ""
+          ]
+        },
+        {
+          "line": 532,
+          "call": "self.action_type_combo.addItem",
+          "strings": [
+            "全部类型",
+            ""
+          ]
+        },
+        {
+          "line": 541,
+          "call": "standard_button",
+          "strings": [
+            "编辑"
+          ]
+        },
+        {
+          "line": 542,
+          "call": "standard_button",
+          "strings": [
+            "测试识别"
+          ]
+        },
+        {
+          "line": 546,
+          "call": "standard_button",
+          "strings": [
+            "删除模块"
+          ]
+        },
+        {
+          "line": 548,
+          "call": "standard_button",
+          "strings": [
+            "更多"
+          ]
+        },
+        {
+          "line": 557,
+          "call": "menu.addAction",
+          "strings": [
+            "撤销移除"
+          ]
+        },
+        {
+          "line": 560,
+          "call": "menu.addAction",
+          "strings": [
+            "模板区域"
+          ]
+        },
+        {
+          "line": 561,
+          "call": "menu.addAction",
+          "strings": [
+            "图像采用情况"
+          ]
+        },
+        {
+          "line": 573,
+          "call": "_SelectAllCheckBox",
+          "strings": [
+            "全选"
+          ]
+        },
+        {
+          "line": 576,
+          "call": "standard_button",
+          "strings": [
+            "启用所选"
+          ]
+        },
+        {
+          "line": 577,
+          "call": "standard_button",
+          "strings": [
+            "禁用所选"
+          ]
+        },
+        {
+          "line": 1014,
+          "call": "menu.addAction",
+          "strings": [
+            "识别测试"
+          ]
+        },
+        {
+          "line": 1015,
+          "call": "menu.addAction",
+          "strings": [
+            "▶ 测试指定次数"
+          ]
+        },
+        {
+          "line": 1016,
+          "call": "menu.addAction",
+          "strings": [
+            "复制"
+          ]
+        },
+        {
+          "line": 76,
+          "call": "QLabel",
+          "strings": [
+            "这个模块要独立测试几次？"
+          ]
+        },
+        {
+          "line": 162,
+          "call": "QLabel",
+          "strings": [
+            "分类："
+          ]
+        },
+        {
+          "line": 182,
+          "call": "ghost_button",
+          "strings": [
+            "全选"
+          ]
+        },
+        {
+          "line": 183,
+          "call": "ghost_button",
+          "strings": [
+            "全不选"
+          ]
+        },
+        {
+          "line": 271,
+          "call": "standard_button",
+          "strings": [
+            "打开脚本"
+          ]
+        },
+        {
+          "line": 272,
+          "call": "standard_button",
+          "strings": [
+            "删除选中引用"
+          ]
+        },
+        {
+          "line": 273,
+          "call": "ghost_button",
+          "strings": [
+            "删除全部引用"
+          ]
+        },
+        {
+          "line": 383,
+          "call": "QLabel",
+          "strings": [
+            "查看："
+          ]
+        },
+        {
+          "line": 392,
+          "call": "standard_button",
+          "strings": [
+            "选择识图文件夹"
+          ]
+        },
+        {
+          "line": 393,
+          "call": "ghost_button",
+          "strings": [
+            "刷新"
+          ]
+        },
+        {
+          "line": 394,
+          "call": "standard_button",
+          "strings": [
+            "采用为模块"
+          ]
+        },
+        {
+          "line": 395,
+          "call": "standard_button",
+          "strings": [
+            "编辑模块"
+          ]
+        },
+        {
+          "line": 512,
+          "call": "standard_button",
+          "strings": [
+            "刷新"
+          ]
+        },
+        {
+          "line": 513,
+          "call": "primary_button",
+          "strings": [
+            "新建模块"
+          ]
+        },
+        {
+          "line": 563,
+          "call": "menu.addAction",
+          "strings": [
+            "删除"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/pages/plugins.py": {
+      "sha256": "6f100252cb9ef5a5525c5278c9dd4f324441b4b618c13b73d53bfc70337f6b88",
+      "symbols": [
+        {
+          "name": "resident_action_specs",
+          "line": 58,
+          "end": 63
+        },
+        {
+          "name": "_CompactPluginLabel",
+          "line": 66,
+          "end": 105
+        },
+        {
+          "name": "_CompactPluginLabel.__init__",
+          "line": 71,
+          "end": 79
+        },
+        {
+          "name": "_CompactPluginLabel.setText",
+          "line": 81,
+          "end": 86
+        },
+        {
+          "name": "_CompactPluginLabel.setToolTip",
+          "line": 88,
+          "end": 90
+        },
+        {
+          "name": "_CompactPluginLabel._elide",
+          "line": 92,
+          "end": 96
+        },
+        {
+          "name": "_CompactPluginLabel.resizeEvent",
+          "line": 98,
+          "end": 100
+        },
+        {
+          "name": "_CompactPluginLabel.changeEvent",
+          "line": 102,
+          "end": 105
+        },
+        {
+          "name": "_option_row",
+          "line": 108,
+          "end": 118
+        },
+        {
+          "name": "_number_control",
+          "line": 121,
+          "end": 125
+        },
+        {
+          "name": "PluginSettingsPanel",
+          "line": 128,
+          "end": 303
+        },
+        {
+          "name": "PluginSettingsPanel.__init__",
+          "line": 133,
+          "end": 209
+        },
+        {
+          "name": "PluginSettingsPanel._add_wait_parameters",
+          "line": 211,
+          "end": 243
+        },
+        {
+          "name": "PluginSettingsPanel._refresh",
+          "line": 245,
+          "end": 250
+        },
+        {
+          "name": "PluginSettingsPanel._update_wait_hint",
+          "line": 252,
+          "end": 257
+        },
+        {
+          "name": "PluginSettingsPanel.config",
+          "line": 259,
+          "end": 273
+        },
+        {
+          "name": "PluginSettingsPanel._save",
+          "line": 275,
+          "end": 287
+        },
+        {
+          "name": "PluginSettingsPanel._check_parameters",
+          "line": 289,
+          "end": 296
+        },
+        {
+          "name": "PluginSettingsPanel._start",
+          "line": 298,
+          "end": 300
+        },
+        {
+          "name": "PluginSettingsPanel._stop",
+          "line": 302,
+          "end": 303
+        },
+        {
+          "name": "_PluginRow",
+          "line": 306,
+          "end": 329
+        },
+        {
+          "name": "_PluginRow.__init__",
+          "line": 307,
+          "end": 326
+        },
+        {
+          "name": "_PluginRow.add_action",
+          "line": 328,
+          "end": 329
+        },
+        {
+          "name": "_plugin_group",
+          "line": 332,
+          "end": 341
+        },
+        {
+          "name": "_stop_tone",
+          "line": 344,
+          "end": 349
+        },
+        {
+          "name": "PluginsPage",
+          "line": 352,
+          "end": 1185
+        },
+        {
+          "name": "PluginsPage.__init__",
+          "line": 355,
+          "end": 461
+        },
+        {
+          "name": "PluginsPage._populate_categories",
+          "line": 463,
+          "end": 479
+        },
+        {
+          "name": "PluginsPage._add_catalog_row",
+          "line": 481,
+          "end": 496
+        },
+        {
+          "name": "PluginsPage._update_catalog_status",
+          "line": 499,
+          "end": 501
+        },
+        {
+          "name": "PluginsPage._filter_plugins",
+          "line": 503,
+          "end": 516
+        },
+        {
+          "name": "PluginsPage._category_changed",
+          "line": 518,
+          "end": 522
+        },
+        {
+          "name": "PluginsPage._selection_changed",
+          "line": 524,
+          "end": 531
+        },
+        {
+          "name": "PluginsPage._resize_actions",
+          "line": 533,
+          "end": 536
+        },
+        {
+          "name": "PluginsPage.resizeEvent",
+          "line": 538,
+          "end": 540
+        },
+        {
+          "name": "PluginsPage.eventFilter",
+          "line": 542,
+          "end": 545
+        },
+        {
+          "name": "PluginsPage.select_plugin",
+          "line": 547,
+          "end": 557
+        },
+        {
+          "name": "PluginsPage._choose_plugin",
+          "line": 559,
+          "end": 562
+        },
+        {
+          "name": "PluginsPage._build_background_group",
+          "line": 565,
+          "end": 580
+        },
+        {
+          "name": "PluginsPage._build_workflow_group",
+          "line": 582,
+          "end": 604
+        },
+        {
+          "name": "PluginsPage._build_resident_group",
+          "line": 606,
+          "end": 625
+        },
+        {
+          "name": "PluginsPage._build_rewards_and_production_group",
+          "line": 627,
+          "end": 631
+        },
+        {
+          "name": "PluginsPage._open_resident_plugin",
+          "line": 633,
+          "end": 670
+        },
+        {
+          "name": "PluginsPage._refresh_resident_plugins",
+          "line": 672,
+          "end": 703
+        },
+        {
+          "name": "PluginsPage._build_homeland_row",
+          "line": 705,
+          "end": 712
+        },
+        {
+          "name": "PluginsPage._toggle_homeland",
+          "line": 714,
+          "end": 738
+        },
+        {
+          "name": "PluginsPage._refresh_homeland",
+          "line": 740,
+          "end": 754
+        },
+        {
+          "name": "PluginsPage._build_reward_row",
+          "line": 756,
+          "end": 763
+        },
+        {
+          "name": "PluginsPage._toggle_reward",
+          "line": 765,
+          "end": 784
+        },
+        {
+          "name": "PluginsPage._refresh_reward",
+          "line": 786,
+          "end": 799
+        },
+        {
+          "name": "PluginsPage._open_rewards",
+          "line": 801,
+          "end": 802
+        },
+        {
+          "name": "PluginsPage.background_status",
+          "line": 805,
+          "end": 806
+        },
+        {
+          "name": "PluginsPage._settings_button",
+          "line": 808,
+          "end": 811
+        },
+        {
+          "name": "PluginsPage._open_background",
+          "line": 813,
+          "end": 827
+        },
+        {
+          "name": "PluginsPage._close_plugin_settings",
+          "line": 829,
+          "end": 844
+        },
+        {
+          "name": "PluginsPage.run_background_game",
+          "line": 846,
+          "end": 909
+        },
+        {
+          "name": "PluginsPage.stop_background_game",
+          "line": 911,
+          "end": 917
+        },
+        {
+          "name": "PluginsPage._refresh_background_labels",
+          "line": 919,
+          "end": 923
+        },
+        {
+          "name": "PluginsPage._plugins",
+          "line": 926,
+          "end": 931
+        },
+        {
+          "name": "PluginsPage._reload_external",
+          "line": 933,
+          "end": 1009
+        },
+        {
+          "name": "PluginsPage._toggle_resident",
+          "line": 1011,
+          "end": 1038
+        },
+        {
+          "name": "PluginsPage._clean_resident_now",
+          "line": 1040,
+          "end": 1049
+        },
+        {
+          "name": "PluginsPage._diagnose_resident",
+          "line": 1051,
+          "end": 1062
+        },
+        {
+          "name": "PluginsPage._close_resident_client",
+          "line": 1064,
+          "end": 1073
+        },
+        {
+          "name": "PluginsPage._switch_display_mode",
+          "line": 1075,
+          "end": 1085
+        },
+        {
+          "name": "PluginsPage._restore_resident_window",
+          "line": 1087,
+          "end": 1098
+        },
+        {
+          "name": "PluginsPage._refresh_resident_services",
+          "line": 1100,
+          "end": 1110
+        },
+        {
+          "name": "PluginsPage._open_plugin_settings",
+          "line": 1112,
+          "end": 1116
+        },
+        {
+          "name": "PluginsPage._open_plugins_dir",
+          "line": 1118,
+          "end": 1122
+        },
+        {
+          "name": "PluginsPage._reveal",
+          "line": 1124,
+          "end": 1129
+        },
+        {
+          "name": "PluginsPage._run_external",
+          "line": 1131,
+          "end": 1145
+        },
+        {
+          "name": "PluginsPage._reload_memory",
+          "line": 1147,
+          "end": 1154
+        },
+        {
+          "name": "PluginsPage._on_playback_event",
+          "line": 1156,
+          "end": 1164
+        },
+        {
+          "name": "PluginsPage._refresh_status",
+          "line": 1167,
+          "end": 1175
+        },
+        {
+          "name": "PluginsPage.showEvent",
+          "line": 1177,
+          "end": 1181
+        },
+        {
+          "name": "PluginsPage.hideEvent",
+          "line": 1183,
+          "end": 1185
+        }
+      ],
+      "controls": [
+        {
+          "line": 194,
+          "call": "PushButton",
+          "strings": [
+            "预检参数"
+          ]
+        },
+        {
+          "line": 214,
+          "call": "QCheckBox",
+          "strings": [
+            "进入插件时等待"
+          ]
+        },
+        {
+          "line": 228,
+          "call": "QCheckBox",
+          "strings": [
+            "阻塞直到执行成功"
+          ]
+        },
+        {
+          "line": 370,
+          "call": "ghost_button",
+          "strings": [
+            "插件目录"
+          ]
+        },
+        {
+          "line": 371,
+          "call": "ghost_button",
+          "strings": [
+            "返回插件列表"
+          ]
+        },
+        {
+          "line": 398,
+          "call": "self.category_combo.addItem",
+          "strings": [
+            "全部"
+          ]
+        },
+        {
+          "line": 445,
+          "call": "primary_button",
+          "strings": [
+            "选择"
+          ]
+        },
+        {
+          "line": 594,
+          "call": "QCheckBox",
+          "strings": [
+            "启用"
+          ]
+        },
+        {
+          "line": 709,
+          "call": "primary_button",
+          "strings": [
+            "开始领取"
+          ]
+        },
+        {
+          "line": 760,
+          "call": "primary_button",
+          "strings": [
+            "停止领取"
+          ]
+        },
+        {
+          "line": 188,
+          "call": "ghost_button",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 190,
+          "call": "danger_button",
+          "strings": [
+            "停止"
+          ]
+        },
+        {
+          "line": 198,
+          "call": "save_button",
+          "strings": [
+            "保存参数"
+          ]
+        },
+        {
+          "line": 200,
+          "call": "primary_button",
+          "strings": [
+            "立即运行"
+          ]
+        },
+        {
+          "line": 295,
+          "call": "self.saved_hint.setText",
+          "strings": [
+            "参数预检通过。"
+          ]
+        },
+        {
+          "line": 395,
+          "call": "QLabel",
+          "strings": [
+            "可选插件"
+          ]
+        },
+        {
+          "line": 400,
+          "call": "ghost_button",
+          "strings": [
+            "刷新"
+          ]
+        },
+        {
+          "line": 577,
+          "call": "standard_button",
+          "strings": [
+            "打开"
+          ]
+        },
+        {
+          "line": 609,
+          "call": "standard_button",
+          "strings": [
+            "打开"
+          ]
+        },
+        {
+          "line": 711,
+          "call": "standard_button",
+          "strings": [
+            "设置"
+          ]
+        },
+        {
+          "line": 762,
+          "call": "standard_button",
+          "strings": [
+            "领取设置"
+          ]
+        },
+        {
+          "line": 572,
+          "call": "self._settings_button",
+          "strings": [
+            "打开"
+          ]
+        },
+        {
+          "line": 590,
+          "call": "self._settings_button",
+          "strings": [
+            "设置"
+          ]
+        },
+        {
+          "line": 621,
+          "call": "standard_button",
+          "strings": [
+            "打开"
+          ]
+        },
+        {
+          "line": 1002,
+          "call": "ghost_button",
+          "strings": [
+            "文件夹"
+          ]
+        },
+        {
+          "line": 968,
+          "call": "standard_button",
+          "strings": [
+            "立即清理"
+          ]
+        },
+        {
+          "line": 972,
+          "call": "standard_button",
+          "strings": [
+            "画面模式"
+          ]
+        },
+        {
+          "line": 976,
+          "call": "standard_button",
+          "strings": [
+            "恢复窗口"
+          ]
+        },
+        {
+          "line": 980,
+          "call": "danger_button",
+          "strings": [
+            "结束微端"
+          ]
+        },
+        {
+          "line": 984,
+          "call": "standard_button",
+          "strings": [
+            "诊断"
+          ]
+        },
+        {
+          "line": 988,
+          "call": "standard_button",
+          "strings": [
+            "设置"
+          ]
+        },
+        {
+          "line": 992,
+          "call": "standard_button",
+          "strings": [
+            "运行"
+          ]
+        },
+        {
+          "line": 996,
+          "call": "standard_button",
+          "strings": [
+            "设置"
+          ]
+        },
+        {
+          "line": 1001,
+          "call": "standard_button",
+          "strings": [
+            "重新加载"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/pages/logs.py": {
+      "sha256": "b8e77dd1489df538b28a0f6f2568b64e8537570de69261886d3704a6017ffae2",
+      "symbols": [
+        {
+          "name": "_level",
+          "line": 35,
+          "end": 50
+        },
+        {
+          "name": "_LogEntry",
+          "line": 54,
+          "end": 74
+        },
+        {
+          "name": "_LogEntry.parse",
+          "line": 63,
+          "end": 70
+        },
+        {
+          "name": "_LogEntry.export_line",
+          "line": 73,
+          "end": 74
+        },
+        {
+          "name": "_milliseconds",
+          "line": 77,
+          "end": 80
+        },
+        {
+          "name": "_LogModel",
+          "line": 83,
+          "end": 164
+        },
+        {
+          "name": "_LogModel.__init__",
+          "line": 86,
+          "end": 88
+        },
+        {
+          "name": "_LogModel.rowCount",
+          "line": 90,
+          "end": 91
+        },
+        {
+          "name": "_LogModel.columnCount",
+          "line": 93,
+          "end": 94
+        },
+        {
+          "name": "_LogModel.headerData",
+          "line": 96,
+          "end": 99
+        },
+        {
+          "name": "_LogModel.data",
+          "line": 101,
+          "end": 115
+        },
+        {
+          "name": "_LogModel.replace",
+          "line": 117,
+          "end": 120
+        },
+        {
+          "name": "_LogModel.append",
+          "line": 122,
+          "end": 126
+        },
+        {
+          "name": "_LogModel.extend",
+          "line": 128,
+          "end": 134
+        },
+        {
+          "name": "_LogModel.remove_first",
+          "line": 136,
+          "end": 143
+        },
+        {
+          "name": "_LogModel.remove_expired",
+          "line": 145,
+          "end": 158
+        },
+        {
+          "name": "_LogModel.remove",
+          "line": 160,
+          "end": 164
+        },
+        {
+          "name": "LogsPage",
+          "line": 167,
+          "end": 482
+        },
+        {
+          "name": "LogsPage.__init__",
+          "line": 168,
+          "end": 292
+        },
+        {
+          "name": "LogsPage._toggle_minimap",
+          "line": 294,
+          "end": 296
+        },
+        {
+          "name": "LogsPage._load_history",
+          "line": 298,
+          "end": 313
+        },
+        {
+          "name": "LogsPage._visible_history",
+          "line": 315,
+          "end": 317
+        },
+        {
+          "name": "LogsPage._preference_menu",
+          "line": 320,
+          "end": 331
+        },
+        {
+          "name": "LogsPage._sync_preferences",
+          "line": 333,
+          "end": 345
+        },
+        {
+          "name": "LogsPage._on_event",
+          "line": 347,
+          "end": 348
+        },
+        {
+          "name": "LogsPage._on_trace",
+          "line": 350,
+          "end": 351
+        },
+        {
+          "name": "LogsPage._on_global",
+          "line": 353,
+          "end": 354
+        },
+        {
+          "name": "LogsPage._receive",
+          "line": 356,
+          "end": 365
+        },
+        {
+          "name": "LogsPage._flush_pending",
+          "line": 367,
+          "end": 392
+        },
+        {
+          "name": "LogsPage._scroll_position_changed",
+          "line": 394,
+          "end": 395
+        },
+        {
+          "name": "LogsPage._resume_scroll",
+          "line": 397,
+          "end": 400
+        },
+        {
+          "name": "LogsPage._search_changed",
+          "line": 402,
+          "end": 405
+        },
+        {
+          "name": "LogsPage._sync_count",
+          "line": 407,
+          "end": 409
+        },
+        {
+          "name": "LogsPage._focus",
+          "line": 411,
+          "end": 421
+        },
+        {
+          "name": "LogsPage.focus_message",
+          "line": 423,
+          "end": 425
+        },
+        {
+          "name": "LogsPage.focus_latest_error",
+          "line": 427,
+          "end": 428
+        },
+        {
+          "name": "LogsPage._copy_selection",
+          "line": 430,
+          "end": 434
+        },
+        {
+          "name": "LogsPage._clear",
+          "line": 436,
+          "end": 456
+        },
+        {
+          "name": "LogsPage._export",
+          "line": 458,
+          "end": 474
+        },
+        {
+          "name": "LogsPage._open_directory",
+          "line": 476,
+          "end": 482
+        }
+      ],
+      "controls": [
+        {
+          "line": 190,
+          "call": "PushButton",
+          "strings": [
+            "隐藏小地图"
+          ]
+        },
+        {
+          "line": 193,
+          "call": "self.minimap_button.setAccessibleName",
+          "strings": [
+            "显示运行日志小地图"
+          ]
+        },
+        {
+          "line": 196,
+          "call": "PushButton",
+          "strings": [
+            "清空"
+          ]
+        },
+        {
+          "line": 200,
+          "call": "PushButton",
+          "strings": [
+            "更多"
+          ]
+        },
+        {
+          "line": 206,
+          "call": "menu.addAction",
+          "strings": [
+            "打开日志目录"
+          ]
+        },
+        {
+          "line": 208,
+          "call": "menu.addAction",
+          "strings": [
+            "导出全部日志"
+          ]
+        },
+        {
+          "line": 212,
+          "call": "limits.menuAction().setToolTip",
+          "strings": [
+            "每个来源分别保留所选数量的最近记录。"
+          ]
+        },
+        {
+          "line": 218,
+          "call": "cleanup.menuAction().setToolTip",
+          "strings": [
+            "每隔所选天数清理同样天数以前的日志；当前会话与恢复文件保留。"
+          ]
+        },
+        {
+          "line": 229,
+          "call": "CheckBox",
+          "strings": [
+            "自动滚动"
+          ]
+        },
+        {
+          "line": 440,
+          "call": "dialog.yesButton.setText",
+          "strings": [
+            "清空"
+          ]
+        },
+        {
+          "line": 443,
+          "call": "dialog.cancelButton.setText",
+          "strings": [
+            "取消"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/pages/settings.py": {
+      "sha256": "564d5083a125ab00fb193ff288aab520426aee9c1c99b71e3b9cdd1fc6e22281",
+      "symbols": [
+        {
+          "name": "_WindowBindingLabel",
+          "line": 55,
+          "end": 85
+        },
+        {
+          "name": "_WindowBindingLabel.__init__",
+          "line": 58,
+          "end": 65
+        },
+        {
+          "name": "_WindowBindingLabel.setText",
+          "line": 67,
+          "end": 70
+        },
+        {
+          "name": "_WindowBindingLabel._elide",
+          "line": 72,
+          "end": 76
+        },
+        {
+          "name": "_WindowBindingLabel.resizeEvent",
+          "line": 78,
+          "end": 80
+        },
+        {
+          "name": "_WindowBindingLabel.changeEvent",
+          "line": 82,
+          "end": 85
+        },
+        {
+          "name": "ScriptDirectoriesDialog",
+          "line": 88,
+          "end": 121
+        },
+        {
+          "name": "ScriptDirectoriesDialog.__init__",
+          "line": 91,
+          "end": 112
+        },
+        {
+          "name": "ScriptDirectoriesDialog._browse",
+          "line": 114,
+          "end": 118
+        },
+        {
+          "name": "ScriptDirectoriesDialog.values",
+          "line": 120,
+          "end": 121
+        },
+        {
+          "name": "_KeyCapture",
+          "line": 124,
+          "end": 149
+        },
+        {
+          "name": "_KeyCapture.__init__",
+          "line": 130,
+          "end": 132
+        },
+        {
+          "name": "_KeyCapture.start",
+          "line": 134,
+          "end": 144
+        },
+        {
+          "name": "_KeyCapture.stop",
+          "line": 146,
+          "end": 149
+        },
+        {
+          "name": "HotkeyBindingDialog",
+          "line": 152,
+          "end": 259
+        },
+        {
+          "name": "HotkeyBindingDialog.__init__",
+          "line": 153,
+          "end": 206
+        },
+        {
+          "name": "HotkeyBindingDialog._start_capture",
+          "line": 208,
+          "end": 214
+        },
+        {
+          "name": "HotkeyBindingDialog._on_captured",
+          "line": 216,
+          "end": 233
+        },
+        {
+          "name": "HotkeyBindingDialog._on_capture_cancelled",
+          "line": 235,
+          "end": 238
+        },
+        {
+          "name": "HotkeyBindingDialog._accept",
+          "line": 240,
+          "end": 255
+        },
+        {
+          "name": "HotkeyBindingDialog.done",
+          "line": 257,
+          "end": 259
+        },
+        {
+          "name": "HotkeyScriptsDialog",
+          "line": 262,
+          "end": 351
+        },
+        {
+          "name": "HotkeyScriptsDialog.__init__",
+          "line": 263,
+          "end": 298
+        },
+        {
+          "name": "HotkeyScriptsDialog.bindings",
+          "line": 300,
+          "end": 301
+        },
+        {
+          "name": "HotkeyScriptsDialog._refresh",
+          "line": 303,
+          "end": 312
+        },
+        {
+          "name": "HotkeyScriptsDialog._selected",
+          "line": 314,
+          "end": 316
+        },
+        {
+          "name": "HotkeyScriptsDialog._add",
+          "line": 318,
+          "end": 322
+        },
+        {
+          "name": "HotkeyScriptsDialog._edit",
+          "line": 324,
+          "end": 331
+        },
+        {
+          "name": "HotkeyScriptsDialog._toggle",
+          "line": 333,
+          "end": 338
+        },
+        {
+          "name": "HotkeyScriptsDialog._remove",
+          "line": 340,
+          "end": 344
+        },
+        {
+          "name": "HotkeyScriptsDialog._clear",
+          "line": 346,
+          "end": 351
+        },
+        {
+          "name": "ResolutionStyleDialog",
+          "line": 354,
+          "end": 436
+        },
+        {
+          "name": "ResolutionStyleDialog.__init__",
+          "line": 355,
+          "end": 400
+        },
+        {
+          "name": "ResolutionStyleDialog._read_display",
+          "line": 402,
+          "end": 422
+        },
+        {
+          "name": "ResolutionStyleDialog._accept",
+          "line": 424,
+          "end": 436
+        },
+        {
+          "name": "ResolutionStylesDialog",
+          "line": 439,
+          "end": 510
+        },
+        {
+          "name": "ResolutionStylesDialog.__init__",
+          "line": 440,
+          "end": 471
+        },
+        {
+          "name": "ResolutionStylesDialog.styles",
+          "line": 473,
+          "end": 474
+        },
+        {
+          "name": "ResolutionStylesDialog._refresh",
+          "line": 476,
+          "end": 481
+        },
+        {
+          "name": "ResolutionStylesDialog._selected",
+          "line": 483,
+          "end": 485
+        },
+        {
+          "name": "ResolutionStylesDialog._add",
+          "line": 487,
+          "end": 495
+        },
+        {
+          "name": "ResolutionStylesDialog._edit",
+          "line": 497,
+          "end": 504
+        },
+        {
+          "name": "ResolutionStylesDialog._remove",
+          "line": 506,
+          "end": 510
+        },
+        {
+          "name": "SettingsPage",
+          "line": 513,
+          "end": 1160
+        },
+        {
+          "name": "SettingsPage.__init__",
+          "line": 518,
+          "end": 547
+        },
+        {
+          "name": "SettingsPage._populate_categories",
+          "line": 549,
+          "end": 558
+        },
+        {
+          "name": "SettingsPage._add_category",
+          "line": 560,
+          "end": 569
+        },
+        {
+          "name": "SettingsPage.open_private_desktop_settings",
+          "line": 571,
+          "end": 572
+        },
+        {
+          "name": "SettingsPage._build_new_defaults_card",
+          "line": 575,
+          "end": 583
+        },
+        {
+          "name": "SettingsPage._open_autoroute_defaults",
+          "line": 585,
+          "end": 613
+        },
+        {
+          "name": "SettingsPage._open_navigation_defaults",
+          "line": 615,
+          "end": 625
+        },
+        {
+          "name": "SettingsPage._build_font_scale_control",
+          "line": 627,
+          "end": 643
+        },
+        {
+          "name": "SettingsPage._refresh_font_scale_control",
+          "line": 645,
+          "end": 648
+        },
+        {
+          "name": "SettingsPage._adjust_font_scale",
+          "line": 650,
+          "end": 660
+        },
+        {
+          "name": "SettingsPage._set",
+          "line": 662,
+          "end": 664
+        },
+        {
+          "name": "SettingsPage._check",
+          "line": 666,
+          "end": 670
+        },
+        {
+          "name": "SettingsPage._scripts",
+          "line": 672,
+          "end": 673
+        },
+        {
+          "name": "SettingsPage._build_recording_card",
+          "line": 676,
+          "end": 744
+        },
+        {
+          "name": "SettingsPage._set_reduce_motion",
+          "line": 746,
+          "end": 748
+        },
+        {
+          "name": "SettingsPage._locate_coordinate",
+          "line": 750,
+          "end": 751
+        },
+        {
+          "name": "SettingsPage._test_sound",
+          "line": 753,
+          "end": 758
+        },
+        {
+          "name": "SettingsPage._test_feishu",
+          "line": 760,
+          "end": 772
+        },
+        {
+          "name": "SettingsPage._on_feishu_test_finished",
+          "line": 774,
+          "end": 777
+        },
+        {
+          "name": "SettingsPage._build_window_card",
+          "line": 779,
+          "end": 820
+        },
+        {
+          "name": "SettingsPage._read_coordinates",
+          "line": 822,
+          "end": 832
+        },
+        {
+          "name": "SettingsPage._build_directories_card",
+          "line": 834,
+          "end": 838
+        },
+        {
+          "name": "SettingsPage._show_script_api",
+          "line": 840,
+          "end": 843
+        },
+        {
+          "name": "SettingsPage._configure_script_directories",
+          "line": 845,
+          "end": 857
+        },
+        {
+          "name": "SettingsPage._build_execution_card",
+          "line": 859,
+          "end": 907
+        },
+        {
+          "name": "SettingsPage._build_hotkey_card",
+          "line": 909,
+          "end": 927
+        },
+        {
+          "name": "SettingsPage._build_resolution_card",
+          "line": 929,
+          "end": 960
+        },
+        {
+          "name": "SettingsPage._apply_restore_resolution",
+          "line": 962,
+          "end": 964
+        },
+        {
+          "name": "SettingsPage._fill_execution_resolutions",
+          "line": 966,
+          "end": 986
+        },
+        {
+          "name": "SettingsPage._apply_execution_resolution",
+          "line": 988,
+          "end": 990
+        },
+        {
+          "name": "SettingsPage._build_coordinates_card",
+          "line": 992,
+          "end": 1022
+        },
+        {
+          "name": "SettingsPage._refresh_coordinate_recording",
+          "line": 1024,
+          "end": 1036
+        },
+        {
+          "name": "SettingsPage._open_coordinate_directory",
+          "line": 1038,
+          "end": 1042
+        },
+        {
+          "name": "SettingsPage._build_private_desktop_card",
+          "line": 1044,
+          "end": 1058
+        },
+        {
+          "name": "SettingsPage._refresh_private_desktop",
+          "line": 1060,
+          "end": 1071
+        },
+        {
+          "name": "SettingsPage.toggle_private_desktop",
+          "line": 1075,
+          "end": 1083
+        },
+        {
+          "name": "SettingsPage._switch_private_desktop",
+          "line": 1085,
+          "end": 1091
+        },
+        {
+          "name": "SettingsPage._on_private_desktop_switched",
+          "line": 1094,
+          "end": 1103
+        },
+        {
+          "name": "SettingsPage._launch_private_desktop_program",
+          "line": 1105,
+          "end": 1116
+        },
+        {
+          "name": "SettingsPage._pick_window",
+          "line": 1118,
+          "end": 1121
+        },
+        {
+          "name": "SettingsPage._bind",
+          "line": 1123,
+          "end": 1125
+        },
+        {
+          "name": "SettingsPage._refresh_window_label",
+          "line": 1127,
+          "end": 1129
+        },
+        {
+          "name": "SettingsPage._configure_hotkeys",
+          "line": 1131,
+          "end": 1135
+        },
+        {
+          "name": "SettingsPage._refresh_hotkey_summary",
+          "line": 1137,
+          "end": 1151
+        },
+        {
+          "name": "SettingsPage._configure_resolutions",
+          "line": 1153,
+          "end": 1160
+        }
+      ],
+      "controls": [
+        {
+          "line": 171,
+          "call": "standard_button",
+          "strings": [
+            "捕获按键"
+          ]
+        },
+        {
+          "line": 182,
+          "call": "QCheckBox",
+          "strings": [
+            "启用"
+          ]
+        },
+        {
+          "line": 187,
+          "call": "QLabel",
+          "strings": [
+            "全局键 F6/F7/F8/F9/F10/F7/F12 保留给软件；Shift/Ctrl/Alt 等修饰键不可绑定。"
+          ]
+        },
+        {
+          "line": 192,
+          "call": "buttons.button(QDialogButtonBox.Ok).setText",
+          "strings": [
+            "确定"
+          ]
+        },
+        {
+          "line": 193,
+          "call": "buttons.button(QDialogButtonBox.Cancel).setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 209,
+          "call": "self.key_edit.setText",
+          "strings": [
+            "请按键…"
+          ]
+        },
+        {
+          "line": 287,
+          "call": "QLabel",
+          "strings": [
+            "快捷键脚本在执行时并行播放；再次按下同一个键停止。F12 总会全部停止。"
+          ]
+        },
+        {
+          "line": 292,
+          "call": "buttons.button(QDialogButtonBox.Save).setText",
+          "strings": [
+            "保存"
+          ]
+        },
+        {
+          "line": 293,
+          "call": "buttons.button(QDialogButtonBox.Cancel).setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 388,
+          "call": "standard_button",
+          "strings": [
+            "读取当前显示器"
+          ]
+        },
+        {
+          "line": 394,
+          "call": "buttons.button(QDialogButtonBox.Ok).setText",
+          "strings": [
+            "确定"
+          ]
+        },
+        {
+          "line": 395,
+          "call": "buttons.button(QDialogButtonBox.Cancel).setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 461,
+          "call": "QLabel",
+          "strings": [
+            "样式可在动作「设置分辨率」和脚本/工作流设置中按名称引用。"
+          ]
+        },
+        {
+          "line": 465,
+          "call": "buttons.button(QDialogButtonBox.Save).setText",
+          "strings": [
+            "保存"
+          ]
+        },
+        {
+          "line": 466,
+          "call": "buttons.button(QDialogButtonBox.Cancel).setText",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 634,
+          "call": "icon_button",
+          "strings": [
+            "−",
+            "缩小文字"
+          ]
+        },
+        {
+          "line": 640,
+          "call": "icon_button",
+          "strings": [
+            "+",
+            "放大文字"
+          ]
+        },
+        {
+          "line": 678,
+          "call": "standard_button",
+          "strings": [
+            "测试声音"
+          ]
+        },
+        {
+          "line": 679,
+          "call": "standard_button",
+          "strings": [
+            "测试飞书"
+          ]
+        },
+        {
+          "line": 701,
+          "call": "SwitchButton",
+          "strings": [
+            "减少动效"
+          ]
+        },
+        {
+          "line": 715,
+          "call": "QLabel",
+          "strings": [
+            "点击关闭按钮时"
+          ]
+        },
+        {
+          "line": 717,
+          "call": "self.close_combo.addItem",
+          "strings": [
+            "直接退出",
+            "exit"
+          ]
+        },
+        {
+          "line": 718,
+          "call": "self.close_combo.addItem",
+          "strings": [
+            "最小化到托盘",
+            "tray"
+          ]
+        },
+        {
+          "line": 734,
+          "call": "corner.addItem",
+          "strings": [
+            "左下角"
+          ]
+        },
+        {
+          "line": 735,
+          "call": "corner.addItem",
+          "strings": [
+            "右下角"
+          ]
+        },
+        {
+          "line": 738,
+          "call": "QLabel",
+          "strings": [
+            "执行小窗位置"
+          ]
+        },
+        {
+          "line": 764,
+          "call": "self._feishu_test_button.setText",
+          "strings": [
+            "发送中…"
+          ]
+        },
+        {
+          "line": 775,
+          "call": "self._feishu_test_button.setText",
+          "strings": [
+            "测试飞书"
+          ]
+        },
+        {
+          "line": 784,
+          "call": "standard_button",
+          "strings": [
+            "选择窗口"
+          ]
+        },
+        {
+          "line": 786,
+          "call": "ghost_button",
+          "strings": [
+            "清除绑定"
+          ]
+        },
+        {
+          "line": 803,
+          "call": "standard_button",
+          "strings": [
+            "坐标定位"
+          ]
+        },
+        {
+          "line": 806,
+          "call": "standard_button",
+          "strings": [
+            "读取坐标"
+          ]
+        },
+        {
+          "line": 810,
+          "call": "finder.setText",
+          "strings": [
+            "拖动取窗口"
+          ]
+        },
+        {
+          "line": 890,
+          "call": "QCheckBox",
+          "strings": [
+            "游戏窗口不抢焦点"
+          ]
+        },
+        {
+          "line": 903,
+          "call": "QLabel",
+          "strings": [
+            "私有桌面：游戏在幕后运行，全部动作可用；后台优先：能后台就后台，只有需要的动作才切前台。"
+          ]
+        },
+        {
+          "line": 924,
+          "call": "primary_button",
+          "strings": [
+            "设置快捷键脚本"
+          ]
+        },
+        {
+          "line": 931,
+          "call": "standard_button",
+          "strings": [
+            "设置分辨率样式"
+          ]
+        },
+        {
+          "line": 949,
+          "call": "QCheckBox",
+          "strings": [
+            "恢复执行前的显示设置"
+          ]
+        },
+        {
+          "line": 956,
+          "call": "QLabel",
+          "strings": [
+            "脚本和工作流开跑前切到该样式；结束时勾选恢复就切回执行前状态。"
+          ]
+        },
+        {
+          "line": 998,
+          "call": "primary_button",
+          "strings": [
+            "开始记录"
+          ]
+        },
+        {
+          "line": 1001,
+          "call": "standard_button",
+          "strings": [
+            "打开输出文件夹"
+          ]
+        },
+        {
+          "line": 1004,
+          "call": "QLabel",
+          "strings": [
+            "F8 保存当前位置"
+          ]
+        },
+        {
+          "line": 1046,
+          "call": "QLabel",
+          "strings": [
+            "当前桌面  原生桌面"
+          ]
+        },
+        {
+          "line": 1049,
+          "call": "primary_button",
+          "strings": [
+            "切换到私有桌面"
+          ]
+        },
+        {
+          "line": 1054,
+          "call": "QLabel",
+          "strings": [
+            "通过文件选择器选择 .exe，程序会在私有桌面启动。按 F7 往返切换桌面。"
+          ]
+        },
+        {
+          "line": 95,
+          "call": "QLabel",
+          "strings": [
+            "每个分类对应一个保存目录；留空则使用默认目录。"
+          ]
+        },
+        {
+          "line": 105,
+          "call": "standard_button",
+          "strings": [
+            "浏览"
+          ]
+        },
+        {
+          "line": 180,
+          "call": "self.script_combo.addItem",
+          "strings": [
+            "（没有可用脚本）",
+            ""
+          ]
+        },
+        {
+          "line": 212,
+          "call": "self.key_edit.setText",
+          "strings": [
+            ""
+          ]
+        },
+        {
+          "line": 221,
+          "call": "self.key_edit.setText",
+          "strings": [
+            ""
+          ]
+        },
+        {
+          "line": 228,
+          "call": "self.key_edit.setText",
+          "strings": [
+            ""
+          ]
+        },
+        {
+          "line": 372,
+          "call": "QLabel",
+          "strings": [
+            "×"
+          ]
+        },
+        {
+          "line": 633,
+          "call": "QLabel",
+          "strings": [
+            "文字大小"
+          ]
+        },
+        {
+          "line": 836,
+          "call": "standard_button",
+          "strings": [
+            "函数说明"
+          ]
+        },
+        {
+          "line": 837,
+          "call": "standard_button",
+          "strings": [
+            "编辑脚本目录"
+          ]
+        },
+        {
+          "line": 863,
+          "call": "QLabel",
+          "strings": [
+            "默认执行次数"
+          ]
+        },
+        {
+          "line": 936,
+          "call": "QLabel",
+          "strings": [
+            "执行时切换到"
+          ]
+        },
+        {
+          "line": 948,
+          "call": "QLabel",
+          "strings": [
+            "执行结束恢复"
+          ]
+        },
+        {
+          "line": 971,
+          "call": "combo.addItem",
+          "strings": [
+            "不修改",
+            ""
+          ]
+        },
+        {
+          "line": 1051,
+          "call": "standard_button",
+          "strings": [
+            "选择并启动程序…"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/models.py": {
+      "sha256": "ea458e045b3823fb1bc92911fe1c094164ec39685c3b1dc897874891bab55e9f",
+      "symbols": [
+        {
+          "name": "module_modified_text",
+          "line": 25,
+          "end": 30
+        },
+        {
+          "name": "_action_recognition_text",
+          "line": 33,
+          "end": 41
+        },
+        {
+          "name": "_region_text",
+          "line": 44,
+          "end": 52
+        },
+        {
+          "name": "ActionTableModel",
+          "line": 55,
+          "end": 144
+        },
+        {
+          "name": "ActionTableModel.__init__",
+          "line": 61,
+          "end": 68
+        },
+        {
+          "name": "ActionTableModel.set_session",
+          "line": 71,
+          "end": 74
+        },
+        {
+          "name": "ActionTableModel.set_actions",
+          "line": 76,
+          "end": 83
+        },
+        {
+          "name": "ActionTableModel.set_module_objects",
+          "line": 85,
+          "end": 91
+        },
+        {
+          "name": "ActionTableModel._current_actions",
+          "line": 93,
+          "end": 94
+        },
+        {
+          "name": "ActionTableModel.actions",
+          "line": 96,
+          "end": 97
+        },
+        {
+          "name": "ActionTableModel.action_at",
+          "line": 99,
+          "end": 101
+        },
+        {
+          "name": "ActionTableModel.summarize",
+          "line": 103,
+          "end": 111
+        },
+        {
+          "name": "ActionTableModel.rowCount",
+          "line": 114,
+          "end": 115
+        },
+        {
+          "name": "ActionTableModel.columnCount",
+          "line": 117,
+          "end": 118
+        },
+        {
+          "name": "ActionTableModel.headerData",
+          "line": 120,
+          "end": 123
+        },
+        {
+          "name": "ActionTableModel.data",
+          "line": 125,
+          "end": 144
+        },
+        {
+          "name": "ActionFilterProxy",
+          "line": 147,
+          "end": 185
+        },
+        {
+          "name": "ActionFilterProxy.__init__",
+          "line": 148,
+          "end": 153
+        },
+        {
+          "name": "ActionFilterProxy.set_input_filter",
+          "line": 155,
+          "end": 158
+        },
+        {
+          "name": "ActionFilterProxy.set_text",
+          "line": 160,
+          "end": 163
+        },
+        {
+          "name": "ActionFilterProxy.set_kind",
+          "line": 165,
+          "end": 168
+        },
+        {
+          "name": "ActionFilterProxy.filterAcceptsRow",
+          "line": 170,
+          "end": 185
+        },
+        {
+          "name": "WorkflowTableModel",
+          "line": 188,
+          "end": 356
+        },
+        {
+          "name": "WorkflowTableModel.__init__",
+          "line": 196,
+          "end": 202
+        },
+        {
+          "name": "WorkflowTableModel.set_session",
+          "line": 204,
+          "end": 207
+        },
+        {
+          "name": "WorkflowTableModel.set_steps",
+          "line": 209,
+          "end": 213
+        },
+        {
+          "name": "WorkflowTableModel.set_module_objects",
+          "line": 215,
+          "end": 221
+        },
+        {
+          "name": "WorkflowTableModel._current_steps",
+          "line": 223,
+          "end": 224
+        },
+        {
+          "name": "WorkflowTableModel.steps",
+          "line": 226,
+          "end": 227
+        },
+        {
+          "name": "WorkflowTableModel.step_at",
+          "line": 229,
+          "end": 231
+        },
+        {
+          "name": "WorkflowTableModel.rowCount",
+          "line": 233,
+          "end": 234
+        },
+        {
+          "name": "WorkflowTableModel.columnCount",
+          "line": 236,
+          "end": 237
+        },
+        {
+          "name": "WorkflowTableModel.set_enable_editable",
+          "line": 239,
+          "end": 246
+        },
+        {
+          "name": "WorkflowTableModel.flags",
+          "line": 248,
+          "end": 254
+        },
+        {
+          "name": "WorkflowTableModel.setData",
+          "line": 256,
+          "end": 273
+        },
+        {
+          "name": "WorkflowTableModel.headerData",
+          "line": 275,
+          "end": 278
+        },
+        {
+          "name": "WorkflowTableModel._kind_label",
+          "line": 281,
+          "end": 283
+        },
+        {
+          "name": "WorkflowTableModel._detail",
+          "line": 286,
+          "end": 307
+        },
+        {
+          "name": "WorkflowTableModel._format_quantity",
+          "line": 310,
+          "end": 315
+        },
+        {
+          "name": "WorkflowTableModel.data",
+          "line": 317,
+          "end": 356
+        },
+        {
+          "name": "WorkflowSectionProxy",
+          "line": 374,
+          "end": 388
+        },
+        {
+          "name": "WorkflowSectionProxy.__init__",
+          "line": 377,
+          "end": 379
+        },
+        {
+          "name": "WorkflowSectionProxy.filterAcceptsRow",
+          "line": 381,
+          "end": 383
+        },
+        {
+          "name": "WorkflowSectionProxy.data",
+          "line": 385,
+          "end": 388
+        },
+        {
+          "name": "ModuleTableModel",
+          "line": 391,
+          "end": 532
+        },
+        {
+          "name": "ModuleTableModel.__init__",
+          "line": 395,
+          "end": 399
+        },
+        {
+          "name": "ModuleTableModel.set_objects",
+          "line": 401,
+          "end": 408
+        },
+        {
+          "name": "ModuleTableModel.objects",
+          "line": 410,
+          "end": 411
+        },
+        {
+          "name": "ModuleTableModel.checked_keys",
+          "line": 413,
+          "end": 414
+        },
+        {
+          "name": "ModuleTableModel.set_checked_keys",
+          "line": 416,
+          "end": 424
+        },
+        {
+          "name": "ModuleTableModel.flags",
+          "line": 426,
+          "end": 431
+        },
+        {
+          "name": "ModuleTableModel.setData",
+          "line": 433,
+          "end": 444
+        },
+        {
+          "name": "ModuleTableModel.key_at",
+          "line": 446,
+          "end": 448
+        },
+        {
+          "name": "ModuleTableModel.obj_at",
+          "line": 450,
+          "end": 452
+        },
+        {
+          "name": "ModuleTableModel.set_test_result",
+          "line": 454,
+          "end": 461
+        },
+        {
+          "name": "ModuleTableModel.rowCount",
+          "line": 463,
+          "end": 464
+        },
+        {
+          "name": "ModuleTableModel.columnCount",
+          "line": 466,
+          "end": 467
+        },
+        {
+          "name": "ModuleTableModel.headerData",
+          "line": 469,
+          "end": 472
+        },
+        {
+          "name": "ModuleTableModel.data",
+          "line": 474,
+          "end": 532
+        },
+        {
+          "name": "ModuleFilterProxy",
+          "line": 535,
+          "end": 587
+        },
+        {
+          "name": "ModuleFilterProxy.__init__",
+          "line": 536,
+          "end": 541
+        },
+        {
+          "name": "ModuleFilterProxy.set_text",
+          "line": 543,
+          "end": 546
+        },
+        {
+          "name": "ModuleFilterProxy.set_category",
+          "line": 548,
+          "end": 551
+        },
+        {
+          "name": "ModuleFilterProxy.set_kind",
+          "line": 553,
+          "end": 556
+        },
+        {
+          "name": "ModuleFilterProxy.set_recognize",
+          "line": 558,
+          "end": 561
+        },
+        {
+          "name": "ModuleFilterProxy.lessThan",
+          "line": 563,
+          "end": 566
+        },
+        {
+          "name": "ModuleFilterProxy.filterAcceptsRow",
+          "line": 568,
+          "end": 587
+        },
+        {
+          "name": "IntervalPluginTableModel",
+          "line": 596,
+          "end": 683
+        },
+        {
+          "name": "IntervalPluginTableModel.__init__",
+          "line": 601,
+          "end": 603
+        },
+        {
+          "name": "IntervalPluginTableModel.set_service",
+          "line": 605,
+          "end": 608
+        },
+        {
+          "name": "IntervalPluginTableModel._live_status",
+          "line": 610,
+          "end": 613
+        },
+        {
+          "name": "IntervalPluginTableModel.configs",
+          "line": 615,
+          "end": 616
+        },
+        {
+          "name": "IntervalPluginTableModel.config_at",
+          "line": 618,
+          "end": 620
+        },
+        {
+          "name": "IntervalPluginTableModel.refresh_status",
+          "line": 622,
+          "end": 629
+        },
+        {
+          "name": "IntervalPluginTableModel.rowCount",
+          "line": 631,
+          "end": 632
+        },
+        {
+          "name": "IntervalPluginTableModel.columnCount",
+          "line": 634,
+          "end": 635
+        },
+        {
+          "name": "IntervalPluginTableModel.headerData",
+          "line": 637,
+          "end": 640
+        },
+        {
+          "name": "IntervalPluginTableModel.data",
+          "line": 642,
+          "end": 683
+        }
+      ],
+      "controls": []
+    },
+    "src/macroflow/ui/qt/navigation_minimap.py": {
+      "sha256": "a2554fa09607335904ddd7590d1ed5fd6f5d3385b8c1c1062e5db912db67cee8",
+      "symbols": [
+        {
+          "name": "_cosmetic_pen",
+          "line": 26,
+          "end": 29
+        },
+        {
+          "name": "_annotation_rect",
+          "line": 32,
+          "end": 49
+        },
+        {
+          "name": "_NavigationMapView",
+          "line": 52,
+          "end": 208
+        },
+        {
+          "name": "_NavigationMapView.__init__",
+          "line": 53,
+          "end": 91
+        },
+        {
+          "name": "_NavigationMapView._render_route",
+          "line": 93,
+          "end": 130
+        },
+        {
+          "name": "_NavigationMapView._clear_annotations",
+          "line": 132,
+          "end": 137
+        },
+        {
+          "name": "_NavigationMapView._place_annotation_labels",
+          "line": 139,
+          "end": 150
+        },
+        {
+          "name": "_NavigationMapView.resizeEvent",
+          "line": 152,
+          "end": 154
+        },
+        {
+          "name": "_NavigationMapView.zoom",
+          "line": 156,
+          "end": 158
+        },
+        {
+          "name": "_NavigationMapView._render_annotations",
+          "line": 160,
+          "end": 196
+        },
+        {
+          "name": "_NavigationMapView.clear_route",
+          "line": 198,
+          "end": 203
+        },
+        {
+          "name": "_NavigationMapView.render_route",
+          "line": 205,
+          "end": 208
+        },
+        {
+          "name": "NavigationMinimapPanel",
+          "line": 211,
+          "end": 295
+        },
+        {
+          "name": "NavigationMinimapPanel.__init__",
+          "line": 216,
+          "end": 255
+        },
+        {
+          "name": "NavigationMinimapPanel.render",
+          "line": 257,
+          "end": 285
+        },
+        {
+          "name": "NavigationMinimapPanel.refresh",
+          "line": 287,
+          "end": 288
+        },
+        {
+          "name": "NavigationMinimapPanel.showEvent",
+          "line": 290,
+          "end": 292
+        },
+        {
+          "name": "NavigationMinimapPanel.hideEvent",
+          "line": 294,
+          "end": 295
+        }
+      ],
+      "controls": [
+        {
+          "line": 226,
+          "call": "QLabel",
+          "strings": [
+            "未寻路"
+          ]
+        },
+        {
+          "line": 233,
+          "call": "QLabel",
+          "strings": [
+            "等待寻路数据"
+          ]
+        },
+        {
+          "line": 225,
+          "call": "QLabel",
+          "strings": [
+            "小地图"
+          ]
+        },
+        {
+          "line": 263,
+          "call": "self._name.setText",
+          "strings": [
+            "小地图"
+          ]
+        },
+        {
+          "line": 264,
+          "call": "self._status.setText",
+          "strings": [
+            "未寻路"
+          ]
+        },
+        {
+          "line": 266,
+          "call": "self._index.setText",
+          "strings": [
+            ""
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/log_highlighter.py": {
+      "sha256": "5eca04b5a19081f534098b6045f7872b80975a9a9b3fd6dee0a2c53e6804d7cf",
+      "symbols": [
+        {
+          "name": "LogItemDelegate",
+          "line": 17,
+          "end": 40
+        },
+        {
+          "name": "LogItemDelegate.initStyleOption",
+          "line": 18,
+          "end": 22
+        },
+        {
+          "name": "LogItemDelegate.paint",
+          "line": 24,
+          "end": 40
+        }
+      ],
+      "controls": []
+    },
+    "src/macroflow/ui/qt/widgets/category_pages.py": {
+      "sha256": "5289cb19f30092f212312120e648728e2a8f61b9afd530e851a4bc51230f59d4",
+      "symbols": [
+        {
+          "name": "CategoryPages",
+          "line": 10,
+          "end": 48
+        },
+        {
+          "name": "CategoryPages.__init__",
+          "line": 11,
+          "end": 41
+        },
+        {
+          "name": "CategoryPages.add_page",
+          "line": 43,
+          "end": 48
+        },
+        {
+          "name": "scroll_page",
+          "line": 51,
+          "end": 57
+        }
+      ],
+      "controls": []
+    },
+    "src/macroflow/ui/qt/module_editor.py": {
+      "sha256": "0e66123d9d1324244bb8e4590ade9f268830f023c9a4b3becd93ff6d718eebdb",
+      "symbols": [
+        {
+          "name": "_spin",
+          "line": 62,
+          "end": 71
+        },
+        {
+          "name": "ModuleEditorDialog",
+          "line": 74,
+          "end": 588
+        },
+        {
+          "name": "ModuleEditorDialog.__init__",
+          "line": 77,
+          "end": 188
+        },
+        {
+          "name": "ModuleEditorDialog._row",
+          "line": 190,
+          "end": 193
+        },
+        {
+          "name": "ModuleEditorDialog._resize_to_contents",
+          "line": 195,
+          "end": 211
+        },
+        {
+          "name": "ModuleEditorDialog._set_row_visible",
+          "line": 214,
+          "end": 223
+        },
+        {
+          "name": "ModuleEditorDialog._build_recognition_body",
+          "line": 225,
+          "end": 275
+        },
+        {
+          "name": "ModuleEditorDialog._build_action_body",
+          "line": 277,
+          "end": 365
+        },
+        {
+          "name": "ModuleEditorDialog._show_branch",
+          "line": 367,
+          "end": 371
+        },
+        {
+          "name": "ModuleEditorDialog._branch_changed",
+          "line": 373,
+          "end": 385
+        },
+        {
+          "name": "ModuleEditorDialog._current_recognize",
+          "line": 387,
+          "end": 388
+        },
+        {
+          "name": "ModuleEditorDialog._sync_visibility",
+          "line": 390,
+          "end": 418
+        },
+        {
+          "name": "ModuleEditorDialog._change_type",
+          "line": 420,
+          "end": 430
+        },
+        {
+          "name": "ModuleEditorDialog._edit_recognition",
+          "line": 432,
+          "end": 449
+        },
+        {
+          "name": "ModuleEditorDialog._browse_template",
+          "line": 451,
+          "end": 454
+        },
+        {
+          "name": "ModuleEditorDialog._preview_template",
+          "line": 456,
+          "end": 466
+        },
+        {
+          "name": "ModuleEditorDialog._capture_template",
+          "line": 468,
+          "end": 482
+        },
+        {
+          "name": "ModuleEditorDialog._draft",
+          "line": 484,
+          "end": 512
+        },
+        {
+          "name": "ModuleEditorDialog.validate",
+          "line": 515,
+          "end": 516
+        },
+        {
+          "name": "ModuleEditorDialog._test",
+          "line": 518,
+          "end": 530
+        },
+        {
+          "name": "ModuleEditorDialog._test_sample",
+          "line": 532,
+          "end": 553
+        },
+        {
+          "name": "ModuleEditorDialog._reset_sample",
+          "line": 555,
+          "end": 560
+        },
+        {
+          "name": "ModuleEditorDialog._finish_sample",
+          "line": 562,
+          "end": 564
+        },
+        {
+          "name": "ModuleEditorDialog._cancel_sample",
+          "line": 566,
+          "end": 568
+        },
+        {
+          "name": "ModuleEditorDialog._show_test_result",
+          "line": 570,
+          "end": 575
+        },
+        {
+          "name": "ModuleEditorDialog._save",
+          "line": 577,
+          "end": 585
+        },
+        {
+          "name": "ModuleEditorDialog.value",
+          "line": 587,
+          "end": 588
+        }
+      ],
+      "controls": [
+        {
+          "line": 146,
+          "call": "QCheckBox",
+          "strings": [
+            "启用"
+          ]
+        },
+        {
+          "line": 155,
+          "call": "QLabel",
+          "strings": [
+            "从工作流第一行重新执行；清除上一轮的局部检测和插件效果。"
+          ]
+        },
+        {
+          "line": 175,
+          "call": "PushButton",
+          "strings": [
+            "识别测试"
+          ]
+        },
+        {
+          "line": 178,
+          "call": "PushButton",
+          "strings": [
+            "试测截图"
+          ]
+        },
+        {
+          "line": 183,
+          "call": "PrimaryPushButton",
+          "strings": [
+            "保存模块"
+          ]
+        },
+        {
+          "line": 268,
+          "call": "self.match_combo.addItem",
+          "strings": [
+            "包含",
+            "contains"
+          ]
+        },
+        {
+          "line": 269,
+          "call": "self.match_combo.addItem",
+          "strings": [
+            "完全相等",
+            "equals"
+          ]
+        },
+        {
+          "line": 288,
+          "call": "self.recognition_combo.addItem",
+          "strings": [
+            "（未选择识别模块）",
+            ""
+          ]
+        },
+        {
+          "line": 298,
+          "call": "standard_button",
+          "strings": [
+            "编辑识别"
+          ]
+        },
+        {
+          "line": 300,
+          "call": "standard_button",
+          "strings": [
+            "预览模板"
+          ]
+        },
+        {
+          "line": 309,
+          "call": "QCheckBox",
+          "strings": [
+            "持续"
+          ]
+        },
+        {
+          "line": 314,
+          "call": "QLabel",
+          "strings": [
+            "进入前等待"
+          ]
+        },
+        {
+          "line": 337,
+          "call": "self.pages.addTab",
+          "strings": [
+            "成功"
+          ]
+        },
+        {
+          "line": 338,
+          "call": "self.pages.addTab",
+          "strings": [
+            "失败"
+          ]
+        },
+        {
+          "line": 547,
+          "call": "self.sample_test.setText",
+          "strings": [
+            "正在识别…"
+          ]
+        },
+        {
+          "line": 558,
+          "call": "self.sample_test.setText",
+          "strings": [
+            "试测截图"
+          ]
+        },
+        {
+          "line": 182,
+          "call": "ghost_button",
+          "strings": [
+            "取消"
+          ]
+        },
+        {
+          "line": 252,
+          "call": "standard_button",
+          "strings": [
+            "选择"
+          ]
+        },
+        {
+          "line": 253,
+          "call": "standard_button",
+          "strings": [
+            "截图新建"
+          ]
+        },
+        {
+          "line": 254,
+          "call": "standard_button",
+          "strings": [
+            "预览模板"
+          ]
+        },
+        {
+          "line": 317,
+          "call": "QLabel",
+          "strings": [
+            "多位置点击间隔"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/ui/qt/template_regions.py": {
+      "sha256": "8d0de930236e40a5fda5575e546aeb51f80e1845b81bce70fba0d430ea152838",
+      "symbols": [
+        {
+          "name": "TemplateRegionsDialog",
+          "line": 18,
+          "end": 61
+        },
+        {
+          "name": "TemplateRegionsDialog.__init__",
+          "line": 21,
+          "end": 54
+        },
+        {
+          "name": "TemplateRegionsDialog.apply",
+          "line": 56,
+          "end": 61
+        }
+      ],
+      "controls": [
+        {
+          "line": 27,
+          "call": "QLabel",
+          "strings": [
+            "每张模板图片对应一个搜索区域；框选后保存即写入模块仓库。"
+          ]
+        }
+      ]
+    },
+    "src/macroflow/core/workflow_plugins.py": {
+      "sha256": "3a2bb973aad21871d59f6e323c98b25738c6f4191348822ae5dccd011542fc55",
+      "symbols": [
+        {
+          "name": "visible_background_plugins",
+          "line": 15,
+          "end": 17
+        },
+        {
+          "name": "plugin_wait_options",
+          "line": 20,
+          "end": 36
+        },
+        {
+          "name": "process_absence_config",
+          "line": 39,
+          "end": 47
+        },
+        {
+          "name": "process_absence_guard_config",
+          "line": 50,
+          "end": 60
+        },
+        {
+          "name": "process_absence_label",
+          "line": 63,
+          "end": 66
+        }
+      ],
+      "controls": []
+    },
+    "src/macroflow/core/log_preferences.py": {
+      "sha256": "64a455b3e0cab57d15a552c2cb15eedaa8fff95ed2335ca87d4695be014694d3",
+      "symbols": [
+        {
+          "name": "log_preferences",
+          "line": 8,
+          "end": 15
+        },
+        {
+          "name": "log_cleanup_due",
+          "line": 18,
+          "end": 24
+        }
+      ],
+      "controls": []
+    }
+  },
+  "mapping": {
+    "module-tabs-filter-actions": {
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "symbol": "ModulesPage.__init__",
+      "location": {
+        "name": "ModulesPage.__init__",
+        "line": 485,
+        "end": 604
+      }
+    },
+    "module-refresh-memory": {
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "symbol": "ModulesPage._reload",
+      "location": {
+        "name": "ModulesPage._reload",
+        "line": 663,
+        "end": 666
+      }
+    },
+    "module-bulk-visible-only": {
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "symbol": "ModulesPage._sync_bulk_controls",
+      "location": {
+        "name": "ModulesPage._sync_bulk_controls",
+        "line": 672,
+        "end": 681
+      }
+    },
+    "module-columns": {
+      "file": "src/macroflow/ui/qt/models.py",
+      "symbol": "ModuleTableModel",
+      "location": {
+        "name": "ModuleTableModel",
+        "line": 391,
+        "end": 532
+      }
+    },
+    "module-delete-confirmation": {
+      "file": "src/macroflow/ui/qt/pages/modules.py",
+      "symbol": "ModulesPage._delete",
+      "location": {
+        "name": "ModulesPage._delete",
+        "line": 878,
+        "end": 903
+      }
+    },
+    "plugin-categories": {
+      "file": "src/macroflow/ui/qt/pages/plugins.py",
+      "symbol": "PluginsPage._populate_categories",
+      "location": {
+        "name": "PluginsPage._populate_categories",
+        "line": 463,
+        "end": 479
+      }
+    },
+    "plugin-back-position": {
+      "file": "src/macroflow/ui/qt/pages/plugins.py",
+      "symbol": "PluginsPage._close_plugin_settings",
+      "location": {
+        "name": "PluginsPage._close_plugin_settings",
+        "line": 829,
+        "end": 844
+      }
+    },
+    "plugin-parameters": {
+      "file": "src/macroflow/ui/qt/pages/plugins.py",
+      "symbol": "PluginSettingsPanel.__init__",
+      "location": {
+        "name": "PluginSettingsPanel.__init__",
+        "line": 133,
+        "end": 209
+      }
+    },
+    "plugin-discovery": {
+      "file": "src/macroflow/ui/qt/pages/plugins.py",
+      "symbol": "PluginsPage._reload_external",
+      "location": {
+        "name": "PluginsPage._reload_external",
+        "line": 933,
+        "end": 1009
+      }
+    },
+    "log-search-source-level": {
+      "file": "src/macroflow/ui/qt/pages/logs.py",
+      "symbol": "LogsPage.__init__",
+      "location": {
+        "name": "LogsPage.__init__",
+        "line": 168,
+        "end": 292
+      }
+    },
+    "log-history-anchor": {
+      "file": "src/macroflow/ui/qt/pages/logs.py",
+      "symbol": "LogsPage._flush_pending",
+      "location": {
+        "name": "LogsPage._flush_pending",
+        "line": 367,
+        "end": 392
+      }
+    },
+    "log-clear-view-not-disk": {
+      "file": "src/macroflow/ui/qt/pages/logs.py",
+      "symbol": "LogsPage._clear",
+      "location": {
+        "name": "LogsPage._clear",
+        "line": 436,
+        "end": 456
+      }
+    },
+    "log-export-hidden-retained": {
+      "file": "src/macroflow/ui/qt/pages/logs.py",
+      "symbol": "LogsPage._export",
+      "location": {
+        "name": "LogsPage._export",
+        "line": 458,
+        "end": 474
+      }
+    },
+    "settings-seven-categories": {
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "symbol": "SettingsPage._populate_categories",
+      "location": {
+        "name": "SettingsPage._populate_categories",
+        "line": 549,
+        "end": 558
+      }
+    },
+    "settings-reduce-motion": {
+      "file": "src/macroflow/ui/qt/pages/settings.py",
+      "symbol": "SettingsPage._set_reduce_motion",
+      "location": {
+        "name": "SettingsPage._set_reduce_motion",
+        "line": 746,
+        "end": 748
+      }
+    },
+    "management-thirteen-aliases": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow.open_management_tool",
+      "location": {
+        "name": "MainWindow.open_management_tool",
+        "line": 632,
+        "end": 656
+      }
+    },
+    "management-four-panels": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow._build_management_tools",
+      "location": {
+        "name": "MainWindow._build_management_tools",
+        "line": 658,
+        "end": 718
+      }
+    },
+    "management-delay-snapshot": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow._run_delayed_task",
+      "location": {
+        "name": "MainWindow._run_delayed_task",
+        "line": 745,
+        "end": 760
+      }
+    },
+    "management-room-action": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow._configure_room_action",
+      "location": {
+        "name": "MainWindow._configure_room_action",
+        "line": 773,
+        "end": 780
+      }
+    },
+    "shared-run-dispatch": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow.run_current",
+      "location": {
+        "name": "MainWindow.run_current",
+        "line": 892,
+        "end": 907
+      }
+    },
+    "shared-run-enabled": {
+      "file": "src/macroflow/ui/qt/app.py",
+      "symbol": "MainWindow._update_controls",
+      "location": {
+        "name": "MainWindow._update_controls",
+        "line": 1091,
+        "end": 1162
+      }
+    }
+  },
+  "management_aliases": {
+    "脚本库": "scripts",
+    "脚本调试": "scripts",
+    "脚本录制": "scripts + recording_button focus",
+    "预设与存档": "workflows",
+    "脚本仓库": "delay.repository",
+    "简易编辑": "scripts",
+    "图像识别修正": "delay.recognition",
+    "坐标修正": "settings.坐标记录",
+    "房间设置": "delay.rooms",
+    "任务房间设置": "plugins.adventure",
+    "延迟启动": "delay.delay",
+    "脚本运行记录": "logs",
+    "动作模块": "modules"
+  },
+  "settings_categories": [
+    "录制与执行",
+    "目标窗口",
+    "快捷键",
+    "目录与说明",
+    "坐标记录",
+    "新建默认值",
+    "私有桌面"
+  ]
+}

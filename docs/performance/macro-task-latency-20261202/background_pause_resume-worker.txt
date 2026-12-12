@@ -1,0 +1,33 @@
+         4487 function calls (4468 primitive calls) in 0.001 seconds
+
+   Ordered by: cumulative time
+   List reduced from 99 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:103(job)
+        1    0.000    0.000    0.001    0.001 test_task_latency.py:47(compute)
+        1    0.000    0.000    0.001    0.001 {built-in method builtins.sum}
+     4097    0.000    0.000    0.000    0.000 test_task_latency.py:48(<genexpr>)
+        1    0.000    0.000    0.000    0.000 playback.py:568(wait_while_paused)
+        5    0.000    0.000    0.000    0.000 threading.py:641(wait)
+        4    0.000    0.000    0.000    0.000 threading.py:327(wait)
+        4    0.000    0.000    0.000    0.000 playback.py:395(_emit)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        5    0.000    0.000    0.000    0.000 threading.py:620(set)
+       14    0.000    0.000    0.000    0.000 test_task_latency.py:58(add)
+        4    0.000    0.000    0.000    0.000 test_task_latency.py:90(callback)
+        1    0.000    0.000    0.000    0.000 playback.py:488(resume)
+        5    0.000    0.000    0.000    0.000 threading.py:428(notify_all)
+        1    0.000    0.000    0.000    0.000 core.py:265(wait_while_paused)
+      3/1    0.000    0.000    0.000    0.000 test_task_latency.py:42(must_wait)
+        5    0.000    0.000    0.000    0.000 threading.py:398(notify)
+        1    0.000    0.000    0.000    0.000 playback.py:695(start_background_job)
+        1    0.000    0.000    0.000    0.000 playback.py:465(pause)
+        1    0.000    0.000    0.000    0.000 playback.py:585(_start)
+        1    0.000    0.000    0.000    0.000 core.py:248(resume)
+        1    0.000    0.000    0.000    0.000 contextlib.py:515(enter_context)
+        6    0.000    0.000    0.000    0.000 playback.py:422(running)
+        8    0.000    0.000    0.000    0.000 {method 'release' of '_thread.lock' objects}
+        1    0.000    0.000    0.000    0.000 contextlib.py:625(close)
+
+

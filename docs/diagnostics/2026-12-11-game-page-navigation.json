@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-12-10T20:56:48.216803+00:00",
+  "scope": "existing AIR lobby; no battle entry, purchases, rewards, account/network/desktop change",
+  "runtime": {
+    "architecture": "ia32",
+    "air_sha256": "c6c4d3297b82a37254f59850ce31b5b349f25d36a3be245fa955e2e7dc845de9",
+    "abc_sha256": "949b254940c4e25d2ea01c72351a4254d3017d23d03e5e37dc303f4d7a85c3ec",
+    "abc_length": 12250462,
+    "class_count": 9551
+  },
+  "catalog": {
+    "roots": 17,
+    "rpg_registrations": 43,
+    "note": "static registrations, not all unlocked/reachable/live tested"
+  },
+  "real_player_roundtrip": {
+    "timestamp": "2026-12-10T20:51:26.544613+00:00",
+    "event": "roundtrip_verified",
+    "after": {
+      "mode": "rpg_mode",
+      "view": "RpgView",
+      "mediator": "RpgMediator",
+      "scene": "RpgMainLineScene",
+      "submap": null,
+      "overlays": [],
+      "switch_limited": false,
+      "root_view": "RpgView",
+      "page": "mainline",
+      "pid": 38208,
+      "source": "native_air_memory",
+      "page_scope": "air_lobby_only_not_battle_client",
+      "ui_id": "UI_RPG_MAIN_LINE",
+      "pixels_used": false,
+      "server_channel_state": "not inferred from local UI"
+    },
+    "clicks": [
+      "mainline_back",
+      "open_mainline",
+      "select_mainline"
+    ],
+    "foreground_unchanged": true,
+    "cursor_unchanged": true,
+    "battle_processes": 0,
+    "synthetic_network_requests": 0,
+    "game_closed": false
+  },
+  "test_report": ".tmp\\test-logs\\dev-check-related-1796936108472776900.json",
+  "test_result": [
+    "Ran 176 tests in 5.856s",
+    "OK (skipped=2)"
+  ],
+  "initial_discovery_ms_observed": [
+    4628,
+    5590
+  ],
+  "observation_benchmark": {
+    "samples": 100,
+    "total_ms": 95.0,
+    "all_equal": true,
+    "note": "single process/sample; not UI profiling"
+  },
+  "production_reader": {
+    "injection": false,
+    "memory_write": false,
+    "target_function_calls": false,
+    "network_sender": false
+  },
+  "navigation_inputs": "existing owned-window mouse-message path, native FairyGUI bounds; one legacy menu owned-frame OCR",
+  "limits": [
+    "version-pinned runtime, unknown versions disabled",
+    "1024x650 AIR client only for navigation",
+    "other root views and 43 RPG registrations not all live visited",
+    "no generic reverse navigation; mainline-to-battle only after native no-team check",
+    "private desktop/minimized/render scaling not live tested",
+    "no standalone plugin UI added",
+    "no software GUI validation or EXE build",
+    "solo work, no independent review PASS"
+  ],
+  "retained_failures": [
+    "initial native discovery/ABC extraction prototypes had layout/header errors, corrected against actual memory; diagnostic files retained",
+    "first hall entry input did not change page: ActivityPanel covered underlying hall; timed out without retry",
+    "queued second ActivityPanel blocked next entry before input; full popup-stack checks added",
+    "root registry initially used astypelate opcode 0x87 instead of istypelate 0xb3; generation failed and was corrected",
+    "first integrated roundtrip logging helper duplicated event argument; failed before input, fixed helper only",
+    "regression invocation named two nonexistent test modules; corrected command, not product code",
+    "broader regression exposed old action-count assertion 46 vs current 47 and workflow HUD display fixture; not silently masked",
+    "HEAD CLI workflow HUD fixture reproduces failure; catalog HEAD probe inconclusive due child using current help text",
+    "fastsh rejected double redirect; native shell fallback used for baseline log",
+    "two RPG ids share RpgDragoonSystemView; fixed false single-id inference, now reports candidates and requested_ui separately"
+  ],
+  "failed_regression_report": ".tmp/test-logs/dev-check-related-1796935930055127300.json",
+  "baseline_diagnostic_log": ".tmp/test-logs/game-page-cli-head-baseline.log",
+  "roundtrip_log": ".tmp\\game-page-navigation\\integrated-roundtrip-1796935860680792700.jsonl",
+  "runtime_action_logs": [
+    "logs/2026-12-11/page-navigation-04-51-05-138a0468.jsonl",
+    "logs/2026-12-11/page-navigation-04-51-11-36574fa7.jsonl"
+  ]
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "round": 0,
+    "workload": "native_same_path",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\native_same_path\\before\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 0,
+    "workload": "native_same_path",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\native_same_path\\current\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 0,
+    "workload": "script_save_as",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\script_save_as\\before\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 0,
+    "workload": "script_save_as",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\script_save_as\\current\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 0,
+    "workload": "workflow_new",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\workflow_new\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 0,
+    "workload": "workflow_new",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\workflow_new\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 0,
+    "workload": "workflow_existing",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\workflow_existing\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 0,
+    "workload": "workflow_existing",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\workflow_existing\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 0,
+    "workload": "directory_submit",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\directory_submit\\before\\app_settings.json",
+    "sha256": "d4f7dd2f0f15258e38a62eafbcdd434b67388a85cce87bd673c612446df19ade",
+    "bytes": 23990
+  },
+  {
+    "round": 0,
+    "workload": "directory_submit",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-0\\directory_submit\\current\\app_settings.json",
+    "sha256": "73e58ad09f1337a1f9947c80e5059786213bf2369729647f6556ff0466f74a98",
+    "bytes": 23991
+  },
+  {
+    "round": 1,
+    "workload": "native_same_path",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\native_same_path\\current\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 1,
+    "workload": "native_same_path",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\native_same_path\\before\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 1,
+    "workload": "script_save_as",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\script_save_as\\current\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 1,
+    "workload": "script_save_as",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\script_save_as\\before\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 1,
+    "workload": "workflow_new",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\workflow_new\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 1,
+    "workload": "workflow_new",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\workflow_new\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 1,
+    "workload": "workflow_existing",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\workflow_existing\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 1,
+    "workload": "workflow_existing",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\workflow_existing\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 1,
+    "workload": "directory_submit",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\directory_submit\\current\\app_settings.json",
+    "sha256": "2353cfd5cf0e0083a97d305bed87c1d5e822f4be77be8438861758bf7a8f6836",
+    "bytes": 23991
+  },
+  {
+    "round": 1,
+    "workload": "directory_submit",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-1\\directory_submit\\before\\app_settings.json",
+    "sha256": "2bec5ad035073a091460980f5444290969e4e200c66f2558b6cc9713c0475a1c",
+    "bytes": 23990
+  },
+  {
+    "round": 2,
+    "workload": "native_same_path",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\native_same_path\\before\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 2,
+    "workload": "native_same_path",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\native_same_path\\current\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 2,
+    "workload": "script_save_as",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\script_save_as\\before\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 2,
+    "workload": "script_save_as",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\script_save_as\\current\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 2,
+    "workload": "workflow_new",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\workflow_new\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 2,
+    "workload": "workflow_new",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\workflow_new\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 2,
+    "workload": "workflow_existing",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\workflow_existing\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 2,
+    "workload": "workflow_existing",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\workflow_existing\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 2,
+    "workload": "directory_submit",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\directory_submit\\before\\app_settings.json",
+    "sha256": "d7a5946a85a0e25acc320493e3e0d4c2387ebf8ad683baf4574561abcb8fff64",
+    "bytes": 23990
+  },
+  {
+    "round": 2,
+    "workload": "directory_submit",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-2\\directory_submit\\current\\app_settings.json",
+    "sha256": "15303d66407b19f724e27ebab97a0223da8b7ba7754db04e1bebb4c4550b8b69",
+    "bytes": 23991
+  },
+  {
+    "round": 3,
+    "workload": "native_same_path",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\native_same_path\\current\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 3,
+    "workload": "native_same_path",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\native_same_path\\before\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 3,
+    "workload": "script_save_as",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\script_save_as\\current\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 3,
+    "workload": "script_save_as",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\script_save_as\\before\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 3,
+    "workload": "workflow_new",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\workflow_new\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 3,
+    "workload": "workflow_new",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\workflow_new\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 3,
+    "workload": "workflow_existing",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\workflow_existing\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 3,
+    "workload": "workflow_existing",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\workflow_existing\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 3,
+    "workload": "directory_submit",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\directory_submit\\current\\app_settings.json",
+    "sha256": "30c28aaa5b0eaf43610f5d2db0347c6b6f1dc108e16342b5254afd7bbb2c0d84",
+    "bytes": 23991
+  },
+  {
+    "round": 3,
+    "workload": "directory_submit",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-3\\directory_submit\\before\\app_settings.json",
+    "sha256": "c369feb702998339ac8997123ed761e8696c42ac07525501ef685a7ea9c6e267",
+    "bytes": 23990
+  },
+  {
+    "round": 4,
+    "workload": "native_same_path",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\native_same_path\\before\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 4,
+    "workload": "native_same_path",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\native_same_path\\current\\app_settings.json",
+    "sha256": "5237051689b086b3c14414910ba71f88c73c7704c59ef0a30cba8c1a042d22ba",
+    "bytes": 23792
+  },
+  {
+    "round": 4,
+    "workload": "script_save_as",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\script_save_as\\before\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 4,
+    "workload": "script_save_as",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\script_save_as\\current\\app_settings.json",
+    "sha256": "2407ded618c4984b1a47a2caeef92bc095ad102aa43c92fd7f7420f560a7c125",
+    "bytes": 23766
+  },
+  {
+    "round": 4,
+    "workload": "workflow_new",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\workflow_new\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 4,
+    "workload": "workflow_new",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\workflow_new\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 4,
+    "workload": "workflow_existing",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\workflow_existing\\before\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 4,
+    "workload": "workflow_existing",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\workflow_existing\\current\\app_settings.json",
+    "sha256": "ff98366007f9915bee8c991e791c42bd8b34e05f573e8319420a7efd2df9ebe4",
+    "bytes": 23791
+  },
+  {
+    "round": 4,
+    "workload": "directory_submit",
+    "variant": "before",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\directory_submit\\before\\app_settings.json",
+    "sha256": "9284a60bb6105d19deb62369722f7d4e4597d62c3be401135500b17b32aa0b1b",
+    "bytes": 23990
+  },
+  {
+    "round": 4,
+    "workload": "directory_submit",
+    "variant": "current",
+    "path": "E:\\dev\\my_projects\\Vibe Coding\\Macro\\.tmp\\macro-submit-refresh\\1796206811355460400\\round-4\\directory_submit\\current\\app_settings.json",
+    "sha256": "832577c756999b49f262c4d47584a9a2f99128284fe0e4ec917ba49d0ed9b95d",
+    "bytes": 23991
+  }
+]

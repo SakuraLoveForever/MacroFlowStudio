@@ -1,0 +1,33 @@
+         353 function calls (333 primitive calls) in 0.000 seconds
+
+   Ordered by: cumulative time
+   List reduced from 93 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 test_task_latency.py:103(job)
+        1    0.000    0.000    0.000    0.000 playback.py:568(wait_while_paused)
+        5    0.000    0.000    0.000    0.000 threading.py:641(wait)
+        4    0.000    0.000    0.000    0.000 threading.py:327(wait)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        3    0.000    0.000    0.000    0.000 playback.py:395(_emit)
+        6    0.000    0.000    0.000    0.000 threading.py:620(set)
+       12    0.000    0.000    0.000    0.000 test_task_latency.py:58(add)
+        3    0.000    0.000    0.000    0.000 test_task_latency.py:90(callback)
+        6    0.000    0.000    0.000    0.000 threading.py:428(notify_all)
+        1    0.000    0.000    0.000    0.000 core.py:265(wait_while_paused)
+      3/1    0.000    0.000    0.000    0.000 test_task_latency.py:42(must_wait)
+        1    0.000    0.000    0.000    0.000 playback.py:695(start_background_job)
+        6    0.000    0.000    0.000    0.000 threading.py:398(notify)
+        1    0.000    0.000    0.000    0.000 playback.py:585(_start)
+        1    0.000    0.000    0.000    0.000 playback.py:465(pause)
+        1    0.000    0.000    0.000    0.000 playback.py:524(stop)
+        1    0.000    0.000    0.000    0.000 contextlib.py:515(enter_context)
+        1    0.000    0.000    0.000    0.000 core.py:185(stop)
+        1    0.000    0.000    0.000    0.000 contextlib.py:625(close)
+        8    0.000    0.000    0.000    0.000 {method 'release' of '_thread.lock' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.next}
+        5    0.000    0.000    0.000    0.000 playback.py:422(running)
+        1    0.000    0.000    0.000    0.000 contextlib.py:571(__exit__)
+        2    0.000    0.000    0.000    0.000 private_execution.py:34(private_execution_scope)
+
+

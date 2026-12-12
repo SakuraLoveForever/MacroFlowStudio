@@ -1,0 +1,86 @@
+"""Controlled log writer diagnosis; invoked only through headless runner."""
+import cProfile
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import pstats
+import time
+import unittest
+from datetime import datetime
+import psutil
+
+BASE = Path(__file__).resolve().parents[2]
+OUT = BASE / '.tmp/macro-log-writer'
+SOURCE = BASE / 'src/macroflow/services/log_store.py'
+FIXED = datetime(2026, 12, 2, 10, 20, 30, 456000)
+INPUTS = tuple(f'事件 {i:04d} · 开始识别 / action trace 输入\n第二行' for i in range(1000))
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    class FixedDatetime:
+        @staticmethod
+        def now():
+            return FIXED
+    module.datetime = FixedDatetime
+    module.SessionLogStore._stamp = staticmethod(lambda: '10:20:30')
+    module.SessionLogStore._cursor_text = staticmethod(lambda: '[鼠标 12,34]')
+    return module.SessionLogStore
+
+class Diagnosis(unittest.TestCase):
+    def test_measure(self):
+        mode = os.environ.get('LOG_DIAG_MODE', 'timing')
+        Store = load(OUT / 'before_log_store.py', 'frozen_log_store')
+        fingerprints = {str(p.relative_to(BASE)): digest(p) for p in (SOURCE, OUT / 'before_log_store.py', Path(__file__))}
+        rows = []
+        process = psutil.Process()
+        for run in range(5 if mode == 'timing' else 1):
+            for stream in ('construct', 'event', 'trace', 'global', 'duplicate', 'flush'):
+                root = OUT / mode / str(time.time_ns()) / stream
+                root.mkdir(parents=True)
+                store = Store(root, now=FIXED, clock=lambda: 100.0)
+                results = []
+                if stream == 'flush':
+                    store.event('same')
+                    store.event('same')
+                def work():
+                    if stream == 'construct':
+                        for _ in INPUTS:
+                            results.append(Store(root, now=FIXED, clock=lambda: 100.0))
+                    elif stream == 'flush':
+                        store.flush()
+                    else:
+                        for text in INPUTS:
+                            if stream == 'event': results.append(store.event(text))
+                            elif stream == 'trace': results.append(store.trace(text))
+                            elif stream == 'global': results.append(store.global_event('workflow', text))
+                            else: results.append(store.event('same'))
+                rss_before = process.memory_info().rss
+                cpu = time.process_time_ns()
+                wall = time.perf_counter_ns()
+                if mode == 'profile':
+                    profile = cProfile.Profile()
+                    profile.runcall(work)
+                else: work()
+                wall = time.perf_counter_ns() - wall
+                cpu = time.process_time_ns() - cpu
+                rss_after = process.memory_info().rss
+                if mode == 'profile':
+                    report = io.StringIO()
+                    pstats.Stats(profile, stream=report).sort_stats('cumtime').print_stats(35)
+                    (OUT / f'profile-{stream}.txt').write_text(report.getvalue(), encoding='utf-8')
+                if stream == 'duplicate': store.flush()
+                paths = [p for p in (store.event_path, store.trace_path, store.global_path) if p.exists()]
+                rows.append(dict(run=run, stream=stream, wall_ns=wall, cpu_ns=cpu,
+                                 rss_before=rss_before, rss_after=rss_after,
+                                 files=[dict(path=str(p.relative_to(BASE)), bytes=p.stat().st_size, sha256=digest(p)) for p in paths],
+                                 returned=len(results), returns_sha256=hashlib.sha256(json.dumps(results if stream != 'construct' else [], ensure_ascii=False).encode()).hexdigest()))
+        self.assertEqual(fingerprints, {p: digest(BASE / p) for p in fingerprints})
+        (OUT / f'{mode}.json').write_text(json.dumps(dict(inputs=INPUTS, fingerprints=fingerprints, rows=rows), ensure_ascii=False, indent=2), encoding='utf-8')

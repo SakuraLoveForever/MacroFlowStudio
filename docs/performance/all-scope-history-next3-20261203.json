@@ -1,0 +1,652 @@
+{
+  "head_before_freeze": "55fa933e52458d5b1a4f3272842a01746b03655f",
+  "scope": {
+    "initial_keyword_candidates": 584,
+    "same_first_reviewed_commits": 20,
+    "selected_additional_subissues": 3,
+    "new_generated_methods": 7,
+    "new_history_candidates_added": 0,
+    "prior_partially_mapped_commits": 8,
+    "partially_mapped_after_this_batch": 11,
+    "first20_commits_still_unmapped": 9,
+    "whole_commits_claimed_complete": 0,
+    "formal_proof_claimed": false,
+    "full_application_or_full_suite_claimed": false
+  },
+  "immutable_first20_ledger": {
+    "path": "docs/performance/all-scope-history-first20-20261203.json",
+    "sha256": "c260e6a65574558413968166e818983bf16f0c39ebf349f6ce574b4a608589df"
+  },
+  "read_only_plan": {
+    "path": ".tmp/all-scope/history/next-batch-plan.md",
+    "sha256": "5f576b99f0cb3d42e8d1de310db7f3597435d62c8f6a3d347dd32bb76cb2eaeb"
+  },
+  "reuse": [
+    {
+      "url": "https://github.com/HypothesisWorks/hypothesis/blob/master/LICENSE.txt",
+      "used": "Existing installed Hypothesis, MPL-2.0, no copied library source or new dependency."
+    },
+    {
+      "url": "https://hypothesis.readthedocs.io/en/latest/stateful.html",
+      "used": "Bounded @given lists/tuples suffice for short traces; no custom state-machine harness."
+    },
+    {
+      "url": "https://docs.python.org/3.13/library/unittest.mock.html",
+      "used": "stdlib patch.object/side_effect at existing fake boundaries, no new library."
+    }
+  ],
+  "properties": [
+    {
+      "commit": "81735f4eef3408b651ac815715a7f75c13efff67",
+      "parent": "aa98fc41bd8c22e23d3a9530ecb74a4ce5d7542b",
+      "test": "tests/test_collection_client.py",
+      "test_sha256": "d2c711823d5ae89817a42b9cb6b90fc82ddd1a81d14d7e6e967dc8ca39595261",
+      "intent": "Cancellation must beat catalog publication, distinct from aa98 pending-operation capture.",
+      "historical_pointer": {
+        "symbol": "refresh",
+        "line": 218,
+        "end_line": 249,
+        "parent_scratch_source": ".tmp/all-scope/history-next3/collection-parent.py",
+        "parent_blob_sha256": "efe93fc3d91710ac9dbfdfa47837fd82f511a83d75b021c00012a0aa23bb42f0",
+        "function_ast_sha256": "69a73c402fce67c5a3ae67ca19d17f1a0704fb3a56e497dbb3cae0d691d637d4"
+      },
+      "measured_properties": [
+        {
+          "selector": "tests.test_collection_client.CatalogPublicationProperties.test_81735f4e_injected_catalog_never_loads_and_stop_beats_ready",
+          "line": 73,
+          "end_line": 95,
+          "source_ast_sha256": "37759f44b83f838ef195107fee521d5603736e0f2ee74c8284b815ce5474a796",
+          "settings": [
+            "settings(max_examples=30, deadline=None)",
+            "given(cancel=st.booleans(), stock=st.integers(1, 100))"
+          ]
+        },
+        {
+          "selector": "tests.test_collection_client.CatalogPublicationProperties.test_81735f4e_reload_publishes_only_in_live_uncancelled_context",
+          "line": 25,
+          "end_line": 69,
+          "source_ast_sha256": "3eea6c92855fed9a5a2d439f20445bb2bdcfe6f24643b37e3d497fe72bb0119c",
+          "settings": [
+            "settings(max_examples=50, deadline=None)",
+            "example(stage='stop_return', amount=5, stock=5)",
+            "given(stage=st.sampled_from(('stable', 'stop_before', 'stop_enter', 'stop_return', 'login', 'connection')), amount=st.integers(1, 20), stock=st.integers(1, 100))"
+          ]
+        }
+      ],
+      "owner_pointers": [
+        {
+          "path": "src/macroflow/execution/collection_vouchers.py",
+          "symbol": "CollectionVouchersClient.refresh",
+          "line": 218,
+          "end_line": 250,
+          "function_ast_sha256": "cc86c14c1fbb96bca88daac3b2184f55b02a21716b64cf5c95554d6e5a3cebf2",
+          "blob_sha256": "56756f60688bc0503fd5e2df1ebbda6ca811199089e733549f47074b35ab422b"
+        }
+      ]
+    },
+    {
+      "commit": "bf924b36cff7e4eae06811f406927c87b84a325d",
+      "parent": "bcbcc636ed7a8c3586d04923015ea8645d38edf0",
+      "test": "tests/test_headless_gui_subprocess.py",
+      "test_sha256": "a682fab91a12f8a6397e4f533ea99d6e977da1910c59e0a613b428a6a06809d5",
+      "intent": "Case-key/platform argv and fake OS environment forwarding/priority; do not recount explicit-empty env property.",
+      "historical_pointer": {
+        "symbol": "gui_subprocess_requested",
+        "line": 19,
+        "end_line": 54,
+        "parent_scratch_source": ".tmp/all-scope/history-next3/policy-parent.py",
+        "parent_blob_sha256": "d6fcd29a73a6fe4892267164236260f99fdb7fbb33d4c1913a69bfe888843a79",
+        "function_ast_sha256": "bae8221b378109a06139e80a0191848ee93d74b6d33189904896028e28ff758c"
+      },
+      "measured_properties": [
+        {
+          "selector": "tests.test_headless_gui_subprocess.GuiSubprocessOSBoundaryTests.test_bf924b36_generated_os_boundary_never_launches_gui_or_game",
+          "line": 107,
+          "end_line": 144,
+          "source_ast_sha256": "4ef8129698ec51329683e5821e050fab2508ab65cab169a112e7b0e4f349e2f9",
+          "settings": [
+            "settings(max_examples=60, deadline=None)",
+            "example(key='qt_qpa_platform', platform='offscreen', boundary='popen_keyword', mode='gui', inherited=False)",
+            "example(key='QT_QPA_PLATFORM', platform='minimal', boundary='create_keyword', mode='benign', inherited=True)",
+            "example(key='qt_qpa_platform', platform='offscreen', boundary='create_keyword', mode='gui', inherited=False)",
+            "given(key=PLATFORM_KEY, platform=st.sampled_from(('offscreen', 'minimal', 'windows')), boundary=st.sampled_from(('popen_keyword', 'popen_positional', 'create_keyword', 'create_positional')), mode=st.sampled_from(('gui', 'argv_split', 'argv_equal', 'benign', 'game')), inherited=st.booleans())"
+          ]
+        },
+        {
+          "selector": "tests.test_headless_gui_subprocess.GuiSubprocessPolicyTests.test_bf924b36_key_case_and_explicit_precedence_preserve_mappings",
+          "line": 28,
+          "end_line": 36,
+          "source_ast_sha256": "3d1ebb02fcfda615dacbbaa8b8474a6ad1598edec60517287f5f0d7f65840c4e",
+          "settings": [
+            "settings(max_examples=40, deadline=None)",
+            "given(key=PLATFORM_KEY, platform=st.sampled_from(('offscreen', 'minimal', 'windows')), explicit=st.booleans(), near=st.sampled_from(('', '_EXTRA', 'X')))"
+          ]
+        },
+        {
+          "selector": "tests.test_headless_gui_subprocess.GuiSubprocessPolicyTests.test_bf924b36_platform_argv_common_api",
+          "line": 43,
+          "end_line": 53,
+          "source_ast_sha256": "321006af5daad47361df1af496260584f23eef941f5b670a45b619e10b2bb092",
+          "settings": [
+            "settings(max_examples=40, deadline=None)",
+            "example(platform='offscreen', shape='split', shell=False)",
+            "given(platform=st.sampled_from(('offscreen', 'minimal', 'windows')), shape=st.sampled_from(('split', 'equals', 'missing', 'empty', 'near')), shell=st.booleans())"
+          ]
+        },
+        {
+          "selector": "tests.test_headless_gui_subprocess.GuiSubprocessPolicyTests.test_bf924b36_python_ast_distinguishes_calls_from_text",
+          "line": 58,
+          "end_line": 63,
+          "source_ast_sha256": "42c3f16d63f4afdb9a0fbb8a318c2a443c84565bfe1c8ea2bad2ec9548ab38cb",
+          "settings": [
+            "settings(max_examples=20, deadline=None)",
+            "given(constructor=st.sampled_from(('QApplication', 'QGuiApplication', 'QWidget', 'Tk')), shape=st.sampled_from(('call', 'comment', 'string', 'alias')))"
+          ]
+        }
+      ],
+      "owner_pointers": [
+        {
+          "path": "tests/run_headless.py",
+          "symbol": "gui_subprocess_requested",
+          "line": 19,
+          "end_line": 68,
+          "function_ast_sha256": "b8a565e6b559b28c3974df9bd7fd0a19b42260aff3397d8ba6c32852629c8660",
+          "blob_sha256": "bb4a56ac20aab61364f77db3f8b3f63041ff6a568d70396149e29a4336a911ec"
+        },
+        {
+          "path": "tests/run_headless.py",
+          "symbol": "main",
+          "line": 92,
+          "end_line": 181,
+          "function_ast_sha256": "28c36b5483696df3fbf8765f5df4246faf1f25e54bfc127c925531cdbd3710a5",
+          "blob_sha256": "bb4a56ac20aab61364f77db3f8b3f63041ff6a568d70396149e29a4336a911ec"
+        }
+      ]
+    },
+    {
+      "commit": "a1c7f95070e4c8cec747f08b10c7b84b7d9924ad",
+      "parent": "ca5f9bc5b33a63fa08ceabc5ed31b0b83a00bdb1",
+      "test": "tests/test_engage_circle_toggle.py",
+      "test_sha256": "26fadb1b99f4ee669fbf1fe157d3f8560c283ebf8b5519309aaf224215891b0b",
+      "intent": "Visual-only circle state and finish preserve navigation/plan contracts.",
+      "historical_pointer": {
+        "symbol": "_refresh_target",
+        "line": 389,
+        "end_line": 411,
+        "parent_scratch_source": ".tmp/all-scope/history-next3/editor-parent.py",
+        "parent_blob_sha256": "82fa69e11b25a13678ab0b4805bcf711762f4bc66bc03b23f193a5c1eb76b563",
+        "function_ast_sha256": "8aeac3ff2469da1cec62c0d443ffa2b5f8ecd1ea937bbd844df4d2cb252c5f0f"
+      },
+      "measured_properties": [
+        {
+          "selector": "tests.test_engage_circle_toggle.EngageCircleToggleTests.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan",
+          "line": 76,
+          "end_line": 130,
+          "source_ast_sha256": "ae3fe2143b08ef363e2ae95610be2b8e7500f5f9ad08d6d1e75e68ef723f82de",
+          "settings": [
+            "settings(max_examples=65, deadline=None)",
+            "example(target=A, start=None, chart=True, closed=False, steps=[('toggle', '300')])",
+            "example(target=None, start=None, chart=True, closed=False, steps=[('toggle', '300'), ('refresh', 'bad')])",
+            "given(target=st.sampled_from((None, A, B)), start=st.sampled_from((None, A, B)), chart=st.booleans(), closed=st.booleans(), steps=st.lists(st.tuples(st.sampled_from(('toggle', 'radius', 'refresh', 'finish')), st.sampled_from(('0', '1.5', '300', '900', 'bad', ''))), min_size=1, max_size=12))"
+          ]
+        }
+      ],
+      "owner_pointers": [
+        {
+          "path": "src/macroflow/ui/qt/mojin_position_editor.py",
+          "symbol": "MojinPositionEditor._refresh_target",
+          "line": 396,
+          "end_line": 423,
+          "function_ast_sha256": "346108ad5ab3473d608bbb3d237046f17729eb4a2fd961532637e65df491fa5f",
+          "blob_sha256": "c16260d8210a0467f8355abd9fa6d46b97f1eb995fdab752c77f384f18fadac7"
+        },
+        {
+          "path": "src/macroflow/ui/qt/mojin_position_editor.py",
+          "symbol": "MojinPositionEditor.finish",
+          "line": 1089,
+          "end_line": 1095,
+          "function_ast_sha256": "6992a28e9140d2ba4b1e4712dd4bca96b8862271506781981d8e4f45a5e6ce54",
+          "blob_sha256": "c16260d8210a0467f8355abd9fa6d46b97f1eb995fdab752c77f384f18fadac7"
+        },
+        {
+          "path": "src/macroflow/ui/qt/navigation_action_map.py",
+          "symbol": "NavigationActionMapView.set_route_preview",
+          "line": 288,
+          "end_line": 290,
+          "function_ast_sha256": "e91fc31b2c88667b6514d13d310e43f64fb57b10cae46a03ce5cb5c16055a982",
+          "blob_sha256": "f157ac0ea8db5af4db04e3b57cdf81eeb79c8260a6fd1dfdd9da1679b3fbb7b5"
+        },
+        {
+          "path": "src/macroflow/ui/qt/navigation_action_map.py",
+          "symbol": "NavigationActionMapView._redraw_route_preview",
+          "line": 292,
+          "end_line": 302,
+          "function_ast_sha256": "d11341d9e67866ebc2c2395a3e7f8f9f1fbc857c19cdccfd0c243d86034a3593",
+          "blob_sha256": "f157ac0ea8db5af4db04e3b57cdf81eeb79c8260a6fd1dfdd9da1679b3fbb7b5"
+        }
+      ],
+      "historical_finish_pointer": {
+        "path": ".tmp/all-scope/history-next3/editor-parent.py",
+        "symbol": "MojinPositionEditor.finish",
+        "line": 1031,
+        "end_line": 1038,
+        "function_ast_sha256": "0dfbf8b5be41e933c5dcb5c79561a53ad68e17e103c53129277138b93c408a4c",
+        "blob_sha256": "82fa69e11b25a13678ab0b4805bcf711762f4bc66bc03b23f193a5c1eb76b563"
+      }
+    }
+  ],
+  "owner_hashes": {
+    "src/macroflow/execution/collection_vouchers.py": "56756f60688bc0503fd5e2df1ebbda6ca811199089e733549f47074b35ab422b",
+    "tests/run_headless.py": "bb4a56ac20aab61364f77db3f8b3f63041ff6a568d70396149e29a4336a911ec",
+    "src/macroflow/ui/qt/mojin_position_editor.py": "c16260d8210a0467f8355abd9fa6d46b97f1eb995fdab752c77f384f18fadac7",
+    "src/macroflow/ui/qt/navigation_action_map.py": "f157ac0ea8db5af4db04e3b57cdf81eeb79c8260a6fd1dfdd9da1679b3fbb7b5"
+  },
+  "frozen_test_hashes": {
+    "tests/test_collection_client.py": "d2c711823d5ae89817a42b9cb6b90fc82ddd1a81d14d7e6e967dc8ca39595261",
+    "tests/test_headless_gui_subprocess.py": "a682fab91a12f8a6397e4f533ea99d6e977da1910c59e0a613b428a6a06809d5",
+    "tests/test_engage_circle_toggle.py": "26fadb1b99f4ee669fbf1fe157d3f8560c283ebf8b5519309aaf224215891b0b"
+  },
+  "sensitivity": {
+    "executor": ".tmp/all-scope/history-next3/history_probe.py",
+    "executor_sha256": "2ced35613a937395a587de9cf57953a32b9df475df417ac72dd6a0c96bd395e3",
+    "command_prefix": [
+      "C:/Python313/python.exe",
+      "tests/run_headless.py"
+    ],
+    "environment": "Prepend .tmp/all-scope/history-next3 to PYTHONPATH; every selector in a separate process; source clones use live owner globals.",
+    "parent_count": 4,
+    "mutant_count": 10,
+    "extra_minimum_count": 3,
+    "results": [
+      {
+        "name": "OldCollection",
+        "kind": "parent",
+        "selector": "history_probe.OldCollection.test_81735f4e_reload_publishes_only_in_live_uncancelled_context",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldCollection.test_81735f4e_reload_publishes_only_in_live_uncancelled_context"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-parent-OldCollection-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: Tuples differ: (None, True, True) != (<class 'InterruptedError'>, False, False)",
+          "Ran 1 test in 0.015s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "a8c010b3f93f94d37632dfcb108fde451cf638d72a472af65fd26de49080d5e0"
+      },
+      {
+        "name": "OldPolicy",
+        "kind": "parent",
+        "selector": "history_probe.OldPolicy.test_bf924b36_platform_argv_common_api",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldPolicy.test_bf924b36_platform_argv_common_api"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-parent-OldPolicy-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: False != True",
+          "Ran 1 test in 0.015s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "ad8a790e7cab711aaa82c4e04c18efad370a3402ee18d661b7c60283c736ba66"
+      },
+      {
+        "name": "OldTarget",
+        "kind": "parent",
+        "selector": "history_probe.OldTarget.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldTarget.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-parent-OldTarget-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: True != False",
+          "Ran 1 test in 0.019s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "c248fa5317a329e43936a7a1ab341f1baeca1184edff6889ce5c4b742b63344b"
+      },
+      {
+        "name": "OldFinish",
+        "kind": "parent",
+        "selector": "history_probe.OldFinish.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldFinish.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-parent-OldFinish-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: True != False",
+          "Ran 1 test in 0.017s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "5135f8f636c965a5da325f672ab17cabbef927c8198733475179cf2391dd5d12"
+      },
+      {
+        "name": "NoStop",
+        "kind": "mutant",
+        "selector": "history_probe.NoStop.test_81735f4e_reload_publishes_only_in_live_uncancelled_context",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoStop.test_81735f4e_reload_publishes_only_in_live_uncancelled_context"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoStop-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: Tuples differ: (None, True, True) != (<class 'InterruptedError'>, False, False)",
+          "Ran 1 test in 0.015s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "a8c010b3f93f94d37632dfcb108fde451cf638d72a472af65fd26de49080d5e0"
+      },
+      {
+        "name": "NoContext",
+        "kind": "mutant",
+        "selector": "history_probe.NoContext.test_81735f4e_reload_publishes_only_in_live_uncancelled_context",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoContext.test_81735f4e_reload_publishes_only_in_live_uncancelled_context"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoContext-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: Tuples differ: (None, True, True) != (<class 'macroflow.execution.adventure_bri[34 chars]alse)",
+          "Ran 1 test in 1.150s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "338fdd6b695afe6231945c30595b363fcbbe38bb2646e8e45215a17ee3876efc"
+      },
+      {
+        "name": "NoCase",
+        "kind": "mutant",
+        "selector": "history_probe.NoCase.test_bf924b36_key_case_and_explicit_precedence_preserve_mappings",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoCase.test_bf924b36_key_case_and_explicit_precedence_preserve_mappings"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoCase-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: False != True",
+          "Ran 1 test in 0.671s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "342241b4ecd5147a0671889c813e5f4d441051c5969e991225119bfa677eecbc"
+      },
+      {
+        "name": "NoArgv",
+        "kind": "mutant",
+        "selector": "history_probe.NoArgv.test_bf924b36_platform_argv_common_api",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoArgv.test_bf924b36_platform_argv_common_api"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoArgv-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: False != True",
+          "Ran 1 test in 0.012s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "1dee57610435d4b3eaf245e510dee365cbc3a465c4c0d3184c713abc6fa5bc4f"
+      },
+      {
+        "name": "NoShell",
+        "kind": "mutant",
+        "selector": "history_probe.NoShell.test_bf924b36_platform_argv_common_api",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoShell.test_bf924b36_platform_argv_common_api"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoShell-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: False != True",
+          "Ran 1 test in 0.454s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "35c669954cf78c3d6ab1212c78bd73a939b019077796ee8cd34cdf15b29906c0"
+      },
+      {
+        "name": "NoPopenEnv",
+        "kind": "mutant",
+        "selector": "history_probe.NoPopenEnv.test_bf924b36_generated_os_boundary_never_launches_gui_or_game",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoPopenEnv.test_bf924b36_generated_os_boundary_never_launches_gui_or_game"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoPopenEnv-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: Lists differ: ['popen'] != []",
+          "Ran 1 test in 0.000s",
+          "OK",
+          "Ran 1 test in 0.027s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "bf33de66a3fef140bb14fd085a325466e23c7f504f55d0426dce3ff7b8d13897"
+      },
+      {
+        "name": "NoGamePriority",
+        "kind": "mutant",
+        "selector": "history_probe.NoGamePriority.test_bf924b36_generated_os_boundary_never_launches_gui_or_game",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoGamePriority.test_bf924b36_generated_os_boundary_never_launches_gui_or_game"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoGamePriority-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: 0 != 1 : unittest.case.FunctionTestCase (action) ... skipped 'subprocess requires Qt/Tk widgets, a Qt platform, or application startup'",
+          "Ran 1 test in 0.000s",
+          "OK (skipped=1)",
+          "Ran 1 test in 7.866s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "ed410d27e2b9af82d9a624f4c34fa734eb16c48b9ea728e37a37b7290051cf6e"
+      },
+      {
+        "name": "NoCreateEnv",
+        "kind": "mutant",
+        "selector": "history_probe.NoCreateEnv.test_bf924b36_generated_os_boundary_never_launches_gui_or_game",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoCreateEnv.test_bf924b36_generated_os_boundary_never_launches_gui_or_game"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoCreateEnv-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: Lists differ: [] != ['create']",
+          "Ran 1 test in 0.000s",
+          "OK (skipped=1)",
+          "Ran 1 test in 0.050s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "9942ac5aee3cb1808495de8d4a8d9a6e05d674fb6f8e2361bf405de28cf1c51e"
+      },
+      {
+        "name": "OldTargetGate",
+        "kind": "mutant",
+        "selector": "history_probe.OldTargetGate.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldTargetGate.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-OldTargetGate-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: True != False",
+          "Ran 1 test in 0.024s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "92682d54c4ee17be2f725061efcd2d4a1143797ba3551dff7ce3c550c51fa86c"
+      },
+      {
+        "name": "NoFinishRefresh",
+        "kind": "mutant",
+        "selector": "history_probe.NoFinishRefresh.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoFinishRefresh.test_a1c7f950_visual_trace_preserves_navigation_and_same_signature_plan"
+        ],
+        "log": ".tmp\\test-logs\\all-scope-history-next3-mutant-NoFinishRefresh-final.log",
+        "exit_code": 1,
+        "summary": [
+          "AssertionError: True != False",
+          "Ran 1 test in 0.026s",
+          "FAILED (failures=1)"
+        ],
+        "sha256": "868cb50cc59851bf65f84e43a2bacce30824e41f082c052c0ef1c22ff7423f0b"
+      },
+      {
+        "name": "OldTargetMinimum",
+        "kind": "minimum",
+        "selector": "history_probe.OldTargetMinimum.test_minimum",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldTargetMinimum.test_minimum"
+        ],
+        "exit_code": 1,
+        "log": ".tmp/test-logs/all-scope-history-next3-minimum-OldTargetMinimum.log",
+        "sha256": "53642c631c4f4379467de8ddb06e68a6bd5b1915512aa2e5c0992ddee94a8516",
+        "summary": [
+          "AssertionError: False != True",
+          "Ran 1 test in 0.002s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "name": "OldFinishMinimum",
+        "kind": "minimum",
+        "selector": "history_probe.OldFinishMinimum.test_minimum",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.OldFinishMinimum.test_minimum"
+        ],
+        "exit_code": 1,
+        "log": ".tmp/test-logs/all-scope-history-next3-minimum-OldFinishMinimum.log",
+        "sha256": "54d7c2720b360c0f4a5cd7b5695110fcfe9943abab50a797125fde7d565be1e1",
+        "summary": [
+          "AssertionError: True != False",
+          "Ran 1 test in 0.003s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "name": "NoCreateEnvMinimum",
+        "kind": "minimum",
+        "selector": "history_probe.NoCreateEnvMinimum.test_minimum",
+        "command": [
+          "C:/Python313/python.exe",
+          "tests/run_headless.py",
+          "history_probe.NoCreateEnvMinimum.test_minimum"
+        ],
+        "exit_code": 1,
+        "log": ".tmp/test-logs/all-scope-history-next3-minimum-NoCreateEnvMinimum.log",
+        "sha256": "0cffbd3ee1bd0f7d4eb603eae19eddafd9f82ee77f19042e6f129dc0fb6f9561",
+        "summary": [
+          "AssertionError: Lists differ: ['create'] != []",
+          "Ran 1 test in 0.001s",
+          "Ran 1 test in 0.010s",
+          "FAILED (failures=1)"
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "baseline": {
+      "log": ".tmp/test-logs/all-scope-history-next3-baseline.log",
+      "tests": 62,
+      "exit_code": 0,
+      "rerun": false
+    },
+    "first_green": {
+      "log": ".tmp/test-logs/all-scope-history-next3-green1.log",
+      "tests": 29,
+      "exit_code": 0,
+      "note": "Focused subset before final extra explicit cases/discovery forbid."
+    },
+    "initial_related": {
+      "report": ".tmp/test-logs/dev-check-related-1796306678799138100.json",
+      "tests": 98,
+      "skips": 0,
+      "exits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "final_related": {
+      "report": ".tmp/test-logs/dev-check-related-1796306834724435800.json",
+      "command": [
+        "C:/Python313/python.exe",
+        "tools/dev_check.py",
+        "related",
+        "tests.test_collection_client",
+        "tests.test_headless_gui_subprocess.GuiSubprocessPolicyTests",
+        "tests.test_headless_gui_subprocess.GuiSubprocessOSBoundaryTests",
+        "tests.test_engage_circle_toggle"
+      ],
+      "tests": 98,
+      "skips": 0,
+      "exits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "retained_original_test_methods": 63,
+    "retained_original_selected_tests": 62,
+    "all_preexisting_function_asts_unchanged": true,
+    "initial_dirty_files": 38,
+    "initial_dirty_paths_with_changed_hash": [
+      "tests/test_ssjj_aim.py"
+    ],
+    "initial_evidence_script_failure": {
+      "command": "C:/Python313/python.exe .tmp/all-scope/history-next3/write_report.py",
+      "exit_code": 1,
+      "reason": "Raw CRLF worktree bytes compared with LF git blob; exact plan raw hashes unchanged. Correct checker normalizes git text and separately checks raw plan hashes."
+    },
+    "static_final_command": "C:/Python313/python.exe .tmp/all-scope/history-next3/check_freeze.py",
+    "static_final_log": ".tmp/test-logs/all-scope-history-next3-static-final.log"
+  },
+  "existing_generated_property_not_recounted": "tests.test_environment_boundary_properties.EnvironmentBoundaryProperties.test_policy_keeps_explicit_empty_environment_distinct",
+  "unexecuted": [
+    "tests.test_headless_gui_subprocess.PureQtCoreChildTests (real QCoreApplication child, retained unchanged; no full headless-gui module green claim)",
+    "full suite",
+    "actual Qt/GUI/window rendering",
+    "game/native/network/input/discovery runtime",
+    "resource decoder or real resource child",
+    "EXE/build/install"
+  ],
+  "uncovered_subissues": {
+    "81735f4e": "catalog indexing/performance, isolated decoder/caching/process lifecycle and current Rust binding; no whole mixed commit coverage",
+    "bf924b36": "arbitrary imported GUI calls/general sandbox; existing explicit-empty property referenced but not rerun/recounted",
+    "a1c7f950": "actual Qt signals/rendering/layout/native navigation planner"
+  },
+  "unmodified_reserved": [
+    "0a258bb9 construction event task",
+    "0623ac1e dirty-owner background-input task"
+  ],
+  "review_status": "Implementation evidence only; fresh independent review pending; no commit performed."
+}

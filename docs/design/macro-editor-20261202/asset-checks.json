@@ -1,0 +1,7186 @@
+{
+  "kind": "Pillow proposal asset checks only; no QApplication/QWidget or application execution",
+  "scale": 2,
+  "font_files": [
+    {
+      "path": "C:\\Windows\\Fonts\\msyh.ttc",
+      "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f"
+    },
+    {
+      "path": "C:\\Windows\\Fonts\\msyhbd.ttc",
+      "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6"
+    }
+  ],
+  "generator_sha256": "0ed60cfb3b36396d5a1140ea8d51bdbf6dd0240000dbc2f869c39bbe71d00c57",
+  "images": [
+    {
+      "name": "script-820x480.png",
+      "logical": [
+        820,
+        480
+      ],
+      "pixels": [
+        1640,
+        960
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            12.0,
+            64.0,
+            21.0
+          ],
+          "allocation": [
+            16,
+            12,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "脚本 · 待确认蓝图",
+          "bounds": [
+            126.0,
+            13.0,
+            220.0,
+            24.5
+          ],
+          "allocation": [
+            126,
+            13,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            626.75,
+            14.5,
+            691.25,
+            25.5
+          ],
+          "allocation": [
+            626.75,
+            14.5,
+            114,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            756.0,
+            14.75,
+            780.0,
+            25.25
+          ],
+          "allocation": [
+            756.0,
+            14.75,
+            64,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            9.0,
+            60.0,
+            39.0,
+            69.5
+          ],
+          "allocation": [
+            9,
+            60,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            9.0,
+            102.0,
+            39.0,
+            111.5
+          ],
+          "allocation": [
+            9,
+            102,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            9.0,
+            144.0,
+            29.0,
+            154.0
+          ],
+          "allocation": [
+            9,
+            144,
+            54,
+            18
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            9.0,
+            186.0,
+            29.0,
+            195.5
+          ],
+          "allocation": [
+            9,
+            186,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            9.0,
+            228.0,
+            29.0,
+            238.0
+          ],
+          "allocation": [
+            9,
+            228,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            9.0,
+            270.0,
+            29.0,
+            280.0
+          ],
+          "allocation": [
+            9,
+            270,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            9.0,
+            450.0,
+            31.0,
+            460.5
+          ],
+          "allocation": [
+            9,
+            450,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            80.0,
+            448.0,
+            104.0,
+            460.5
+          ],
+          "allocation": [
+            80,
+            448,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            539.0,
+            448.0,
+            563.0,
+            460.0
+          ],
+          "allocation": [
+            539.0,
+            448.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            638.0,
+            448.25,
+            662.0,
+            459.75
+          ],
+          "allocation": [
+            638.0,
+            448.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            728.0,
+            448.25,
+            776.0,
+            459.75
+          ],
+          "allocation": [
+            728.0,
+            448.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            80.0,
+            63.0,
+            148.5,
+            79.0
+          ],
+          "allocation": [
+            80,
+            63,
+            474,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            588.0,
+            65.0,
+            612.0,
+            77.0
+          ],
+          "allocation": [
+            588.0,
+            65.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            666.0,
+            65.5,
+            690.0,
+            76.5
+          ],
+          "allocation": [
+            666.0,
+            65.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "刷新",
+          "bounds": [
+            751.0,
+            65.0,
+            775.0,
+            77.0
+          ],
+          "allocation": [
+            751.0,
+            65.0,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生脚本",
+          "bounds": [
+            90.0,
+            108.0,
+            138.0,
+            119.5
+          ],
+          "allocation": [
+            90,
+            108,
+            78,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "章节：—",
+          "bounds": [
+            206.0,
+            108.0,
+            255.0,
+            120.5
+          ],
+          "allocation": [
+            206,
+            108,
+            78,
+            18
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            322.0,
+            108.0,
+            375.0,
+            120.5
+          ],
+          "allocation": [
+            322,
+            108,
+            462,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本文档",
+          "bounds": [
+            96.0,
+            163.0,
+            160.0,
+            178.5
+          ],
+          "allocation": [
+            96,
+            163,
+            692,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "原生脚本 · 未保存",
+          "bounds": [
+            96.0,
+            198.0,
+            190.0,
+            209.5
+          ],
+          "allocation": [
+            96,
+            198,
+            692,
+            20
+          ],
+          "color": "warning",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "scripts / 原生 / 初始化.py",
+          "bounds": [
+            96.0,
+            227.0,
+            233.5,
+            239.5
+          ],
+          "allocation": [
+            96,
+            227,
+            692,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "打开源码编辑窗",
+          "bounds": [
+            144.0,
+            259.0,
+            228.0,
+            271.0
+          ],
+          "allocation": [
+            144.0,
+            259.0,
+            172,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本属性",
+          "bounds": [
+            314.0,
+            259.25,
+            362.0,
+            270.75
+          ],
+          "allocation": [
+            314.0,
+            259.25,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            80.0,
+            306.0,
+            104.0,
+            317.5
+          ],
+          "allocation": [
+            80,
+            306,
+            42,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            138.0,
+            306.0,
+            145.0,
+            315.0
+          ],
+          "allocation": [
+            138,
+            306,
+            58,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "激活目标窗口",
+          "bounds": [
+            254.0,
+            307.0,
+            326.0,
+            318.5
+          ],
+          "allocation": [
+            254,
+            307,
+            206,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局模块",
+          "bounds": [
+            490.0,
+            307.0,
+            538.0,
+            318.5
+          ],
+          "allocation": [
+            490,
+            307,
+            314,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "开始 / 结束录制",
+          "bounds": [
+            118.0,
+            349.25,
+            202.0,
+            360.75
+          ],
+          "allocation": [
+            118.0,
+            349.25,
+            152,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "单步执行",
+          "bounds": [
+            278.0,
+            349.0,
+            326.0,
+            361.0
+          ],
+          "allocation": [
+            278.0,
+            349.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "F 键保留原业务语义",
+          "bounds": [
+            368.0,
+            349.0,
+            465.5,
+            359.5
+          ],
+          "allocation": [
+            368,
+            349,
+            436,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "脚本设置",
+          "bounds": [
+            106.0,
+            391.25,
+            154.0,
+            402.75
+          ],
+          "allocation": [
+            106.0,
+            391.25,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "动作运行",
+          "bounds": [
+            218.0,
+            391.0,
+            266.0,
+            403.0
+          ],
+          "allocation": [
+            218.0,
+            391.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            598,
+            5,
+            720,
+            35
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            732,
+            5,
+            804,
+            35
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            502,
+            439,
+            600,
+            469
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            612,
+            439,
+            688,
+            469
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            700,
+            439,
+            804,
+            469
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            566,
+            56,
+            634,
+            86
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            644,
+            56,
+            712,
+            86
+          ]
+        },
+        {
+          "label": "刷新",
+          "bounds": [
+            722,
+            56,
+            804,
+            86
+          ]
+        },
+        {
+          "label": "原生脚本",
+          "bounds": [
+            80,
+            100,
+            188,
+            130
+          ]
+        },
+        {
+          "label": "章节：—",
+          "bounds": [
+            196,
+            100,
+            304,
+            130
+          ]
+        },
+        {
+          "label": "初始化.py",
+          "bounds": [
+            312,
+            100,
+            804,
+            130
+          ]
+        },
+        {
+          "label": "打开源码编辑窗",
+          "bounds": [
+            96,
+            250,
+            276,
+            280
+          ]
+        },
+        {
+          "label": "脚本属性",
+          "bounds": [
+            288,
+            250,
+            388,
+            280
+          ]
+        },
+        {
+          "label": "1",
+          "bounds": [
+            128,
+            298,
+            216,
+            328
+          ]
+        },
+        {
+          "label": "激活目标窗口",
+          "bounds": [
+            232,
+            307,
+            460,
+            323
+          ]
+        },
+        {
+          "label": "全局模块",
+          "bounds": [
+            468,
+            307,
+            804,
+            323
+          ]
+        },
+        {
+          "label": "开始 / 结束录制",
+          "bounds": [
+            80,
+            340,
+            240,
+            370
+          ]
+        },
+        {
+          "label": "单步执行",
+          "bounds": [
+            252,
+            340,
+            352,
+            370
+          ]
+        },
+        {
+          "label": "脚本设置",
+          "bounds": [
+            80,
+            382,
+            180,
+            412
+          ]
+        },
+        {
+          "label": "动作运行",
+          "bounds": [
+            192,
+            382,
+            292,
+            412
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        15,
+        5
+      ],
+      "body_region": [
+        80,
+        40,
+        820,
+        428
+      ],
+      "sha256": "bc2128d188fc4379de6fa58b9b771c3cc5912ea0984520fd096c37ee8c5be2f4"
+    },
+    {
+      "name": "workflow-820x480.png",
+      "logical": [
+        820,
+        480
+      ],
+      "pixels": [
+        1640,
+        960
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            12.0,
+            64.0,
+            21.0
+          ],
+          "allocation": [
+            16,
+            12,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "多任务 · 待确认蓝图",
+          "bounds": [
+            126.0,
+            13.0,
+            232.0,
+            24.5
+          ],
+          "allocation": [
+            126,
+            13,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            626.75,
+            14.5,
+            691.25,
+            25.5
+          ],
+          "allocation": [
+            626.75,
+            14.5,
+            114,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            756.0,
+            14.75,
+            780.0,
+            25.25
+          ],
+          "allocation": [
+            756.0,
+            14.75,
+            64,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            9.0,
+            60.0,
+            39.0,
+            69.5
+          ],
+          "allocation": [
+            9,
+            60,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            9.0,
+            102.0,
+            39.0,
+            111.5
+          ],
+          "allocation": [
+            9,
+            102,
+            54,
+            18
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            9.0,
+            144.0,
+            29.0,
+            154.0
+          ],
+          "allocation": [
+            9,
+            144,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            9.0,
+            186.0,
+            29.0,
+            195.5
+          ],
+          "allocation": [
+            9,
+            186,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            9.0,
+            228.0,
+            29.0,
+            238.0
+          ],
+          "allocation": [
+            9,
+            228,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            9.0,
+            270.0,
+            29.0,
+            280.0
+          ],
+          "allocation": [
+            9,
+            270,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            9.0,
+            450.0,
+            31.0,
+            460.5
+          ],
+          "allocation": [
+            9,
+            450,
+            54,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            80.0,
+            448.0,
+            104.0,
+            460.5
+          ],
+          "allocation": [
+            80,
+            448,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            539.0,
+            448.0,
+            563.0,
+            460.0
+          ],
+          "allocation": [
+            539.0,
+            448.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            638.0,
+            448.25,
+            662.0,
+            459.75
+          ],
+          "allocation": [
+            638.0,
+            448.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            728.0,
+            448.25,
+            776.0,
+            459.75
+          ],
+          "allocation": [
+            728.0,
+            448.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "示例工作流",
+          "bounds": [
+            80.0,
+            63.0,
+            155.0,
+            77.5
+          ],
+          "allocation": [
+            80,
+            63,
+            474,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            588.0,
+            65.0,
+            612.0,
+            77.0
+          ],
+          "allocation": [
+            588.0,
+            65.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            666.0,
+            65.5,
+            690.0,
+            76.5
+          ],
+          "allocation": [
+            666.0,
+            65.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "导入队列",
+          "bounds": [
+            739.0,
+            65.25,
+            787.0,
+            76.75
+          ],
+          "allocation": [
+            739.0,
+            65.25,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生队列 · 未保存",
+          "bounds": [
+            80.0,
+            104.0,
+            174.0,
+            116.0
+          ],
+          "allocation": [
+            80,
+            104,
+            378,
+            20
+          ],
+          "color": "warning",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局选项",
+          "bounds": [
+            496.0,
+            106.5,
+            544.0,
+            117.5
+          ],
+          "allocation": [
+            496.0,
+            106.5,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "编辑选中",
+          "bounds": [
+            608.0,
+            106.0,
+            656.0,
+            118.0
+          ],
+          "allocation": [
+            608.0,
+            106.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "清空列表",
+          "bounds": [
+            725.0,
+            105.75,
+            773.0,
+            118.25
+          ],
+          "allocation": [
+            725.0,
+            105.75,
+            102,
+            26
+          ],
+          "color": "danger",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "步骤 (3)",
+          "bounds": [
+            107.75,
+            153.0,
+            150.25,
+            165.0
+          ],
+          "allocation": [
+            107.75,
+            153.0,
+            90,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局模块 (1)",
+          "bounds": [
+            219.75,
+            153.0,
+            286.25,
+            165.0
+          ],
+          "allocation": [
+            219.75,
+            153.0,
+            118,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "更多",
+          "bounds": [
+            752.0,
+            153.5,
+            776.0,
+            164.5
+          ],
+          "allocation": [
+            752.0,
+            153.5,
+            72,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "#",
+          "bounds": [
+            86.0,
+            194.0,
+            92.5,
+            201.5
+          ],
+          "allocation": [
+            86,
+            194,
+            20,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "类型",
+          "bounds": [
+            114.0,
+            194.0,
+            134.0,
+            204.0
+          ],
+          "allocation": [
+            114,
+            194,
+            44,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "名称",
+          "bounds": [
+            166.0,
+            194.0,
+            186.0,
+            203.5
+          ],
+          "allocation": [
+            166,
+            194,
+            438,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            612.0,
+            194.0,
+            632.0,
+            204.0
+          ],
+          "allocation": [
+            612,
+            194,
+            36,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "启用",
+          "bounds": [
+            656.0,
+            194.0,
+            676.0,
+            203.5
+          ],
+          "allocation": [
+            656,
+            194,
+            46,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            710.0,
+            194.0,
+            730.0,
+            204.0
+          ],
+          "allocation": [
+            710,
+            194,
+            34,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "状态",
+          "bounds": [
+            752.0,
+            194.0,
+            772.0,
+            203.0
+          ],
+          "allocation": [
+            752,
+            194,
+            50,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            86.0,
+            225.0,
+            92.0,
+            232.5
+          ],
+          "allocation": [
+            86,
+            225,
+            20,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            114.0,
+            225.0,
+            134.0,
+            235.0
+          ],
+          "allocation": [
+            114,
+            225,
+            44,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            166.0,
+            225.0,
+            210.5,
+            235.5
+          ],
+          "allocation": [
+            166,
+            225,
+            438,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            612.0,
+            225.0,
+            618.0,
+            232.5
+          ],
+          "allocation": [
+            612,
+            225,
+            36,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            713.0,
+            226.5,
+            737.0,
+            238.5
+          ],
+          "allocation": [
+            713.0,
+            226.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            752.0,
+            225.0,
+            782.0,
+            235.0
+          ],
+          "allocation": [
+            752,
+            225,
+            50,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "2",
+          "bounds": [
+            86.0,
+            261.0,
+            92.0,
+            268.5
+          ],
+          "allocation": [
+            86,
+            261,
+            20,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            114.0,
+            261.0,
+            134.0,
+            271.0
+          ],
+          "allocation": [
+            114,
+            261,
+            44,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "循环任务.py",
+          "bounds": [
+            166.0,
+            261.0,
+            220.5,
+            271.5
+          ],
+          "allocation": [
+            166,
+            261,
+            438,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            612.0,
+            261.0,
+            618.0,
+            268.5
+          ],
+          "allocation": [
+            612,
+            261,
+            36,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            713.0,
+            262.5,
+            737.0,
+            274.5
+          ],
+          "allocation": [
+            713.0,
+            262.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            752.0,
+            261.0,
+            782.0,
+            271.0
+          ],
+          "allocation": [
+            752,
+            261,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "3",
+          "bounds": [
+            86.0,
+            297.0,
+            92.0,
+            304.5
+          ],
+          "allocation": [
+            86,
+            297,
+            20,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            114.0,
+            297.0,
+            134.0,
+            307.0
+          ],
+          "allocation": [
+            114,
+            297,
+            44,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "结束清理.py",
+          "bounds": [
+            166.0,
+            297.0,
+            220.5,
+            308.0
+          ],
+          "allocation": [
+            166,
+            297,
+            438,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            612.0,
+            297.0,
+            618.0,
+            304.5
+          ],
+          "allocation": [
+            612,
+            297,
+            36,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            713.0,
+            298.5,
+            737.0,
+            310.5
+          ],
+          "allocation": [
+            713.0,
+            298.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            752.0,
+            297.0,
+            782.0,
+            307.0
+          ],
+          "allocation": [
+            752,
+            297,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": ">",
+          "bounds": [
+            786.0,
+            320.0,
+            794.0,
+            326.0
+          ],
+          "allocation": [
+            786,
+            320,
+            14,
+            14
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "选中 1 行；间隔 / 超时列横向滚动查看。",
+          "bounds": [
+            80.0,
+            334.0,
+            281.0,
+            345.0
+          ],
+          "allocation": [
+            80,
+            334,
+            724,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "添加任务（类型 / 分类 / 章节 / 关卡 / 次数 / 版本）",
+          "bounds": [
+            80.0,
+            366.0,
+            358.5,
+            378.5
+          ],
+          "allocation": [
+            80,
+            366,
+            724,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "设置并加入、加入位于下方。正文可滚动。",
+          "bounds": [
+            80.0,
+            392.0,
+            289.0,
+            403.5
+          ],
+          "allocation": [
+            80,
+            392,
+            724,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            598,
+            5,
+            720,
+            35
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            732,
+            5,
+            804,
+            35
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            502,
+            439,
+            600,
+            469
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            612,
+            439,
+            688,
+            469
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            700,
+            439,
+            804,
+            469
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            566,
+            56,
+            634,
+            86
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            644,
+            56,
+            712,
+            86
+          ]
+        },
+        {
+          "label": "导入队列",
+          "bounds": [
+            722,
+            56,
+            804,
+            86
+          ]
+        },
+        {
+          "label": "全局选项",
+          "bounds": [
+            470,
+            97,
+            570,
+            127
+          ]
+        },
+        {
+          "label": "编辑选中",
+          "bounds": [
+            582,
+            97,
+            682,
+            127
+          ]
+        },
+        {
+          "label": "清空列表",
+          "bounds": [
+            694,
+            97,
+            804,
+            127
+          ]
+        },
+        {
+          "label": "步骤 (3)",
+          "bounds": [
+            80,
+            144,
+            178,
+            174
+          ]
+        },
+        {
+          "label": "全局模块 (1)",
+          "bounds": [
+            190,
+            144,
+            316,
+            174
+          ]
+        },
+        {
+          "label": "更多",
+          "bounds": [
+            724,
+            144,
+            804,
+            174
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            660,
+            224,
+            674,
+            240
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            706,
+            221,
+            744,
+            244
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            660,
+            260,
+            674,
+            276
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            706,
+            257,
+            744,
+            280
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            660,
+            296,
+            674,
+            312
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            706,
+            293,
+            744,
+            316
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        15,
+        5
+      ],
+      "body_region": [
+        80,
+        40,
+        820,
+        428
+      ],
+      "sha256": "c76dc7ffc23327af9d352e20474c44c6d9b0d34ede01e075b4ff6f43fe77d82c"
+    },
+    {
+      "name": "script-1280x800.png",
+      "logical": [
+        1280,
+        800
+      ],
+      "pixels": [
+        2560,
+        1600
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            14.0,
+            76.0,
+            25.5
+          ],
+          "allocation": [
+            16,
+            14,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "脚本 · 待确认蓝图",
+          "bounds": [
+            200.0,
+            16.0,
+            294.0,
+            27.5
+          ],
+          "allocation": [
+            200,
+            16,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            1086.75,
+            18.5,
+            1151.25,
+            29.5
+          ],
+          "allocation": [
+            1086.75,
+            18.5,
+            114,
+            28
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            1216.0,
+            18.75,
+            1240.0,
+            29.25
+          ],
+          "allocation": [
+            1216.0,
+            18.75,
+            64,
+            28
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            24.0,
+            68.0,
+            60.0,
+            79.0
+          ],
+          "allocation": [
+            24,
+            68,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            24.0,
+            110.0,
+            60.0,
+            121.0
+          ],
+          "allocation": [
+            24,
+            110,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            24.0,
+            152.0,
+            48.0,
+            163.5
+          ],
+          "allocation": [
+            24,
+            152,
+            146,
+            18
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            24.0,
+            194.0,
+            48.0,
+            205.5
+          ],
+          "allocation": [
+            24,
+            194,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            24.0,
+            236.0,
+            48.0,
+            247.5
+          ],
+          "allocation": [
+            24,
+            236,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            24.0,
+            278.0,
+            48.0,
+            289.0
+          ],
+          "allocation": [
+            24,
+            278,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            24.0,
+            770.0,
+            46.0,
+            780.5
+          ],
+          "allocation": [
+            24,
+            770,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            192.0,
+            756.0,
+            216.0,
+            768.5
+          ],
+          "allocation": [
+            192,
+            756,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "当前任务未运行",
+          "bounds": [
+            268.0,
+            757.0,
+            345.0,
+            768.0
+          ],
+          "allocation": [
+            268,
+            757,
+            300,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            999.0,
+            761.0,
+            1023.0,
+            773.0
+          ],
+          "allocation": [
+            999.0,
+            761.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            1098.0,
+            761.25,
+            1122.0,
+            772.75
+          ],
+          "allocation": [
+            1098.0,
+            761.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            1188.0,
+            761.25,
+            1236.0,
+            772.75
+          ],
+          "allocation": [
+            1188.0,
+            761.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            200.0,
+            71.0,
+            268.5,
+            87.0
+          ],
+          "allocation": [
+            200,
+            71,
+            806,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            1040.0,
+            73.0,
+            1064.0,
+            85.0
+          ],
+          "allocation": [
+            1040.0,
+            73.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            1118.0,
+            73.5,
+            1142.0,
+            84.5
+          ],
+          "allocation": [
+            1118.0,
+            73.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "刷新",
+          "bounds": [
+            1203.0,
+            73.0,
+            1227.0,
+            85.0
+          ],
+          "allocation": [
+            1203.0,
+            73.0,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生脚本",
+          "bounds": [
+            210.0,
+            116.0,
+            258.0,
+            127.5
+          ],
+          "allocation": [
+            210,
+            116,
+            116,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "章节：—",
+          "bounds": [
+            364.0,
+            116.0,
+            413.0,
+            128.5
+          ],
+          "allocation": [
+            364,
+            116,
+            116,
+            18
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            518.0,
+            116.0,
+            571.0,
+            128.5
+          ],
+          "allocation": [
+            518,
+            116,
+            718,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本文档",
+          "bounds": [
+            216.0,
+            171.0,
+            280.0,
+            186.5
+          ],
+          "allocation": [
+            216,
+            171,
+            644,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "原生脚本 · 未保存",
+          "bounds": [
+            216.0,
+            206.0,
+            310.0,
+            217.5
+          ],
+          "allocation": [
+            216,
+            206,
+            644,
+            20
+          ],
+          "color": "warning",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "scripts / 原生 / 初始化.py",
+          "bounds": [
+            216.0,
+            235.0,
+            353.5,
+            247.5
+          ],
+          "allocation": [
+            216,
+            235,
+            644,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "打开源码编辑窗",
+          "bounds": [
+            264.0,
+            273.0,
+            348.0,
+            285.0
+          ],
+          "allocation": [
+            264.0,
+            273.0,
+            172,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本属性",
+          "bounds": [
+            434.0,
+            273.25,
+            482.0,
+            284.75
+          ],
+          "allocation": [
+            434.0,
+            273.25,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "主页面管理文档与执行。源码在独立窗口中查找、编辑和保存，共用当前会话。",
+          "bounds": [
+            216.0,
+            324.0,
+            636.0,
+            336.5
+          ],
+          "allocation": [
+            216,
+            324,
+            644,
+            23
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "只读查看不会自动进入编辑模式。",
+          "bounds": [
+            216.0,
+            396.0,
+            381.0,
+            407.5
+          ],
+          "allocation": [
+            216,
+            396,
+            644,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "执行选项",
+          "bounds": [
+            896.0,
+            162.0,
+            956.0,
+            176.0
+          ],
+          "allocation": [
+            896,
+            162,
+            360,
+            22
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            896.0,
+            210.0,
+            920.0,
+            221.5
+          ],
+          "allocation": [
+            896,
+            210,
+            42,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            954.0,
+            210.0,
+            961.0,
+            219.0
+          ],
+          "allocation": [
+            954,
+            210,
+            58,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "运行前激活目标窗口",
+          "bounds": [
+            918.0,
+            256.0,
+            1026.0,
+            268.0
+          ],
+          "allocation": [
+            918,
+            256,
+            338,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "启用全局模块",
+          "bounds": [
+            918.0,
+            292.0,
+            990.0,
+            303.5
+          ],
+          "allocation": [
+            918,
+            292,
+            338,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "开始 / 结束录制",
+          "bounds": [
+            934.0,
+            341.25,
+            1018.0,
+            352.75
+          ],
+          "allocation": [
+            934.0,
+            341.25,
+            152,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "单步执行",
+          "bounds": [
+            1094.0,
+            341.0,
+            1142.0,
+            353.0
+          ],
+          "allocation": [
+            1094.0,
+            341.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "录制模式与动作运行保留原入口。",
+          "bounds": [
+            896.0,
+            387.0,
+            1061.0,
+            398.0
+          ],
+          "allocation": [
+            896,
+            387,
+            360,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "脚本设置",
+          "bounds": [
+            922.0,
+            436.25,
+            970.0,
+            447.75
+          ],
+          "allocation": [
+            922.0,
+            436.25,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "动作运行",
+          "bounds": [
+            1034.0,
+            436.0,
+            1082.0,
+            448.0
+          ],
+          "allocation": [
+            1034.0,
+            436.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "文档与运行边界",
+          "bounds": [
+            200.0,
+            474.0,
+            312.0,
+            490.0
+          ],
+          "allocation": [
+            200,
+            474,
+            1056,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "打开另一脚本时保留原有保存 / 放弃 / 取消确认。切页不重建源码窗，不清空文本选择、撤销栈或未保存会话。",
+          "bounds": [
+            200.0,
+            510.0,
+            788.0,
+            522.5
+          ],
+          "allocation": [
+            200,
+            510,
+            1036,
+            23
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "摸金路线 / 编号与到点任务：仅匹配脚本显示原入口。",
+          "bounds": [
+            200.0,
+            578.0,
+            488.0,
+            590.0
+          ],
+          "allocation": [
+            200,
+            578,
+            1056,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "布局候选：内容示例，不是实际文件、运行状态或性能结果。",
+          "bounds": [
+            200.0,
+            618.0,
+            497.0,
+            629.5
+          ],
+          "allocation": [
+            200,
+            618,
+            1056,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            1058,
+            8,
+            1180,
+            40
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            1192,
+            8,
+            1264,
+            40
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            962,
+            752,
+            1060,
+            782
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            1072,
+            752,
+            1148,
+            782
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            1160,
+            752,
+            1264,
+            782
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            1018,
+            64,
+            1086,
+            94
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            1096,
+            64,
+            1164,
+            94
+          ]
+        },
+        {
+          "label": "刷新",
+          "bounds": [
+            1174,
+            64,
+            1256,
+            94
+          ]
+        },
+        {
+          "label": "原生脚本",
+          "bounds": [
+            200,
+            108,
+            346,
+            138
+          ]
+        },
+        {
+          "label": "章节：—",
+          "bounds": [
+            354,
+            108,
+            500,
+            138
+          ]
+        },
+        {
+          "label": "初始化.py",
+          "bounds": [
+            508,
+            108,
+            1256,
+            138
+          ]
+        },
+        {
+          "label": "打开源码编辑窗",
+          "bounds": [
+            216,
+            264,
+            396,
+            294
+          ]
+        },
+        {
+          "label": "脚本属性",
+          "bounds": [
+            408,
+            264,
+            508,
+            294
+          ]
+        },
+        {
+          "label": "1",
+          "bounds": [
+            944,
+            202,
+            1032,
+            232
+          ]
+        },
+        {
+          "label": "运行前激活目标窗口",
+          "bounds": [
+            896,
+            256,
+            1256,
+            272
+          ]
+        },
+        {
+          "label": "启用全局模块",
+          "bounds": [
+            896,
+            292,
+            1256,
+            308
+          ]
+        },
+        {
+          "label": "开始 / 结束录制",
+          "bounds": [
+            896,
+            332,
+            1056,
+            362
+          ]
+        },
+        {
+          "label": "单步执行",
+          "bounds": [
+            1068,
+            332,
+            1168,
+            362
+          ]
+        },
+        {
+          "label": "脚本设置",
+          "bounds": [
+            896,
+            427,
+            996,
+            457
+          ]
+        },
+        {
+          "label": "动作运行",
+          "bounds": [
+            1008,
+            427,
+            1108,
+            457
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        16,
+        5
+      ],
+      "body_region": [
+        200,
+        48,
+        1280,
+        736
+      ],
+      "sha256": "a989737c89821b6900c0c8fad265c8e287f0db6b1f7698d16180809ae4638d5c"
+    },
+    {
+      "name": "workflow-1280x800.png",
+      "logical": [
+        1280,
+        800
+      ],
+      "pixels": [
+        2560,
+        1600
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            14.0,
+            76.0,
+            25.5
+          ],
+          "allocation": [
+            16,
+            14,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "多任务 · 待确认蓝图",
+          "bounds": [
+            200.0,
+            16.0,
+            306.0,
+            27.5
+          ],
+          "allocation": [
+            200,
+            16,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            1086.75,
+            18.5,
+            1151.25,
+            29.5
+          ],
+          "allocation": [
+            1086.75,
+            18.5,
+            114,
+            28
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            1216.0,
+            18.75,
+            1240.0,
+            29.25
+          ],
+          "allocation": [
+            1216.0,
+            18.75,
+            64,
+            28
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            24.0,
+            68.0,
+            60.0,
+            79.0
+          ],
+          "allocation": [
+            24,
+            68,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            24.0,
+            110.0,
+            60.0,
+            121.0
+          ],
+          "allocation": [
+            24,
+            110,
+            146,
+            18
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            24.0,
+            152.0,
+            48.0,
+            163.5
+          ],
+          "allocation": [
+            24,
+            152,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            24.0,
+            194.0,
+            48.0,
+            205.5
+          ],
+          "allocation": [
+            24,
+            194,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            24.0,
+            236.0,
+            48.0,
+            247.5
+          ],
+          "allocation": [
+            24,
+            236,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            24.0,
+            278.0,
+            48.0,
+            289.0
+          ],
+          "allocation": [
+            24,
+            278,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            24.0,
+            770.0,
+            46.0,
+            780.5
+          ],
+          "allocation": [
+            24,
+            770,
+            146,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            192.0,
+            756.0,
+            216.0,
+            768.5
+          ],
+          "allocation": [
+            192,
+            756,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "当前任务未运行",
+          "bounds": [
+            268.0,
+            757.0,
+            345.0,
+            768.0
+          ],
+          "allocation": [
+            268,
+            757,
+            300,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            999.0,
+            761.0,
+            1023.0,
+            773.0
+          ],
+          "allocation": [
+            999.0,
+            761.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            1098.0,
+            761.25,
+            1122.0,
+            772.75
+          ],
+          "allocation": [
+            1098.0,
+            761.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            1188.0,
+            761.25,
+            1236.0,
+            772.75
+          ],
+          "allocation": [
+            1188.0,
+            761.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "示例工作流",
+          "bounds": [
+            200.0,
+            71.0,
+            275.0,
+            85.5
+          ],
+          "allocation": [
+            200,
+            71,
+            806,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            1040.0,
+            73.0,
+            1064.0,
+            85.0
+          ],
+          "allocation": [
+            1040.0,
+            73.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            1118.0,
+            73.5,
+            1142.0,
+            84.5
+          ],
+          "allocation": [
+            1118.0,
+            73.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "导入队列",
+          "bounds": [
+            1191.0,
+            73.25,
+            1239.0,
+            84.75
+          ],
+          "allocation": [
+            1191.0,
+            73.25,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生队列 · 未保存",
+          "bounds": [
+            200.0,
+            112.0,
+            294.0,
+            124.0
+          ],
+          "allocation": [
+            200,
+            112,
+            710,
+            20
+          ],
+          "color": "warning",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局选项",
+          "bounds": [
+            948.0,
+            114.5,
+            996.0,
+            125.5
+          ],
+          "allocation": [
+            948.0,
+            114.5,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "编辑选中",
+          "bounds": [
+            1060.0,
+            114.0,
+            1108.0,
+            126.0
+          ],
+          "allocation": [
+            1060.0,
+            114.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "清空列表",
+          "bounds": [
+            1177.0,
+            113.75,
+            1225.0,
+            126.25
+          ],
+          "allocation": [
+            1177.0,
+            113.75,
+            102,
+            26
+          ],
+          "color": "danger",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "步骤 (3)",
+          "bounds": [
+            227.75,
+            161.0,
+            270.25,
+            173.0
+          ],
+          "allocation": [
+            227.75,
+            161.0,
+            90,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局模块 (1)",
+          "bounds": [
+            339.75,
+            161.0,
+            406.25,
+            173.0
+          ],
+          "allocation": [
+            339.75,
+            161.0,
+            118,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "更多",
+          "bounds": [
+            1204.0,
+            161.5,
+            1228.0,
+            172.5
+          ],
+          "allocation": [
+            1204.0,
+            161.5,
+            72,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "#",
+          "bounds": [
+            206.0,
+            202.0,
+            212.5,
+            209.5
+          ],
+          "allocation": [
+            206,
+            202,
+            20,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "类型",
+          "bounds": [
+            234.0,
+            202.0,
+            254.0,
+            212.0
+          ],
+          "allocation": [
+            234,
+            202,
+            50,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "名称",
+          "bounds": [
+            292.0,
+            202.0,
+            312.0,
+            211.5
+          ],
+          "allocation": [
+            292,
+            202,
+            644,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            944.0,
+            202.0,
+            964.0,
+            212.0
+          ],
+          "allocation": [
+            944,
+            202,
+            37,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "间隔",
+          "bounds": [
+            989.0,
+            202.0,
+            1009.0,
+            211.5
+          ],
+          "allocation": [
+            989,
+            202,
+            50,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "启用",
+          "bounds": [
+            1047.0,
+            202.0,
+            1067.0,
+            211.5
+          ],
+          "allocation": [
+            1047,
+            202,
+            36,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            1091.0,
+            202.0,
+            1111.0,
+            212.0
+          ],
+          "allocation": [
+            1091,
+            202,
+            34,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "超时",
+          "bounds": [
+            1133.0,
+            202.0,
+            1153.0,
+            212.0
+          ],
+          "allocation": [
+            1133,
+            202,
+            56,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "状态",
+          "bounds": [
+            1197.0,
+            202.0,
+            1217.0,
+            211.0
+          ],
+          "allocation": [
+            1197,
+            202,
+            57,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            206.0,
+            233.0,
+            212.0,
+            240.5
+          ],
+          "allocation": [
+            206,
+            233,
+            20,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            234.0,
+            233.0,
+            254.0,
+            243.0
+          ],
+          "allocation": [
+            234,
+            233,
+            50,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            292.0,
+            233.0,
+            336.5,
+            243.5
+          ],
+          "allocation": [
+            292,
+            233,
+            644,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            944.0,
+            233.0,
+            950.0,
+            240.5
+          ],
+          "allocation": [
+            944,
+            233,
+            37,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "0 ms",
+          "bounds": [
+            989.0,
+            233.0,
+            1012.0,
+            240.5
+          ],
+          "allocation": [
+            989,
+            233,
+            50,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            1094.0,
+            234.5,
+            1118.0,
+            246.5
+          ],
+          "allocation": [
+            1094.0,
+            234.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "不限时",
+          "bounds": [
+            1133.0,
+            233.0,
+            1163.0,
+            243.0
+          ],
+          "allocation": [
+            1133,
+            233,
+            56,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            1197.0,
+            233.0,
+            1227.0,
+            243.0
+          ],
+          "allocation": [
+            1197,
+            233,
+            57,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "2",
+          "bounds": [
+            206.0,
+            269.0,
+            212.0,
+            276.5
+          ],
+          "allocation": [
+            206,
+            269,
+            20,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            234.0,
+            269.0,
+            254.0,
+            279.0
+          ],
+          "allocation": [
+            234,
+            269,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "循环任务.py",
+          "bounds": [
+            292.0,
+            269.0,
+            346.5,
+            279.5
+          ],
+          "allocation": [
+            292,
+            269,
+            644,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            944.0,
+            269.0,
+            950.0,
+            276.5
+          ],
+          "allocation": [
+            944,
+            269,
+            37,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "0 ms",
+          "bounds": [
+            989.0,
+            269.0,
+            1012.0,
+            276.5
+          ],
+          "allocation": [
+            989,
+            269,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            1094.0,
+            270.5,
+            1118.0,
+            282.5
+          ],
+          "allocation": [
+            1094.0,
+            270.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "不限时",
+          "bounds": [
+            1133.0,
+            269.0,
+            1163.0,
+            279.0
+          ],
+          "allocation": [
+            1133,
+            269,
+            56,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            1197.0,
+            269.0,
+            1227.0,
+            279.0
+          ],
+          "allocation": [
+            1197,
+            269,
+            57,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "3",
+          "bounds": [
+            206.0,
+            305.0,
+            212.0,
+            312.5
+          ],
+          "allocation": [
+            206,
+            305,
+            20,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            234.0,
+            305.0,
+            254.0,
+            315.0
+          ],
+          "allocation": [
+            234,
+            305,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "结束清理.py",
+          "bounds": [
+            292.0,
+            305.0,
+            346.5,
+            316.0
+          ],
+          "allocation": [
+            292,
+            305,
+            644,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            944.0,
+            305.0,
+            950.0,
+            312.5
+          ],
+          "allocation": [
+            944,
+            305,
+            37,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "0 ms",
+          "bounds": [
+            989.0,
+            305.0,
+            1012.0,
+            312.5
+          ],
+          "allocation": [
+            989,
+            305,
+            50,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            1094.0,
+            306.5,
+            1118.0,
+            318.5
+          ],
+          "allocation": [
+            1094.0,
+            306.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "不限时",
+          "bounds": [
+            1133.0,
+            305.0,
+            1163.0,
+            315.0
+          ],
+          "allocation": [
+            1133,
+            305,
+            56,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            1197.0,
+            305.0,
+            1227.0,
+            315.0
+          ],
+          "allocation": [
+            1197,
+            305,
+            57,
+            20
+          ],
+          "color": "text",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "选中 1 行 · 未执行",
+          "bounds": [
+            200.0,
+            342.0,
+            289.0,
+            353.0
+          ],
+          "allocation": [
+            200,
+            342,
+            1056,
+            20
+          ],
+          "color": "accent",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "选中不等于正在执行；启用复选框与运行状态分别表达。",
+          "bounds": [
+            200.0,
+            376.0,
+            500.0,
+            388.5
+          ],
+          "allocation": [
+            200,
+            376,
+            1056,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "添加任务",
+          "bounds": [
+            200.0,
+            422.0,
+            260.0,
+            436.5
+          ],
+          "allocation": [
+            200,
+            422,
+            1056,
+            22
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "任务类型",
+          "bounds": [
+            200.0,
+            456.0,
+            244.0,
+            466.5
+          ],
+          "allocation": [
+            200.0,
+            456,
+            201.6,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            210.0,
+            486.0,
+            234.0,
+            497.5
+          ],
+          "allocation": [
+            210.0,
+            486,
+            171.6,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "分类",
+          "bounds": [
+            413.6,
+            456.0,
+            435.6,
+            466.5
+          ],
+          "allocation": [
+            413.6,
+            456,
+            201.6,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "原生",
+          "bounds": [
+            423.6,
+            486.0,
+            447.6,
+            497.0
+          ],
+          "allocation": [
+            423.6,
+            486,
+            171.6,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "章节",
+          "bounds": [
+            627.2,
+            456.0,
+            649.2,
+            467.0
+          ],
+          "allocation": [
+            627.2,
+            456,
+            201.6,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "—",
+          "bounds": [
+            637.2,
+            486.0,
+            650.2,
+            490.0
+          ],
+          "allocation": [
+            637.2,
+            486,
+            171.6,
+            18
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "关卡",
+          "bounds": [
+            840.8,
+            456.0,
+            862.8,
+            466.5
+          ],
+          "allocation": [
+            840.8,
+            456,
+            201.6,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "—",
+          "bounds": [
+            850.8,
+            486.0,
+            863.8,
+            490.0
+          ],
+          "allocation": [
+            850.8,
+            486,
+            171.6,
+            18
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            1054.4,
+            456.0,
+            1076.4,
+            466.5
+          ],
+          "allocation": [
+            1054.4,
+            456,
+            201.6,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            1064.4,
+            486.0,
+            1071.4,
+            495.0
+          ],
+          "allocation": [
+            1064.4,
+            486,
+            171.6,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "版本",
+          "bounds": [
+            200.0,
+            522.0,
+            222.0,
+            533.0
+          ],
+          "allocation": [
+            200,
+            522,
+            48,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            258.0,
+            522.0,
+            311.0,
+            534.5
+          ],
+          "allocation": [
+            258,
+            522,
+            752,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置并加入",
+          "bounds": [
+            1075.0,
+            523.25,
+            1135.0,
+            534.75
+          ],
+          "allocation": [
+            1075.0,
+            523.25,
+            118,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "加入",
+          "bounds": [
+            1206.0,
+            523.25,
+            1230.0,
+            534.75
+          ],
+          "allocation": [
+            1206.0,
+            523.25,
+            68,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "来源为 Python 工作流时：步骤仅静态只读预览；从文件菜单进入记事本。",
+          "bounds": [
+            200.0,
+            586.0,
+            596.0,
+            599.5
+          ],
+          "allocation": [
+            200,
+            586,
+            1056,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "运行 / 分段 / 仅此步骤沿用既有准备、保存与检测选项。",
+          "bounds": [
+            200.0,
+            618.0,
+            476.0,
+            629.0
+          ],
+          "allocation": [
+            200,
+            618,
+            1056,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            1058,
+            8,
+            1180,
+            40
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            1192,
+            8,
+            1264,
+            40
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            962,
+            752,
+            1060,
+            782
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            1072,
+            752,
+            1148,
+            782
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            1160,
+            752,
+            1264,
+            782
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            1018,
+            64,
+            1086,
+            94
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            1096,
+            64,
+            1164,
+            94
+          ]
+        },
+        {
+          "label": "导入队列",
+          "bounds": [
+            1174,
+            64,
+            1256,
+            94
+          ]
+        },
+        {
+          "label": "全局选项",
+          "bounds": [
+            922,
+            105,
+            1022,
+            135
+          ]
+        },
+        {
+          "label": "编辑选中",
+          "bounds": [
+            1034,
+            105,
+            1134,
+            135
+          ]
+        },
+        {
+          "label": "清空列表",
+          "bounds": [
+            1146,
+            105,
+            1256,
+            135
+          ]
+        },
+        {
+          "label": "步骤 (3)",
+          "bounds": [
+            200,
+            152,
+            298,
+            182
+          ]
+        },
+        {
+          "label": "全局模块 (1)",
+          "bounds": [
+            310,
+            152,
+            436,
+            182
+          ]
+        },
+        {
+          "label": "更多",
+          "bounds": [
+            1176,
+            152,
+            1256,
+            182
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            1051,
+            232,
+            1065,
+            248
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            1087,
+            229,
+            1125,
+            252
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            1051,
+            268,
+            1065,
+            284
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            1087,
+            265,
+            1125,
+            288
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            1051,
+            304,
+            1065,
+            320
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            1087,
+            301,
+            1125,
+            324
+          ]
+        },
+        {
+          "label": "任务类型",
+          "bounds": [
+            200.0,
+            478,
+            401.6,
+            508
+          ]
+        },
+        {
+          "label": "分类",
+          "bounds": [
+            413.6,
+            478,
+            615.2,
+            508
+          ]
+        },
+        {
+          "label": "章节",
+          "bounds": [
+            627.2,
+            478,
+            828.8000000000001,
+            508
+          ]
+        },
+        {
+          "label": "关卡",
+          "bounds": [
+            840.8,
+            478,
+            1042.3999999999999,
+            508
+          ]
+        },
+        {
+          "label": "次数",
+          "bounds": [
+            1054.4,
+            478,
+            1256.0,
+            508
+          ]
+        },
+        {
+          "label": "初始化.py",
+          "bounds": [
+            248,
+            514,
+            1030,
+            544
+          ]
+        },
+        {
+          "label": "设置并加入",
+          "bounds": [
+            1042,
+            514,
+            1168,
+            544
+          ]
+        },
+        {
+          "label": "加入",
+          "bounds": [
+            1180,
+            514,
+            1256,
+            544
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        16,
+        5
+      ],
+      "body_region": [
+        200,
+        48,
+        1280,
+        736
+      ],
+      "sha256": "3bbeb39c1f497f6f534b2639295a52568ed13e1b4fb3dcb3f9edc8a56ae13f62"
+    },
+    {
+      "name": "script-600x312.png",
+      "logical": [
+        600,
+        312
+      ],
+      "pixels": [
+        1200,
+        624
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            12.0,
+            64.0,
+            21.0
+          ],
+          "allocation": [
+            16,
+            12,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "脚本 · 待确认蓝图",
+          "bounds": [
+            126.0,
+            13.0,
+            220.0,
+            24.5
+          ],
+          "allocation": [
+            126,
+            13,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            406.75,
+            14.5,
+            471.25,
+            25.5
+          ],
+          "allocation": [
+            406.75,
+            14.5,
+            114,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            536.0,
+            14.75,
+            560.0,
+            25.25
+          ],
+          "allocation": [
+            536.0,
+            14.75,
+            64,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            5.0,
+            60.0,
+            35.0,
+            69.5
+          ],
+          "allocation": [
+            5,
+            60,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            5.0,
+            88.0,
+            35.0,
+            97.5
+          ],
+          "allocation": [
+            5,
+            88,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            5.0,
+            116.0,
+            25.0,
+            126.0
+          ],
+          "allocation": [
+            5,
+            116,
+            38,
+            18
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            5.0,
+            144.0,
+            25.0,
+            153.5
+          ],
+          "allocation": [
+            5,
+            144,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            5.0,
+            172.0,
+            25.0,
+            182.0
+          ],
+          "allocation": [
+            5,
+            172,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            5.0,
+            200.0,
+            25.0,
+            210.0
+          ],
+          "allocation": [
+            5,
+            200,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            5.0,
+            282.0,
+            27.0,
+            292.5
+          ],
+          "allocation": [
+            5,
+            282,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            64.0,
+            280.0,
+            88.0,
+            292.5
+          ],
+          "allocation": [
+            64,
+            280,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            319.0,
+            280.0,
+            343.0,
+            292.0
+          ],
+          "allocation": [
+            319.0,
+            280.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            418.0,
+            280.25,
+            442.0,
+            291.75
+          ],
+          "allocation": [
+            418.0,
+            280.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            508.0,
+            280.25,
+            556.0,
+            291.75
+          ],
+          "allocation": [
+            508.0,
+            280.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            60.0,
+            63.0,
+            128.5,
+            79.0
+          ],
+          "allocation": [
+            60,
+            63,
+            278,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            372.0,
+            65.0,
+            396.0,
+            77.0
+          ],
+          "allocation": [
+            372.0,
+            65.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            450.0,
+            65.5,
+            474.0,
+            76.5
+          ],
+          "allocation": [
+            450.0,
+            65.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "刷新",
+          "bounds": [
+            535.0,
+            65.0,
+            559.0,
+            77.0
+          ],
+          "allocation": [
+            535.0,
+            65.0,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生脚本",
+          "bounds": [
+            70.0,
+            108.0,
+            118.0,
+            119.5
+          ],
+          "allocation": [
+            70,
+            108,
+            58,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "章节：—",
+          "bounds": [
+            166.0,
+            108.0,
+            215.0,
+            120.5
+          ],
+          "allocation": [
+            166,
+            108,
+            58,
+            18
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            262.0,
+            108.0,
+            315.0,
+            120.5
+          ],
+          "allocation": [
+            262,
+            108,
+            306,
+            18
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生脚本 · 未保存",
+          "bounds": [
+            60.0,
+            146.0,
+            156.5,
+            158.5
+          ],
+          "allocation": [
+            60,
+            146,
+            528,
+            20
+          ],
+          "color": "warning",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "打开源码编辑窗",
+          "bounds": [
+            108.0,
+            185.0,
+            192.0,
+            197.0
+          ],
+          "allocation": [
+            108.0,
+            185.0,
+            172,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "脚本属性",
+          "bounds": [
+            278.0,
+            185.25,
+            326.0,
+            196.75
+          ],
+          "allocation": [
+            278.0,
+            185.25,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "次数、录制与检测选项在下方；正文可滚动。",
+          "bounds": [
+            60.0,
+            218.0,
+            280.0,
+            229.5
+          ],
+          "allocation": [
+            60,
+            218,
+            516,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            378,
+            5,
+            500,
+            35
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            512,
+            5,
+            584,
+            35
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            282,
+            271,
+            380,
+            301
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            392,
+            271,
+            468,
+            301
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            480,
+            271,
+            584,
+            301
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            350,
+            56,
+            418,
+            86
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            428,
+            56,
+            496,
+            86
+          ]
+        },
+        {
+          "label": "刷新",
+          "bounds": [
+            506,
+            56,
+            588,
+            86
+          ]
+        },
+        {
+          "label": "原生脚本",
+          "bounds": [
+            60,
+            100,
+            148,
+            130
+          ]
+        },
+        {
+          "label": "章节：—",
+          "bounds": [
+            156,
+            100,
+            244,
+            130
+          ]
+        },
+        {
+          "label": "初始化.py",
+          "bounds": [
+            252,
+            100,
+            588,
+            130
+          ]
+        },
+        {
+          "label": "打开源码编辑窗",
+          "bounds": [
+            60,
+            176,
+            240,
+            206
+          ]
+        },
+        {
+          "label": "脚本属性",
+          "bounds": [
+            252,
+            176,
+            352,
+            206
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        15,
+        5
+      ],
+      "body_region": [
+        60,
+        40,
+        600,
+        260
+      ],
+      "sha256": "74f32c8c381456345bcc99f33e3bfc026e6c8addd23ecd8bd14a360c9b28beca"
+    },
+    {
+      "name": "workflow-600x312.png",
+      "logical": [
+        600,
+        312
+      ],
+      "pixels": [
+        1200,
+        624
+      ],
+      "texts": [
+        {
+          "text": "MACRO",
+          "bounds": [
+            16.0,
+            12.0,
+            64.0,
+            21.0
+          ],
+          "allocation": [
+            16,
+            12,
+            100,
+            22
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "多任务 · 待确认蓝图",
+          "bounds": [
+            126.0,
+            13.0,
+            232.0,
+            24.5
+          ],
+          "allocation": [
+            126,
+            13,
+            260,
+            20
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "命令 Ctrl+K",
+          "bounds": [
+            406.75,
+            14.5,
+            471.25,
+            25.5
+          ],
+          "allocation": [
+            406.75,
+            14.5,
+            114,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "设置",
+          "bounds": [
+            536.0,
+            14.75,
+            560.0,
+            25.25
+          ],
+          "allocation": [
+            536.0,
+            14.75,
+            64,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "工作台",
+          "bounds": [
+            5.0,
+            60.0,
+            35.0,
+            69.5
+          ],
+          "allocation": [
+            5,
+            60,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "多任务",
+          "bounds": [
+            5.0,
+            88.0,
+            35.0,
+            97.5
+          ],
+          "allocation": [
+            5,
+            88,
+            38,
+            18
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            5.0,
+            116.0,
+            25.0,
+            126.0
+          ],
+          "allocation": [
+            5,
+            116,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "模块",
+          "bounds": [
+            5.0,
+            144.0,
+            25.0,
+            153.5
+          ],
+          "allocation": [
+            5,
+            144,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "插件",
+          "bounds": [
+            5.0,
+            172.0,
+            25.0,
+            182.0
+          ],
+          "allocation": [
+            5,
+            172,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "管理",
+          "bounds": [
+            5.0,
+            200.0,
+            25.0,
+            210.0
+          ],
+          "allocation": [
+            5,
+            200,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "日志",
+          "bounds": [
+            5.0,
+            282.0,
+            27.0,
+            292.5
+          ],
+          "allocation": [
+            5,
+            282,
+            38,
+            18
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "就绪",
+          "bounds": [
+            64.0,
+            280.0,
+            88.0,
+            292.5
+          ],
+          "allocation": [
+            64,
+            280,
+            100,
+            18
+          ],
+          "color": "success",
+          "size": 12,
+          "bold": true
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            319.0,
+            280.0,
+            343.0,
+            292.0
+          ],
+          "allocation": [
+            319.0,
+            280.0,
+            90,
+            26
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "暂停",
+          "bounds": [
+            418.0,
+            280.25,
+            442.0,
+            291.75
+          ],
+          "allocation": [
+            418.0,
+            280.25,
+            68,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "停止 F12",
+          "bounds": [
+            508.0,
+            280.25,
+            556.0,
+            291.75
+          ],
+          "allocation": [
+            508.0,
+            280.25,
+            96,
+            26
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "示例工作流",
+          "bounds": [
+            60.0,
+            63.0,
+            135.0,
+            77.5
+          ],
+          "allocation": [
+            60,
+            63,
+            278,
+            20
+          ],
+          "color": "text",
+          "size": 15,
+          "bold": true
+        },
+        {
+          "text": "文件",
+          "bounds": [
+            372.0,
+            65.0,
+            396.0,
+            77.0
+          ],
+          "allocation": [
+            372.0,
+            65.0,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            450.0,
+            65.5,
+            474.0,
+            76.5
+          ],
+          "allocation": [
+            450.0,
+            65.5,
+            60,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "导入队列",
+          "bounds": [
+            523.0,
+            65.25,
+            571.0,
+            76.75
+          ],
+          "allocation": [
+            523.0,
+            65.25,
+            74,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生 · 未保存",
+          "bounds": [
+            174.0,
+            64.0,
+            238.5,
+            75.0
+          ],
+          "allocation": [
+            174,
+            64,
+            130,
+            18
+          ],
+          "color": "warning",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "步骤 (3)",
+          "bounds": [
+            87.75,
+            109.0,
+            130.25,
+            121.0
+          ],
+          "allocation": [
+            87.75,
+            109.0,
+            90,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "全局模块 (1)",
+          "bounds": [
+            199.75,
+            109.0,
+            266.25,
+            121.0
+          ],
+          "allocation": [
+            199.75,
+            109.0,
+            118,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "更多",
+          "bounds": [
+            424.0,
+            109.5,
+            448.0,
+            120.5
+          ],
+          "allocation": [
+            424.0,
+            109.5,
+            72,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "编辑选中",
+          "bounds": [
+            514.0,
+            109.0,
+            562.0,
+            121.0
+          ],
+          "allocation": [
+            514.0,
+            109.0,
+            92,
+            26
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "#",
+          "bounds": [
+            66.0,
+            148.0,
+            72.5,
+            155.5
+          ],
+          "allocation": [
+            66,
+            148,
+            20,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "类型",
+          "bounds": [
+            94.0,
+            148.0,
+            114.0,
+            158.0
+          ],
+          "allocation": [
+            94,
+            148,
+            44,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "名称",
+          "bounds": [
+            146.0,
+            148.0,
+            166.0,
+            157.5
+          ],
+          "allocation": [
+            146,
+            148,
+            242,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "次数",
+          "bounds": [
+            396.0,
+            148.0,
+            416.0,
+            158.0
+          ],
+          "allocation": [
+            396,
+            148,
+            36,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "启用",
+          "bounds": [
+            440.0,
+            148.0,
+            460.0,
+            157.5
+          ],
+          "allocation": [
+            440,
+            148,
+            46,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "运行",
+          "bounds": [
+            494.0,
+            148.0,
+            514.0,
+            158.0
+          ],
+          "allocation": [
+            494,
+            148,
+            34,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "状态",
+          "bounds": [
+            536.0,
+            148.0,
+            556.0,
+            157.0
+          ],
+          "allocation": [
+            536,
+            148,
+            50,
+            18
+          ],
+          "color": "muted",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            66.0,
+            179.0,
+            72.0,
+            186.5
+          ],
+          "allocation": [
+            66,
+            179,
+            20,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "脚本",
+          "bounds": [
+            94.0,
+            179.0,
+            114.0,
+            189.0
+          ],
+          "allocation": [
+            94,
+            179,
+            44,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "初始化.py",
+          "bounds": [
+            146.0,
+            179.0,
+            190.5,
+            189.5
+          ],
+          "allocation": [
+            146,
+            179,
+            242,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "bounds": [
+            396.0,
+            179.0,
+            402.0,
+            186.5
+          ],
+          "allocation": [
+            396,
+            179,
+            36,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": "执行",
+          "bounds": [
+            497.0,
+            180.5,
+            521.0,
+            192.5
+          ],
+          "allocation": [
+            497.0,
+            180.5,
+            30,
+            19
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未执行",
+          "bounds": [
+            536.0,
+            179.0,
+            566.0,
+            189.0
+          ],
+          "allocation": [
+            536,
+            179,
+            50,
+            20
+          ],
+          "color": "accent",
+          "size": 10,
+          "bold": false
+        },
+        {
+          "text": ">",
+          "bounds": [
+            570.0,
+            202.0,
+            578.0,
+            208.0
+          ],
+          "allocation": [
+            570,
+            202,
+            14,
+            14
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        },
+        {
+          "text": "下滚添加任务；间隔 / 超时列横向滚动。",
+          "bounds": [
+            60.0,
+            216.0,
+            258.5,
+            227.0
+          ],
+          "allocation": [
+            60,
+            216,
+            518,
+            20
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "命令 Ctrl+K",
+          "bounds": [
+            378,
+            5,
+            500,
+            35
+          ]
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            512,
+            5,
+            584,
+            35
+          ]
+        },
+        {
+          "label": "运行",
+          "bounds": [
+            282,
+            271,
+            380,
+            301
+          ]
+        },
+        {
+          "label": "暂停",
+          "bounds": [
+            392,
+            271,
+            468,
+            301
+          ]
+        },
+        {
+          "label": "停止 F12",
+          "bounds": [
+            480,
+            271,
+            584,
+            301
+          ]
+        },
+        {
+          "label": "文件",
+          "bounds": [
+            350,
+            56,
+            418,
+            86
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            428,
+            56,
+            496,
+            86
+          ]
+        },
+        {
+          "label": "导入队列",
+          "bounds": [
+            506,
+            56,
+            588,
+            86
+          ]
+        },
+        {
+          "label": "步骤 (3)",
+          "bounds": [
+            60,
+            100,
+            158,
+            130
+          ]
+        },
+        {
+          "label": "全局模块 (1)",
+          "bounds": [
+            170,
+            100,
+            296,
+            130
+          ]
+        },
+        {
+          "label": "更多",
+          "bounds": [
+            396,
+            100,
+            476,
+            130
+          ]
+        },
+        {
+          "label": "编辑选中",
+          "bounds": [
+            488,
+            100,
+            588,
+            130
+          ]
+        },
+        {
+          "label": "启用：已勾选",
+          "bounds": [
+            444,
+            178,
+            458,
+            194
+          ]
+        },
+        {
+          "label": "执行",
+          "bounds": [
+            490,
+            175,
+            528,
+            198
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "body_start": [
+        15,
+        5
+      ],
+      "body_region": [
+        60,
+        40,
+        600,
+        260
+      ],
+      "sha256": "df4e35d99d730bbcd95b06b9933aafa37428acd1619b98af9315967d1cfb0908"
+    },
+    {
+      "name": "states-1280x900.png",
+      "logical": [
+        1280,
+        900
+      ],
+      "pixels": [
+        2560,
+        1800
+      ],
+      "texts": [
+        {
+          "text": "编辑与执行 · 状态蓝图",
+          "bounds": [
+            32.0,
+            24.0,
+            272.5,
+            48.0
+          ],
+          "allocation": [
+            32,
+            24,
+            1216,
+            34
+          ],
+          "color": "text",
+          "size": 24,
+          "bold": true
+        },
+        {
+          "text": "候选规则；示例文案不代表真实文件、运行结果或已实现的新反馈。",
+          "bounds": [
+            32.0,
+            70.0,
+            422.0,
+            83.5
+          ],
+          "allocation": [
+            32,
+            70,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 13,
+          "bold": false
+        },
+        {
+          "text": "脚本：文档概览 → 独立源码窗",
+          "bounds": [
+            48.0,
+            128.0,
+            266.0,
+            144.0
+          ],
+          "allocation": [
+            48,
+            128,
+            560,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "主页面不恢复隐藏动作表为默认视图。",
+          "bounds": [
+            48.0,
+            168.0,
+            252.0,
+            180.5
+          ],
+          "allocation": [
+            48,
+            168,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "原生脚本：可解析动作与源码共享同一会话。",
+          "bounds": [
+            48.0,
+            194.0,
+            288.0,
+            206.0
+          ],
+          "allocation": [
+            48,
+            194,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "逻辑源码：不保证可解析动作；不伪造动作表。",
+          "bounds": [
+            48.0,
+            220.0,
+            300.0,
+            232.5
+          ],
+          "allocation": [
+            48,
+            220,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "源码窗初始只读；编辑 / 查找 / 保存沿用原窗口。",
+          "bounds": [
+            48.0,
+            246.0,
+            312.0,
+            258.0
+          ],
+          "allocation": [
+            48,
+            246,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "多任务：原生队列 ≠ Python 源码",
+          "bounds": [
+            672.0,
+            128.0,
+            916.5,
+            145.5
+          ],
+          "allocation": [
+            672,
+            128,
+            560,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "原生：步骤 / 全局模块、启用、重排与参数可编辑。",
+          "bounds": [
+            672.0,
+            168.0,
+            948.0,
+            180.0
+          ],
+          "allocation": [
+            672,
+            168,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "Python：静态只读预览，不执行 builder 来填表。",
+          "bounds": [
+            672.0,
+            194.0,
+            940.0,
+            207.5
+          ],
+          "allocation": [
+            672,
+            194,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "源码预览为空也不等同于工作流不可运行。",
+          "bounds": [
+            672.0,
+            220.0,
+            900.0,
+            232.5
+          ],
+          "allocation": [
+            672,
+            220,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "只读时保存、加任务、重排与全局选项禁用。",
+          "bounds": [
+            672.0,
+            246.0,
+            912.0,
+            258.0
+          ],
+          "allocation": [
+            672,
+            246,
+            560,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未保存",
+          "bounds": [
+            32.0,
+            310.0,
+            80.0,
+            325.5
+          ],
+          "allocation": [
+            32,
+            310,
+            592,
+            24
+          ],
+          "color": "warning",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "保留草稿；保存失败保留错误与原文。",
+          "bounds": [
+            32.0,
+            346.0,
+            236.0,
+            358.5
+          ],
+          "allocation": [
+            32,
+            346,
+            592,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "运行中 / 已暂停",
+          "bounds": [
+            656.0,
+            310.0,
+            769.5,
+            326.5
+          ],
+          "allocation": [
+            656,
+            310,
+            592,
+            24
+          ],
+          "color": "accent",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "禁用冲突修改；暂停按钮切换为继续。",
+          "bounds": [
+            656.0,
+            346.0,
+            860.0,
+            358.0
+          ],
+          "allocation": [
+            656,
+            346,
+            592,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "恢复中 / 停止中",
+          "bounds": [
+            32.0,
+            402.0,
+            145.5,
+            418.5
+          ],
+          "allocation": [
+            32,
+            402,
+            592,
+            24
+          ],
+          "color": "warning",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "保留原任务标识；收尾结束前禁用再次启动。",
+          "bounds": [
+            32.0,
+            438.0,
+            272.0,
+            450.0
+          ],
+          "allocation": [
+            32,
+            438,
+            592,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "已完成",
+          "bounds": [
+            656.0,
+            402.0,
+            704.0,
+            418.5
+          ],
+          "allocation": [
+            656,
+            402,
+            120,
+            24
+          ],
+          "color": "success",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "已停止",
+          "bounds": [
+            780.0,
+            402.0,
+            828.0,
+            418.5
+          ],
+          "allocation": [
+            780,
+            402,
+            120,
+            24
+          ],
+          "color": "muted",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "执行失败",
+          "bounds": [
+            904.0,
+            402.0,
+            968.0,
+            418.0
+          ],
+          "allocation": [
+            904,
+            402,
+            180,
+            24
+          ],
+          "color": "danger",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "失败保留原文；原生工作流可重试失败步骤。",
+          "bounds": [
+            656.0,
+            438.0,
+            896.0,
+            450.5
+          ],
+          "allocation": [
+            656,
+            438,
+            592,
+            20
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "空 / 加载 / 错误",
+          "bounds": [
+            32.0,
+            514.0,
+            147.0,
+            529.5
+          ],
+          "allocation": [
+            32,
+            514,
+            1216,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "空：保留文件与导入入口，运行按真实可执行性禁用。加载：保留旧列表，刷新变为取消。",
+          "bounds": [
+            32.0,
+            550.0,
+            512.0,
+            562.5
+          ],
+          "allocation": [
+            32,
+            550,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "读取或语法错误：展示实际位置 / 原文，不清空文档，不用固定百分比冒充进度。",
+          "bounds": [
+            32.0,
+            580.0,
+            464.0,
+            592.5
+          ],
+          "allocation": [
+            32,
+            580,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "默认",
+          "bounds": [
+            95.0,
+            641.25,
+            119.0,
+            652.75
+          ],
+          "allocation": [
+            95.0,
+            641.25,
+            142,
+            30
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "悬停",
+          "bounds": [
+            261.0,
+            641.5,
+            285.0,
+            652.5
+          ],
+          "allocation": [
+            261.0,
+            641.5,
+            142,
+            30
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "按下",
+          "bounds": [
+            427.0,
+            641.25,
+            451.0,
+            652.75
+          ],
+          "allocation": [
+            427.0,
+            641.25,
+            142,
+            30
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "键盘焦点",
+          "bounds": [
+            581.0,
+            640.75,
+            629.0,
+            653.25
+          ],
+          "allocation": [
+            581.0,
+            640.75,
+            142,
+            30
+          ],
+          "color": "text",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "禁用",
+          "bounds": [
+            759.0,
+            641.25,
+            783.0,
+            652.75
+          ],
+          "allocation": [
+            759.0,
+            641.25,
+            142,
+            30
+          ],
+          "color": "disabled",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "保存",
+          "bounds": [
+            925.0,
+            641.5,
+            949.0,
+            652.5
+          ],
+          "allocation": [
+            925.0,
+            641.5,
+            142,
+            30
+          ],
+          "color": "bg",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "键盘语义保持；不把底栏运行标成 F9 / F10",
+          "bounds": [
+            32.0,
+            704.0,
+            342.5,
+            720.5
+          ],
+          "allocation": [
+            32,
+            704,
+            1216,
+            24
+          ],
+          "color": "text",
+          "size": 16,
+          "bold": true
+        },
+        {
+          "text": "F8：运行时暂停 / 继续；否则先坐标记录，再录制。F9：当前脚本。F10：当前工作流。F12：紧急停止。",
+          "bounds": [
+            32.0,
+            742.0,
+            592.0,
+            754.5
+          ],
+          "allocation": [
+            32,
+            742,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "小窗：固定执行栏外的正文滚动；表格可横滚。字体放大时换行 / 重排，不把文本缩小到不可读。",
+          "bounds": [
+            32.0,
+            780.0,
+            548.0,
+            792.5
+          ],
+          "allocation": [
+            32,
+            780,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "切页保持选择、滚动、编辑草稿是待实现验收目标；当前模型 reset 仍可能清空选择。",
+          "bounds": [
+            32.0,
+            818.0,
+            487.5,
+            830.5
+          ],
+          "allocation": [
+            32,
+            818,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "未覆盖：源码独立窗、步骤 / 属性 / 触发条件 / 插件参数 / 文件对话框的新布局；保留原窗口。",
+          "bounds": [
+            32.0,
+            858.0,
+            496.0,
+            869.5
+          ],
+          "allocation": [
+            32,
+            858,
+            1216,
+            22
+          ],
+          "color": "muted",
+          "size": 11,
+          "bold": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "默认",
+          "bounds": [
+            32,
+            630,
+            182,
+            664
+          ]
+        },
+        {
+          "label": "悬停",
+          "bounds": [
+            198,
+            630,
+            348,
+            664
+          ]
+        },
+        {
+          "label": "按下",
+          "bounds": [
+            364,
+            630,
+            514,
+            664
+          ]
+        },
+        {
+          "label": "键盘焦点",
+          "bounds": [
+            530,
+            630,
+            680,
+            664
+          ]
+        },
+        {
+          "label": "禁用",
+          "bounds": [
+            696,
+            630,
+            846,
+            664
+          ]
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            862,
+            630,
+            1012,
+            664
+          ]
+        }
+      ],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "sha256": "298fd339116fc62d317ad1bc05aefb4a719ad8812a85c4642b78d90c666bfe4e"
+    },
+    {
+      "name": "contact-sheet.png",
+      "logical": [
+        1280,
+        1080
+      ],
+      "pixels": [
+        2560,
+        2160
+      ],
+      "texts": [
+        {
+          "text": "脚本 / 多任务 · 推荐结构总览",
+          "bounds": [
+            24.0,
+            16.0,
+            312.0,
+            38.0
+          ],
+          "allocation": [
+            24,
+            16,
+            1232,
+            32
+          ],
+          "color": "text",
+          "size": 22,
+          "bold": true
+        },
+        {
+          "text": "设计蓝图，不是运行截图；三档桌面客户区 + 状态契约；等待用户阅图确认。",
+          "bounds": [
+            24.0,
+            58.0,
+            436.0,
+            70.0
+          ],
+          "allocation": [
+            24,
+            58,
+            1232,
+            22
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "script-820x480.png",
+          "bounds": [
+            24.0,
+            106.0,
+            133.5,
+            118.5
+          ],
+          "allocation": [
+            24,
+            106,
+            600,
+            20
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "workflow-820x480.png",
+          "bounds": [
+            656.0,
+            106.0,
+            786.5,
+            118.5
+          ],
+          "allocation": [
+            656,
+            106,
+            600,
+            20
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "script-1280x800.png",
+          "bounds": [
+            24.0,
+            494.0,
+            140.5,
+            506.5
+          ],
+          "allocation": [
+            24,
+            494,
+            600,
+            20
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "workflow-1280x800.png",
+          "bounds": [
+            656.0,
+            494.0,
+            793.5,
+            506.5
+          ],
+          "allocation": [
+            656,
+            494,
+            600,
+            20
+          ],
+          "color": "accent",
+          "size": 12,
+          "bold": false
+        },
+        {
+          "text": "最小 600×312：脚本保留源码入口，多任务保留步骤表；正文滚动，不用执行栏遮盖内容。",
+          "bounds": [
+            24.0,
+            918.0,
+            550.5,
+            931.5
+          ],
+          "allocation": [
+            24,
+            918,
+            1232,
+            24
+          ],
+          "color": "text",
+          "size": 13,
+          "bold": false
+        },
+        {
+          "text": "所有布局与状态仅为候选；独立源码窗及既有业务弹窗保持原布局，本轮不实施产品代码。",
+          "bounds": [
+            24.0,
+            960.0,
+            544.0,
+            973.5
+          ],
+          "allocation": [
+            24,
+            960,
+            1232,
+            24
+          ],
+          "color": "muted",
+          "size": 13,
+          "bold": false
+        },
+        {
+          "text": "完整 600×312 图与状态板请查看同目录；此总览缩略图不用于字号 / DPI 验收。",
+          "bounds": [
+            24.0,
+            1002.0,
+            453.5,
+            1014.5
+          ],
+          "allocation": [
+            24,
+            1002,
+            1232,
+            24
+          ],
+          "color": "muted",
+          "size": 12,
+          "bold": false
+        }
+      ],
+      "controls": [],
+      "glyph_and_control_overlap": 0,
+      "elided_or_clipped_text": 0,
+      "missing_glyphs": 0,
+      "sha256": "c335392b86add4790573af1d151ccec0f04ede4182c99c7fd1ec62a7769a529c"
+    }
+  ],
+  "contrast": {
+    "text/bg": 16.518,
+    "text/rail": 15.617,
+    "text/card": 14.639,
+    "text/raised": 12.596,
+    "text/tint": 10.39,
+    "muted/bg": 9.061,
+    "muted/rail": 8.566,
+    "muted/card": 8.03,
+    "muted/raised": 6.91,
+    "muted/tint": 5.699,
+    "disabled/bg": 6.444,
+    "disabled/rail": 6.093,
+    "disabled/card": 5.711,
+    "disabled/raised": 4.914,
+    "accent/bg": 12.003,
+    "accent/rail": 11.348,
+    "accent/card": 10.638,
+    "accent/raised": 9.153,
+    "accent/tint": 7.55,
+    "success/bg": 11.842,
+    "success/rail": 11.196,
+    "success/card": 10.495,
+    "success/raised": 9.031,
+    "success/tint": 7.449,
+    "warning/bg": 12.546,
+    "warning/rail": 11.861,
+    "warning/card": 11.119,
+    "warning/raised": 9.567,
+    "warning/tint": 7.891,
+    "danger/bg": 10.232,
+    "danger/rail": 9.674,
+    "danger/card": 9.068,
+    "danger/raised": 7.803,
+    "danger/tint": 6.436,
+    "bg/accent": 12.003
+  }
+}

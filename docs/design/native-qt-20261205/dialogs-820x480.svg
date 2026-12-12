@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="480" viewBox="0 0 820 480"><rect width="100%" height="100%" fill="#10151D"/>
+<text x="24" y="46" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#EDF4FC">确认框蓝图 · 默认焦点始终在“取消”</text>
+<text x="24" y="74" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#A8B8CC">仅替换对话框控件；保留触发条件、正文、操作文本与取消语义。</text>
+<rect x="80" y="100" width="660" height="144" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="100" y="138" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#EDF4FC">停止本次执行？</text>
+<text x="100" y="170" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#A8B8CC">已产生的运行记录仍可在日志中查看。</text>
+<rect x="516" y="201" width="96" height="28" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="540.0" y="220.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#FFABB4">停止执行</text>
+<rect x="624" y="201" width="96" height="28" rx="4" fill="#202D3D" stroke="#8EDCFA"/>
+<text x="660.0" y="220.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">取消</text>
+<rect x="80" y="264" width="660" height="144" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="100" y="302" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#EDF4FC">清空运行日志？</text>
+<text x="100" y="334" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#A8B8CC">将清空当前窗口显示的日志，磁盘上的完整日志仍可查看。</text>
+<rect x="516" y="365" width="96" height="28" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="552.0" y="384.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#FFABB4">清空</text>
+<rect x="624" y="365" width="96" height="28" rx="4" fill="#202D3D" stroke="#8EDCFA"/>
+<text x="660.0" y="384.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">取消</text>
+<text x="80" y="443" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#8EDCFA">Enter → 取消（初始焦点）   ·   Esc / 关闭 → 取消   ·   显式确认才执行</text>
+<text x="80" y="467" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">停止框不适用于 F12 直停；日志清空不删除磁盘日志。</text>
+</svg>

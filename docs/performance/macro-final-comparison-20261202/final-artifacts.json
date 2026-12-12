@@ -1,0 +1,562 @@
+[
+  {
+    "path": "evidence.json",
+    "bytes": 661398,
+    "sha256": "5af599c783cf09572ea9aa2389cb51d067844d11beb25b24475a49ac5451e72a"
+  },
+  {
+    "path": "inputs.json",
+    "bytes": 271210,
+    "sha256": "c5179c3f369bb1558aefb10949f19bbdc2bbe067d6cf12053a74bb4536c21add"
+  },
+  {
+    "path": "pair-0/event/before/2026-12-02/MacroFlow_10-20-30-456_37168.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-0/event/before/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-0/event/current/2026-12-02/MacroFlow_10-20-30-456_37168.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-0/event/current/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-0/global/before/2026-12-02/MacroFlow_global_10-20-30-456_37168.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-0/global/before/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-0/global/current/2026-12-02/MacroFlow_global_10-20-30-456_37168.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-0/global/current/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-0/library-output.json",
+    "bytes": 57709,
+    "sha256": "2ba86cb7becbe6ea633bc31f6c252c5a83d34893bef8359964d0c82a71a52c2e"
+  },
+  {
+    "path": "pair-0/mixed/before/2026-12-02/MacroFlow_10-20-30-456_37168.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-0/mixed/before/2026-12-02/MacroFlow_global_10-20-30-456_37168.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-0/mixed/before/2026-12-02/MacroFlow_trace_10-20-30-456_37168.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-0/mixed/before/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-0/mixed/current/2026-12-02/MacroFlow_10-20-30-456_37168.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-0/mixed/current/2026-12-02/MacroFlow_global_10-20-30-456_37168.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-0/mixed/current/2026-12-02/MacroFlow_trace_10-20-30-456_37168.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-0/mixed/current/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-0/trace/before/2026-12-02/MacroFlow_trace_10-20-30-456_37168.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-0/trace/before/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-0/trace/current/2026-12-02/MacroFlow_trace_10-20-30-456_37168.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-0/trace/current/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-1/event/before/2026-12-02/MacroFlow_10-20-30-456_22088.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-1/event/before/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-1/event/current/2026-12-02/MacroFlow_10-20-30-456_22088.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-1/event/current/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-1/global/before/2026-12-02/MacroFlow_global_10-20-30-456_22088.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-1/global/before/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-1/global/current/2026-12-02/MacroFlow_global_10-20-30-456_22088.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-1/global/current/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-1/library-output.json",
+    "bytes": 57709,
+    "sha256": "2ba86cb7becbe6ea633bc31f6c252c5a83d34893bef8359964d0c82a71a52c2e"
+  },
+  {
+    "path": "pair-1/mixed/before/2026-12-02/MacroFlow_10-20-30-456_22088.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-1/mixed/before/2026-12-02/MacroFlow_global_10-20-30-456_22088.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-1/mixed/before/2026-12-02/MacroFlow_trace_10-20-30-456_22088.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-1/mixed/before/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-1/mixed/current/2026-12-02/MacroFlow_10-20-30-456_22088.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-1/mixed/current/2026-12-02/MacroFlow_global_10-20-30-456_22088.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-1/mixed/current/2026-12-02/MacroFlow_trace_10-20-30-456_22088.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-1/mixed/current/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-1/trace/before/2026-12-02/MacroFlow_trace_10-20-30-456_22088.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-1/trace/before/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-1/trace/current/2026-12-02/MacroFlow_trace_10-20-30-456_22088.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-1/trace/current/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-2/event/before/2026-12-02/MacroFlow_10-20-30-456_34404.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-2/event/before/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-2/event/current/2026-12-02/MacroFlow_10-20-30-456_34404.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-2/event/current/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-2/global/before/2026-12-02/MacroFlow_global_10-20-30-456_34404.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-2/global/before/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-2/global/current/2026-12-02/MacroFlow_global_10-20-30-456_34404.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-2/global/current/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-2/library-output.json",
+    "bytes": 57709,
+    "sha256": "2ba86cb7becbe6ea633bc31f6c252c5a83d34893bef8359964d0c82a71a52c2e"
+  },
+  {
+    "path": "pair-2/mixed/before/2026-12-02/MacroFlow_10-20-30-456_34404.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-2/mixed/before/2026-12-02/MacroFlow_global_10-20-30-456_34404.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-2/mixed/before/2026-12-02/MacroFlow_trace_10-20-30-456_34404.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-2/mixed/before/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-2/mixed/current/2026-12-02/MacroFlow_10-20-30-456_34404.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-2/mixed/current/2026-12-02/MacroFlow_global_10-20-30-456_34404.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-2/mixed/current/2026-12-02/MacroFlow_trace_10-20-30-456_34404.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-2/mixed/current/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-2/trace/before/2026-12-02/MacroFlow_trace_10-20-30-456_34404.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-2/trace/before/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-2/trace/current/2026-12-02/MacroFlow_trace_10-20-30-456_34404.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-2/trace/current/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-3/event/before/2026-12-02/MacroFlow_10-20-30-456_32112.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-3/event/before/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-3/event/current/2026-12-02/MacroFlow_10-20-30-456_32112.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-3/event/current/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-3/global/before/2026-12-02/MacroFlow_global_10-20-30-456_32112.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-3/global/before/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-3/global/current/2026-12-02/MacroFlow_global_10-20-30-456_32112.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-3/global/current/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-3/library-output.json",
+    "bytes": 57709,
+    "sha256": "2ba86cb7becbe6ea633bc31f6c252c5a83d34893bef8359964d0c82a71a52c2e"
+  },
+  {
+    "path": "pair-3/mixed/before/2026-12-02/MacroFlow_10-20-30-456_32112.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-3/mixed/before/2026-12-02/MacroFlow_global_10-20-30-456_32112.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-3/mixed/before/2026-12-02/MacroFlow_trace_10-20-30-456_32112.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-3/mixed/before/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-3/mixed/current/2026-12-02/MacroFlow_10-20-30-456_32112.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-3/mixed/current/2026-12-02/MacroFlow_global_10-20-30-456_32112.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-3/mixed/current/2026-12-02/MacroFlow_trace_10-20-30-456_32112.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-3/mixed/current/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-3/trace/before/2026-12-02/MacroFlow_trace_10-20-30-456_32112.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-3/trace/before/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-3/trace/current/2026-12-02/MacroFlow_trace_10-20-30-456_32112.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-3/trace/current/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-4/event/before/2026-12-02/MacroFlow_10-20-30-456_7468.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-4/event/before/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-4/event/current/2026-12-02/MacroFlow_10-20-30-456_7468.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-4/event/current/returns.json",
+    "bytes": 92001,
+    "sha256": "c387275915dae77da92a31847e27a784a3cc8aba5552ff09fed5e189a35f483f"
+  },
+  {
+    "path": "pair-4/global/before/2026-12-02/MacroFlow_global_10-20-30-456_7468.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-4/global/before/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-4/global/current/2026-12-02/MacroFlow_global_10-20-30-456_7468.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-4/global/current/returns.json",
+    "bytes": 79001,
+    "sha256": "e0c37aeb92773d2e5260ff5616125e17c99a0140dc8ce44b5f13a539d3ae4a7f"
+  },
+  {
+    "path": "pair-4/library-output.json",
+    "bytes": 57709,
+    "sha256": "2ba86cb7becbe6ea633bc31f6c252c5a83d34893bef8359964d0c82a71a52c2e"
+  },
+  {
+    "path": "pair-4/mixed/before/2026-12-02/MacroFlow_10-20-30-456_7468.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-4/mixed/before/2026-12-02/MacroFlow_global_10-20-30-456_7468.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-4/mixed/before/2026-12-02/MacroFlow_trace_10-20-30-456_7468.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-4/mixed/before/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-4/mixed/current/2026-12-02/MacroFlow_10-20-30-456_7468.log",
+    "bytes": 88220,
+    "sha256": "205748971611a41fb01b3d7034b043d6d053c57636af7e21d31acadc7474a216"
+  },
+  {
+    "path": "pair-4/mixed/current/2026-12-02/MacroFlow_global_10-20-30-456_7468.log",
+    "bytes": 87081,
+    "sha256": "83c6a60e0512cb6df2b9cf9d49256a9ada3e7b954ff4e82bb5a863717a5043f2"
+  },
+  {
+    "path": "pair-4/mixed/current/2026-12-02/MacroFlow_trace_10-20-30-456_7468.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-4/mixed/current/returns.json",
+    "bytes": 248001,
+    "sha256": "8dcd9255eaf214fa2e7dd248b22fe6982aa06028717cbc2d3c89aef24d751084"
+  },
+  {
+    "path": "pair-4/trace/before/2026-12-02/MacroFlow_trace_10-20-30-456_7468.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-4/trace/before/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "pair-4/trace/current/2026-12-02/MacroFlow_trace_10-20-30-456_7468.log",
+    "bytes": 75107,
+    "sha256": "9999d4123abdca8edfe9e94e16aee1c31d26a1a11f4ece51f000685232945d4d"
+  },
+  {
+    "path": "pair-4/trace/current/returns.json",
+    "bytes": 77001,
+    "sha256": "e9be337b556f61ab0c0793ebb03fd05f445e873fd2037ca59cc95146f961fff7"
+  },
+  {
+    "path": "raw-0.json",
+    "bytes": 73929,
+    "sha256": "0356c81e2867a4a41717f73dff4515fc692a868cf512f32155124dc562089bb6"
+  },
+  {
+    "path": "raw-1.json",
+    "bytes": 73929,
+    "sha256": "1c4be5de36fed982f32e7f6a59bb87bb4c9d59372872413fe1b5a311e9cf79a5"
+  },
+  {
+    "path": "raw-2.json",
+    "bytes": 73929,
+    "sha256": "6a802146d49b655b40e89e9e579918a03b27c298abe9e570d27956b679ccf5cd"
+  },
+  {
+    "path": "raw-3.json",
+    "bytes": 73929,
+    "sha256": "ba6899605c041adb24a3a5930239b5e53f88afb292f31d65a7cb3f6036ef9ee8"
+  },
+  {
+    "path": "raw-4.json",
+    "bytes": 73916,
+    "sha256": "b89d28a7f72c3f7efd36a0a56488727746b0e2ecaf20c583b5c02a1a7a129863"
+  }
+]

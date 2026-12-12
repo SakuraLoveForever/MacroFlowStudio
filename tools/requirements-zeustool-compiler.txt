@@ -1,0 +1,4 @@
+# Offline generation only; never needed by the application or native scripts.
+luaparser==4.2.0
+antlr4-python3-runtime==4.13.2
+multimethod==2.1

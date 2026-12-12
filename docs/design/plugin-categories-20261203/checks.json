@@ -1,0 +1,225 @@
+{
+  "logical_component": [
+    356,
+    296
+  ],
+  "pixel_scale": 2,
+  "text_bounds": [
+    {
+      "text": "全部分类",
+      "width": 48.0,
+      "available": 140
+    },
+    {
+      "text": "后台入口",
+      "width": 52.0,
+      "available": 290
+    },
+    {
+      "text": "王者乱斗托管",
+      "width": 78.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "后台打开冒险模式",
+      "width": 104.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "后台收起聊天",
+      "width": 78.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "后台弹窗清理",
+      "width": 78.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "冒险自动进房",
+      "width": 78.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "同步当前冒险大厅",
+      "width": 96.0,
+      "available": 132
+    },
+    {
+      "text": "常驻与工具",
+      "width": 65.0,
+      "available": 290
+    },
+    {
+      "text": "本局地图与任务",
+      "width": 91.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "实时地图 · 本局回放",
+      "width": 106.0,
+      "available": 132
+    },
+    {
+      "text": "次元裂隙",
+      "width": 52.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "全部分类",
+      "width": 48.0,
+      "available": 140
+    },
+    {
+      "text": "后台入口",
+      "width": 52.0,
+      "available": 290
+    },
+    {
+      "text": "常驻与工具",
+      "width": 65.0,
+      "available": 290
+    },
+    {
+      "text": "本局地图与任务",
+      "width": 91.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "实时地图 · 本局回放",
+      "width": 106.0,
+      "available": 132
+    },
+    {
+      "text": "次元裂隙",
+      "width": 52.0,
+      "available": 124
+    },
+    {
+      "text": "内置",
+      "width": 24.0,
+      "available": 36
+    },
+    {
+      "text": "就绪",
+      "width": 24.0,
+      "available": 132
+    },
+    {
+      "text": "奖励与制作",
+      "width": 65.0,
+      "available": 290
+    },
+    {
+      "text": "工作流设置",
+      "width": 65.0,
+      "available": 290
+    },
+    {
+      "text": "本地插件",
+      "width": 52.0,
+      "available": 290
+    },
+    {
+      "text": "插件分类 · 折叠与层级蓝图",
+      "width": 217.0,
+      "available": 740
+    },
+    {
+      "text": "展开状态",
+      "width": 52.0,
+      "available": 350
+    },
+    {
+      "text": "折叠 / 悬停 / 键盘焦点 / 选中示例",
+      "width": 180.0,
+      "available": 355
+    },
+    {
+      "text": "整行标题可点击；箭头表示展开状态；内容缩进并弱化分隔线。",
+      "width": 336.0,
+      "available": 740
+    },
+    {
+      "text": "局部尺寸 356 × 296，与所附截图一致。静态蓝图，非运行截图。",
+      "width": 321.5,
+      "available": 740
+    }
+  ],
+  "contrast": {
+    "accent/group": 9.153226028125134,
+    "accent/hover": 6.959016261420033,
+    "text/surface": 14.638978336813986,
+    "secondary/surface": 8.030059574155292,
+    "ready/surface": 10.495299069615616,
+    "secondary/selected": 5.699227306347396
+  },
+  "gui_launched": false,
+  "source": "src/macroflow/ui/qt/pages/plugins.py",
+  "source_sha256": "e4d5a9a78272dab224e37e31f194b95dad63c84ce8c08edcf280a991da4eb5c8"
+}

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="480" viewBox="0 0 820 480"><rect width="100%" height="100%" fill="#10151D"/>
+<rect x="0" y="0" width="820" height="40" rx="0" fill="#141B25" stroke="none"/>
+<polyline points="0,40 820,40" fill="none" stroke="#34465C" stroke-width="1"/>
+<text x="12" y="25" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#8EDCFA">MACRO</text>
+<text x="92" y="25" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">任务工作台</text>
+<rect x="584" y="8" width="128" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="614.25" y="25.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">命令  Ctrl+K</text>
+<rect x="720" y="8" width="88" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="740.0" y="25.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">软件设置</text>
+<rect x="0" y="40" width="64" height="388" rx="0" fill="#141B25" stroke="none"/>
+<polyline points="64,40 64,428" fill="none" stroke="#34465C" stroke-width="1"/>
+<rect x="4" y="48" width="56" height="28" rx="4" fill="#203C50" stroke="none"/>
+<text x="14" y="68" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8EDCFA">工作台</text>
+<text x="14" y="100" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">多任务</text>
+<text x="20" y="132" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">脚本</text>
+<text x="20" y="164" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">模块</text>
+<text x="20" y="196" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">插件</text>
+<text x="20" y="228" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">管理</text>
+<text x="20" y="412" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">日志</text>
+<rect x="0" y="428" width="820" height="52" rx="0" fill="#141B25" stroke="none"/>
+<polyline points="0,428 820,428" fill="none" stroke="#34465C" stroke-width="1"/>
+<text x="12" y="460" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">就绪</text>
+<rect x="472" y="440" width="60" height="28" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="490.0" y="459.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">日志</text>
+<rect x="540" y="440" width="72" height="28" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="564.0" y="459.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">运行</text>
+<rect x="620" y="440" width="72" height="28" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="644.0" y="459.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">暂停</text>
+<rect x="700" y="440" width="108" height="28" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="730.0" y="459.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">停止 F12</text>
+<polyline points="547,448 547,459 555,453.5 547,448" fill="none" stroke="#8C9BAB" stroke-width="1"/>
+<polyline points="627,448 627,459" fill="none" stroke="#8C9BAB" stroke-width="2"/>
+<polyline points="632,448 632,459" fill="none" stroke="#8C9BAB" stroke-width="2"/>
+<polyline points="707,449 715,449 715,457 707,457 707,449" fill="none" stroke="#8C9BAB" stroke-width="1"/>
+<polyline points="479,454 481,454 483,459 486,449 488,454 490,454" fill="none" stroke="#A8B8CC" stroke-width="1"/>
+<text x="80" y="74" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#EDF4FC">任务工作台</text>
+<rect x="80" y="88" width="724" height="48" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="92" y="117" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">未绑定窗口</text>
+<rect x="570" y="100" width="108" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="600.0" y="117.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">选择窗口</text>
+<rect x="689" y="106" width="13" height="13" rx="2" fill="#10151D" stroke="#34465C"/>
+<text x="709" y="117" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">窗口置顶</text>
+<rect x="80" y="148" width="427" height="224" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="96" y="176" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#EDF4FC">任务配置</text>
+<text x="96" y="205" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">预设</text>
+<rect x="136" y="188" width="259" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="144" y="205" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">新建任务配置</text>
+<polyline points="380,198 384,202 388,198" fill="none" stroke="#A8B8CC" stroke-width="1"/>
+<rect x="403" y="188" width="88" height="24" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="423.0" y="205.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">保存预设</text>
+<text x="96" y="237" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">模式</text>
+<rect x="136" y="220" width="355" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="144" y="237" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">首次 + 循环</text>
+<polyline points="476,230 480,234 484,230" fill="none" stroke="#A8B8CC" stroke-width="1"/>
+<text x="96" y="269" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">首次</text>
+<rect x="136" y="252" width="259" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="144" y="269" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">不执行</text>
+<polyline points="380,262 384,266 388,262" fill="none" stroke="#A8B8CC" stroke-width="1"/>
+<rect x="403" y="252" width="88" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="435.0" y="269.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">查看</text>
+<text x="96" y="301" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">循环</text>
+<rect x="136" y="284" width="259" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="144" y="301" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">不执行</text>
+<polyline points="380,294 384,298 388,294" fill="none" stroke="#A8B8CC" stroke-width="1"/>
+<rect x="403" y="284" width="88" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="435.0" y="301.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">查看</text>
+<text x="96" y="333" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">次数</text>
+<rect x="136" y="316" width="67" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="144" y="333" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">1</text>
+<text x="213" y="333" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">超时（秒）</text>
+<rect x="293" y="316" width="198" height="24" rx="4" fill="#10151D" stroke="#34465C"/>
+<text x="301" y="333" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">不限时</text>
+<rect x="519" y="148" width="285" height="92" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="535" y="176" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#EDF4FC">执行状态</text>
+<rect x="535" y="185" width="56" height="20" rx="8" fill="#202D3D" stroke="none"/>
+<text x="544" y="201" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">就绪</text>
+<text x="535" y="226" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">尚未启动任务</text>
+<rect x="519" y="252" width="285" height="120" rx="9" fill="#18212D" stroke="#34465C"/>
+<text x="535" y="280" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#EDF4FC">最近日志</text>
+<text x="535" y="301" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#A8B8CC">事件日志摘要 · 最近 4 条</text>
+<text x="535" y="324" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">暂无事件记录</text>
+<rect x="535" y="338" width="130" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="564.0" y="355.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">查看完整日志</text>
+<text x="96" y="356" font-family="Microsoft YaHei, sans-serif" font-size="10" font-weight="400" fill="#8C9BAB">选择首次或循环脚本后可运行、保存预设。</text>
+<rect x="80" y="388" width="80" height="24" rx="4" fill="#18212D" stroke="#34465C"/>
+<text x="102.0" y="405.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#8C9BAB">初始化</text>
+<rect x="168" y="388" width="88" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="194.0" y="405.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">多任务</text>
+<rect x="264" y="388" width="72" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="288.0" y="405.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">管理</text>
+<rect x="344" y="388" width="72" height="24" rx="4" fill="#202D3D" stroke="#34465C"/>
+<text x="368.0" y="405.0" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="400" fill="#EDF4FC">插件</text>
+</svg>

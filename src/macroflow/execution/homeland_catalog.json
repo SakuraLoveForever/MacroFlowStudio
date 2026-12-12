@@ -1,0 +1,1256 @@
+{
+  "source": {
+    "files_sha256": {
+      "GameData_3756c6b6c45fb61e996ded10f3680574[1].bin": "a8692eb43cc269ae402042902832eb5576a47f945a12b7b9c89a0034a4c9bb14",
+      "GameDataOther_08cc9795fef644a5cc0f0cd820848e6d[1].bin": "8678e79951d5057a8505dace83e6f093a66ed8b9c8194faec8ec1a11193d7d17"
+    },
+    "tables": [
+      "homeland_formula",
+      "game_cool_down_info",
+      "shop_pack",
+      "shop_pack_v2",
+      "shop_item",
+      "rpg_money"
+    ]
+  },
+  "recipes": [
+    {
+      "id": 1,
+      "name": "配方-资质宝石Lv.3.黄金",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18963,
+      "cooldown_id": 6,
+      "cooldown_group": 6,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 15,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6500,
+          "num": 1,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "配方-资质宝石Lv.3.黄金",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18963,
+      "cooldown_id": 7,
+      "cooldown_group": 7,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 6,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6500,
+          "num": 1,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "配方-资质宝石Lv.1.金币",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18962,
+      "cooldown_id": 8,
+      "cooldown_group": 8,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 0,
+          "amount": 10000000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6498,
+          "num": 1,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "配方-矿石lv1*50000",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18968,
+      "cooldown_id": 9,
+      "cooldown_group": 9,
+      "duration_ms": 86400000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 131000,
+          "num": 50000,
+          "name": "普通矿石Lv1"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "配方-枪神核心家园",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18972,
+      "cooldown_id": 100,
+      "cooldown_group": 100,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 2,
+          "tid": 6501,
+          "name": "资质宝石Lv.4.传说"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22024,
+          "num": 1,
+          "name": "枪神核心-家园"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "配方-荣光内存I",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18973,
+      "cooldown_id": 101,
+      "cooldown_group": 101,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22200,
+          "num": 1,
+          "name": "荣光内存I"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "配方-荣光能量槽I",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18974,
+      "cooldown_id": 102,
+      "cooldown_group": 102,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22203,
+          "num": 1,
+          "name": "荣光能量槽I"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "配方-荣光能量板I",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18975,
+      "cooldown_id": 103,
+      "cooldown_group": 103,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22206,
+          "num": 1,
+          "name": "荣光能量板I"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "配方-枪神核心-家园2*1",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18976,
+      "cooldown_id": 117,
+      "cooldown_group": 117,
+      "duration_ms": 60000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 2,
+          "tid": 22024,
+          "name": "枪神核心-家园"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22036,
+          "num": 1,
+          "name": "枪神核心-家园2"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "配方-枪神核心-家园2*5",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18977,
+      "cooldown_id": 118,
+      "cooldown_group": 118,
+      "duration_ms": 300000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 10,
+          "tid": 22024,
+          "name": "枪神核心-家园"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22036,
+          "num": 5,
+          "name": "枪神核心-家园2"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "配方-枪神核心-家园2*20",
+      "unlock_description": "等级1解锁",
+      "pack_id": 18978,
+      "cooldown_id": 119,
+      "cooldown_group": 119,
+      "duration_ms": 1500000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 40,
+          "tid": 22024,
+          "name": "枪神核心-家园"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22036,
+          "num": 20,
+          "name": "枪神核心-家园2"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "配方-资质宝石Lv.3.黄金",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18963,
+      "cooldown_id": 10,
+      "cooldown_group": 10,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 10,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6500,
+          "num": 1,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "配方-资质宝石Lv.3.黄金",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18963,
+      "cooldown_id": 11,
+      "cooldown_group": 11,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 4,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6500,
+          "num": 1,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "配方-Lv.1.辉光宝石",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18965,
+      "cooldown_id": 12,
+      "cooldown_group": 12,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 0,
+          "amount": 10000000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7184,
+          "num": 1,
+          "name": "Lv.1.辉光宝石"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "配方-矿石lv1*80000",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18969,
+      "cooldown_id": 13,
+      "cooldown_group": 13,
+      "duration_ms": 86400000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 131000,
+          "num": 80000,
+          "name": "普通矿石Lv1"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "配方-Lv.3.璀璨宝石",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18966,
+      "cooldown_id": 14,
+      "cooldown_group": 14,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 15,
+          "tid": 7184,
+          "name": "Lv.1.辉光宝石"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7186,
+          "num": 1,
+          "name": "Lv.3.璀璨宝石"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "配方-Lv.3.璀璨宝石",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18966,
+      "cooldown_id": 15,
+      "cooldown_group": 15,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 6,
+          "tid": 7185,
+          "name": "Lv.2.月光宝石"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7186,
+          "num": 1,
+          "name": "Lv.3.璀璨宝石"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "配方-枪神核心家园",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18972,
+      "cooldown_id": 104,
+      "cooldown_group": 104,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6501,
+          "name": "资质宝石Lv.4.传说"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22024,
+          "num": 1,
+          "name": "枪神核心-家园"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "配方-荣光内存I",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18973,
+      "cooldown_id": 105,
+      "cooldown_group": 105,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 6,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22200,
+          "num": 1,
+          "name": "荣光内存I"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "配方-荣光能量槽I",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18974,
+      "cooldown_id": 106,
+      "cooldown_group": 106,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 6,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22203,
+          "num": 1,
+          "name": "荣光能量槽I"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "配方-荣光能量板I",
+      "unlock_description": "等级2解锁",
+      "pack_id": 18975,
+      "cooldown_id": 107,
+      "cooldown_group": 107,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 6,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22206,
+          "num": 1,
+          "name": "荣光能量板I"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "穿梭机制造礼包",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131390,
+      "cooldown_id": 112,
+      "cooldown_group": 112,
+      "duration_ms": 3600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 2,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        },
+        {
+          "type": 0,
+          "amount": 100000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 300276,
+          "num": 1,
+          "name": "星系穿梭机·壹"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "穿梭机制造礼包 * 2",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131395,
+      "cooldown_id": 113,
+      "cooldown_group": 113,
+      "duration_ms": 3600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6499,
+          "name": "资质宝石Lv.2.英雄"
+        },
+        {
+          "type": 0,
+          "amount": 300000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 300276,
+          "num": 2,
+          "name": "星系穿梭机·壹"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "name": "穿梭机制造礼包 * 8",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131396,
+      "cooldown_id": 114,
+      "cooldown_group": 114,
+      "duration_ms": 3600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        },
+        {
+          "type": 0,
+          "amount": 1500000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 300276,
+          "num": 8,
+          "name": "星系穿梭机·壹"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "穿梭机制造礼包 * 20",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131397,
+      "cooldown_id": 115,
+      "cooldown_group": 115,
+      "duration_ms": 3600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6501,
+          "name": "资质宝石Lv.4.传说"
+        },
+        {
+          "type": 0,
+          "amount": 4500000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 300276,
+          "num": 20,
+          "name": "星系穿梭机·壹"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name": "穿梭机制造礼包 * 30",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131398,
+      "cooldown_id": 116,
+      "cooldown_group": 116,
+      "duration_ms": 3600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6502,
+          "name": "资质宝石Lv.5.光辉"
+        },
+        {
+          "type": 0,
+          "amount": 9000000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 300276,
+          "num": 30,
+          "name": "星系穿梭机·壹"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "改装经验提交（2000w）",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131463,
+      "cooldown_id": 120,
+      "cooldown_group": 120,
+      "duration_ms": 180000,
+      "materials": [
+        {
+          "type": 0,
+          "amount": 20000000,
+          "tid": 25,
+          "name": "改装经验"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 200009,
+          "num": 1,
+          "name": "改装经验提交（2000w）"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "name": "专精精粹提交（20w）",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131465,
+      "cooldown_id": 121,
+      "cooldown_group": 121,
+      "duration_ms": 180000,
+      "materials": [
+        {
+          "type": 0,
+          "amount": 200000,
+          "tid": 8,
+          "name": "专精点数"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 200011,
+          "num": 1,
+          "name": "专精点提交（20w）"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "黑曜石精粹提交（2w）",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131464,
+      "cooldown_id": 122,
+      "cooldown_group": 122,
+      "duration_ms": 180000,
+      "materials": [
+        {
+          "type": 0,
+          "amount": 20000,
+          "tid": 9,
+          "name": "黑曜石碎片"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 200010,
+          "num": 1,
+          "name": "黑曜石提交（2w）"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "乱斗精粹提交（3w）",
+      "unlock_description": "等级1解锁",
+      "pack_id": 131466,
+      "cooldown_id": 123,
+      "cooldown_group": 123,
+      "duration_ms": 180000,
+      "materials": [
+        {
+          "type": 0,
+          "amount": 30000,
+          "tid": 10,
+          "name": "乱斗点数"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 200012,
+          "num": 1,
+          "name": "乱斗点数提交（3w）"
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "name": "配方-lv.1 明镜宝石",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18967,
+      "cooldown_id": 16,
+      "cooldown_group": 16,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 0,
+          "amount": 10000000,
+          "tid": 5,
+          "name": "银币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7531,
+          "num": 1,
+          "name": "lv.1 明镜宝石"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "name": "配方-资质宝石Lv.4.传说",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18964,
+      "cooldown_id": 17,
+      "cooldown_group": 17,
+      "duration_ms": 28800000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 2,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 6501,
+          "num": 1,
+          "name": "资质宝石Lv.4.传说"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "name": "配方-Lv.3.璀璨宝石",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18966,
+      "cooldown_id": 18,
+      "cooldown_group": 18,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 10,
+          "tid": 7184,
+          "name": "Lv.1.辉光宝石"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7186,
+          "num": 1,
+          "name": "Lv.3.璀璨宝石"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "name": "配方-Lv.3.璀璨宝石",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18966,
+      "cooldown_id": 19,
+      "cooldown_group": 19,
+      "duration_ms": 21600000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 4,
+          "tid": 7185,
+          "name": "Lv.2.月光宝石"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 7186,
+          "num": 1,
+          "name": "Lv.3.璀璨宝石"
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "name": "配方-矿石lv1*100000",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18970,
+      "cooldown_id": 20,
+      "cooldown_group": 20,
+      "duration_ms": 86400000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 131000,
+          "num": 100000,
+          "name": "普通矿石Lv1"
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "name": "配方-矿石lv2*2500",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18971,
+      "cooldown_id": 21,
+      "cooldown_group": 21,
+      "duration_ms": 86400000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 131001,
+          "num": 2500,
+          "name": "稀有矿石Lv2"
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "name": "配方-枪神核心家园",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18972,
+      "cooldown_id": 108,
+      "cooldown_group": 108,
+      "duration_ms": 72000000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 3,
+          "tid": 6500,
+          "name": "资质宝石Lv.3.黄金"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22024,
+          "num": 1,
+          "name": "枪神核心-家园"
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "name": "配方-荣光内存I",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18973,
+      "cooldown_id": 109,
+      "cooldown_group": 109,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 15,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22200,
+          "num": 1,
+          "name": "荣光内存I"
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "name": "配方-荣光能量槽I",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18974,
+      "cooldown_id": 110,
+      "cooldown_group": 110,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 15,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22203,
+          "num": 1,
+          "name": "荣光能量槽I"
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "name": "配方-荣光能量板I",
+      "unlock_description": "等级3解锁",
+      "pack_id": 18975,
+      "cooldown_id": 111,
+      "cooldown_group": 111,
+      "duration_ms": 43200000,
+      "materials": [
+        {
+          "type": 3,
+          "amount": 1,
+          "tid": 5389,
+          "name": "荣光芯片"
+        },
+        {
+          "type": 3,
+          "amount": 15,
+          "tid": 6498,
+          "name": "资质宝石Lv.1.金币"
+        }
+      ],
+      "rewards": [
+        {
+          "merge": true,
+          "type": 3,
+          "tid": 22206,
+          "num": 1,
+          "name": "荣光能量板I"
+        }
+      ]
+    }
+  ]
+}

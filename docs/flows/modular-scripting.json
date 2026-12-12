@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "模块化脚本：从制作到执行",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "执行逻辑"
+        },
+        "security": {
+          "label": "检测与控制"
+        },
+        "database": {
+          "label": "模块与日志"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "author",
+      "label": "制作与封装"
+    },
+    {
+      "id": "compose",
+      "label": "编排与运行"
+    },
+    {
+      "id": "observe",
+      "label": "检测与控制"
+    },
+    {
+      "id": "report",
+      "label": "日志与改进"
+    }
+  ],
+  "mainPath": [
+    "source",
+    "recognize",
+    "module",
+    "workflow",
+    "execute",
+    "guard",
+    "control",
+    "log"
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "lane": "author",
+      "col": 0,
+      "type": "frontend",
+      "label": "制作脚本",
+      "sublabel": "录制 / 动作表 / Python",
+      "width": 148
+    },
+    {
+      "id": "recognize",
+      "lane": "author",
+      "col": 1,
+      "type": "backend",
+      "label": "加入识别判断",
+      "sublabel": "图片 / 文字 / 数字",
+      "width": 148
+    },
+    {
+      "id": "module",
+      "lane": "author",
+      "col": 2,
+      "type": "database",
+      "label": "封装复用模块",
+      "sublabel": "条件 + 处理动作",
+      "width": 148
+    },
+    {
+      "id": "workflow",
+      "lane": "compose",
+      "col": 3,
+      "type": "frontend",
+      "label": "编排工作流",
+      "sublabel": "串联脚本、模块与次数",
+      "width": 148
+    },
+    {
+      "id": "execute",
+      "lane": "compose",
+      "col": 4,
+      "type": "backend",
+      "label": "执行自动化任务",
+      "sublabel": "共用执行服务",
+      "width": 148
+    },
+    {
+      "id": "guard",
+      "lane": "compose",
+      "col": 5,
+      "type": "security",
+      "label": "运行中检测",
+      "sublabel": "全局模块 / 超时分支",
+      "width": 148
+    },
+    {
+      "id": "control",
+      "lane": "observe",
+      "col": 5,
+      "type": "frontend",
+      "label": "暂停或停止",
+      "sublabel": "统一执行控制与输入释放",
+      "width": 148
+    },
+    {
+      "id": "log",
+      "lane": "report",
+      "col": 5,
+      "type": "database",
+      "label": "查看日志并调试",
+      "sublabel": "定位步骤，再修改任务",
+      "width": 148
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "recognize",
+      "role": "main"
+    },
+    {
+      "from": "recognize",
+      "to": "module",
+      "role": "main"
+    },
+    {
+      "from": "module",
+      "to": "workflow",
+      "role": "main",
+      "label": "组合任务"
+    },
+    {
+      "from": "workflow",
+      "to": "execute",
+      "role": "main"
+    },
+    {
+      "from": "execute",
+      "to": "guard",
+      "role": "main"
+    },
+    {
+      "from": "guard",
+      "to": "control",
+      "role": "main",
+      "label": "执行控制"
+    },
+    {
+      "from": "control",
+      "to": "log",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "按需选择制作入口",
+      "items": [
+        "录制、动作表和 Python 是可选入口，不要求全部使用。",
+        "模块封装识别条件与动作；工作流组织执行顺序和次数。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "做出可重复使用的任务",
+      "items": [
+        "图片识别与离线 OCR 可驱动判断分支。",
+        "此图描述产品能力，不代表本轮完成了实机执行验证。"
+      ]
+    }
+  ]
+}
