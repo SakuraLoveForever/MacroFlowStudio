@@ -54,6 +54,16 @@ class WeaponSlotCooldown:
 
 
 @dataclass(frozen=True, slots=True)
+class WeaponSkillCooldown:
+    """A skill whose source explicitly identifies its equipped weapon and key."""
+
+    slot: int
+    weapon_id: int
+    key: str
+    cooldown: SkillCooldown
+
+
+@dataclass(frozen=True, slots=True)
 class WeaponCooldownSnapshot:
     """Consistent frame of player weapon slots and active skill cooldowns."""
 
@@ -64,6 +74,7 @@ class WeaponCooldownSnapshot:
     total_mp: int | None = None
     skills: tuple[SkillCooldown, ...] = ()
     weapon_slots: dict[int, WeaponSlotCooldown] | None = None
+    weapon_skills: tuple[WeaponSkillCooldown, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,57 +105,35 @@ def parse_boost_steps(keys: str, *, return_weapon: str = '1') -> tuple[BoostStep
     return tuple(steps)
 
 
-def slot_skill_ready(
+def slot_skill_cooldown(
     snapshot: WeaponCooldownSnapshot | None,
     slot: int | None,
     *,
+    key: str = 'e',
     skill_type: int | None = None,
-) -> bool | None:
-    """Return True/False when real telemetry covers the slot/skill, or None if unknown."""
-    if snapshot is None:
+) -> SkillCooldown | None:
+    """Read one uniquely bound skill, never infer a key from charge or global CDs."""
+    if snapshot is None or slot is None or not snapshot.weapon_slots:
         return None
-    skills = snapshot.skills or ()
-    if skill_type is not None:
-        matched = [item for item in skills if item.skill_type == skill_type]
-        if matched:
-            return all(item.ready for item in matched)
-    if slot is not None and snapshot.weapon_slots and slot in snapshot.weapon_slots:
-        charge = snapshot.weapon_slots[slot].charge_ready
-        if charge is not None:
-            return charge
-    if slot is not None:
-        slot_skills = [item for item in skills if item.skill_type == slot or (item.kind == 6 and item.skill_type == slot)]
-        if slot_skills:
-            return all(item.ready for item in slot_skills)
-    # PvE global weapon skills (SkillInfoData kind 10/11 or TD types 106/107)
-    weapon_skills = [
-        item for item in skills
-        if item.kind in (10, 11) or item.skill_type in (106, 107)
-    ]
-    if weapon_skills:
-        if len(weapon_skills) == 1:
-            return weapon_skills[0].ready
-        return all(item.ready for item in weapon_skills)
-    return None
+    weapon = snapshot.weapon_slots.get(slot)
+    if weapon is None or weapon.slot != slot or weapon.weapon_id <= 0:
+        return None
+    matches = [item.cooldown for item in snapshot.weapon_skills
+               if (item.slot, item.weapon_id, item.key) == (slot, weapon.weapon_id, key)]
+    if len(matches) != 1:
+        return None
+    result = matches[0]
+    return result if skill_type is None or result.skill_type == skill_type else None
 
 
-def _skill_on_cooldown(snapshot: WeaponCooldownSnapshot | None, steps: tuple[BoostStep, ...]) -> bool:
-    if snapshot is None:
-        return False
-    for step in steps:
-        if step.skill_type is not None:
-            if any(s.skill_type == step.skill_type and (s.current_cd_ms > 0 or s.silent) for s in snapshot.skills):
-                return True
-    slots = {step.weapon_slot for step in steps if step.weapon_slot is not None and step.key not in '123456'}
-    if slots and snapshot.weapon_slots:
-        for slot in slots:
-            entry = snapshot.weapon_slots.get(slot)
-            if entry is not None and entry.charge_ready is False:
-                return True
-    return any(
-        (s.kind in (10, 11) or s.skill_type in (106, 107)) and s.current_cd_ms > 0
-        for s in snapshot.skills
-    )
+def slot_skill_remaining_ms(snapshot, slot, *, key='e', skill_type=None) -> int | None:
+    skill = slot_skill_cooldown(snapshot, slot, key=key, skill_type=skill_type)
+    return max(0, skill.current_cd_ms) if skill is not None else None
+
+
+def slot_skill_ready(snapshot, slot, *, key='e', skill_type=None) -> bool | None:
+    skill = slot_skill_cooldown(snapshot, slot, key=key, skill_type=skill_type)
+    return skill.ready if skill is not None else None
 
 
 class CooldownBoostScheduler:
@@ -177,9 +166,9 @@ class CooldownBoostScheduler:
         self.steps = parse_boost_steps(self.keys, return_weapon=return_weapon)
         self.last_snapshot: WeaponCooldownSnapshot | None = None
         self._last_poll_at = -float('inf')
-        self._has_telemetry = False
-        self._cycle_completed_at: float | None = None
-        self._observed_cooldown_since_fire = False
+        self._completed: dict[tuple, float] = {}
+        self._observed_cooldown: set[tuple] = set()
+        self._selected: set[tuple] = set()
 
     @property
     def enabled(self) -> bool:
@@ -194,54 +183,68 @@ class CooldownBoostScheduler:
         try:
             snapshot = self._read_cooldowns()
         except Exception:
-            return self.last_snapshot
-        if isinstance(snapshot, WeaponCooldownSnapshot):
-            self.last_snapshot = snapshot
-            self._has_telemetry = True
-            if self._cycle_completed_at is not None and _skill_on_cooldown(snapshot, self.steps):
-                self._observed_cooldown_since_fire = True
+            snapshot = None
+        self.last_snapshot = snapshot if isinstance(snapshot, WeaponCooldownSnapshot) else None
+        if self.last_snapshot is not None:
+            for step in self.steps:
+                skill = slot_skill_cooldown(snapshot, step.weapon_slot, key=step.key, skill_type=step.skill_type)
+                if skill is not None and skill.current_cd_ms > 0:
+                    identity = self._identity(snapshot, step, skill)
+                    if identity in self._completed:
+                        self._observed_cooldown.add(identity)
         return self.last_snapshot
+
+    @staticmethod
+    def _identity(snapshot, step, skill):
+        return (snapshot.map_id, step.weapon_slot, snapshot.weapon_slots[step.weapon_slot].weapon_id,
+                step.key, skill.skill_id)
 
     def ready_steps(self, now: float, *, fallback_ready_at: float) -> tuple[BoostStep, ...]:
         """Return steps to execute now, or () if still waiting."""
         if not self.steps:
             return ()
+        if not self.cooldown_driven or all(step.key in '123456' for step in self.steps):
+            return self.steps if now >= fallback_ready_at else ()
         snapshot = self._poll_snapshot(now)
-        skill_steps = tuple(step for step in self.steps if step.key not in '123456')
-        if snapshot is not None and skill_steps:
-            tracked_statuses = [
-                (step, slot_skill_ready(snapshot, step.weapon_slot, skill_type=step.skill_type))
-                for step in skill_steps
-            ]
-            known = [(step, status) for step, status in tracked_statuses if status is not None]
-            if known:
-                if self._cycle_completed_at is not None:
-                    elapsed = now - self._cycle_completed_at
-                    if not self._observed_cooldown_since_fire and elapsed < self.min_retrigger_seconds:
-                        return ()
-                ready_slots = {step.weapon_slot for step, status in known if status is True}
-                unknown_slots = {step.weapon_slot for step, status in tracked_statuses if status is None}
-                if not ready_slots and not unknown_slots:
-                    return ()
-                if not ready_slots and unknown_slots and now < fallback_ready_at:
-                    return ()
-                allowed_slots = ready_slots | (unknown_slots if now >= fallback_ready_at else set())
-                selected = tuple(
-                    step for step in self.steps[:-1]
-                    if step.weapon_slot is None or step.weapon_slot in allowed_slots
-                )
-                if not selected:
-                    return ()
-                # Ensure the trailing return_weapon step stays attached when returning to primary.
-                if self.return_weapon and selected[-1].key != self.return_weapon:
-                    return (*selected, self.steps[-1])
-                return selected
-        if now >= fallback_ready_at:
-            return self.steps
-        return ()
+        self._selected = set()
+        if snapshot is None:
+            return self.steps if now >= fallback_ready_at else ()
+        selected = []
+        switch = None
+        switch_pending = False
+        for step in self.steps:
+            if step.key in '123456':
+                switch = step
+                switch_pending = True
+                continue
+            skill = slot_skill_cooldown(snapshot, step.weapon_slot, key=step.key, skill_type=step.skill_type)
+            if skill is None and now < fallback_ready_at:
+                continue
+            if skill is not None and not skill.ready:
+                continue
+            # Charge can veto a release; a full charge alone does not identify its skill.
+            weapon = (snapshot.weapon_slots or {}).get(step.weapon_slot)
+            if weapon is not None and weapon.charge_ready is False:
+                continue
+            identity = self._identity(snapshot, step, skill) if skill is not None else None
+            if identity is not None:
+                completed = self._completed.get(identity)
+                if (completed is not None and identity not in self._observed_cooldown
+                        and now - completed < self.min_retrigger_seconds):
+                    continue
+            if switch_pending and switch is not None:
+                selected.append(switch)
+                switch_pending = False
+            selected.append(step)
+            if identity is not None:
+                self._selected.add(identity)
+        if selected and self.return_weapon and selected[-1].key != self.return_weapon:
+            selected.append(self.steps[-1])
+        return tuple(selected)
 
     def on_cycle_complete(self, now: float) -> float:
         """Record completion and return the fallback ready-at timestamp."""
-        self._cycle_completed_at = now
-        self._observed_cooldown_since_fire = False
+        for identity in self._selected:
+            self._completed[identity] = now
+            self._observed_cooldown.discard(identity)
         return now + self.fallback_cooldown_seconds

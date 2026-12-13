@@ -10,6 +10,73 @@ from macroflow.execution.zeustool_native_runner import NativeAutorouteRuntime, N
 
 
 class NativeBoostTapTests(TestCase):
+    def test_observe_consumed_boost_without_switching_or_inventing_a_binding(self):
+        from macroflow.execution.ssjj_boost_scheduler import SkillCooldown, WeaponCooldownSnapshot, WeaponSlotCooldown
+        driver = NativeBattleDriver(Mock(), {'map_ids': [100001]})
+        driver.session = SimpleNamespace(map_id=100001)
+        driver.channel = Mock()
+        driver.runtime = NativeAutorouteRuntime(driver, map_ids=[100001])
+        driver.configure_boost('3e', 50, 20, cooldown_driven=False)
+        driver.channel.queue_key.side_effect = [1, 2, 3]
+        driver.channel.queued_key_status.return_value = 'applied'
+
+        def snap(tick, remaining):
+            return WeaponCooldownSnapshot(100001, tick, current_slot=3,
+                weapon_slots={3: WeaponSlotCooldown(3, 333)},
+                skills=(SkillCooldown(106, 11, 91, 12000, remaining),))
+
+        driver._read_weapon_cooldowns = Mock(side_effect=[snap(10, 0), snap(20, 11900)])
+        for now in (0, .1, .16, .2, .26, .3):
+            driver.tick_boost(now)
+        self.assertEqual(driver.channel.queue_key.call_args_list, [call(51), call(69), call(49)])
+        self.assertEqual(driver.boost_cycles, 1)
+        self.assertEqual(driver._read_weapon_cooldowns.call_count, 2)
+        messages = [c.args[0] for c in driver.player._log_event.call_args_list]
+        self.assertTrue(any('3槽' in m and '333' in m and 'E' in m and '候选' in m and '11900' in m for m in messages))
+        self.assertIsNone(driver.boost_scheduler.last_snapshot)
+
+    def test_report_each_equipped_slot_without_sharing_global_cooldowns(self):
+        from macroflow.execution.ssjj_boost_scheduler import (
+            SkillCooldown, WeaponCooldownSnapshot, WeaponSlotCooldown, WeaponSkillCooldown)
+        driver = NativeBattleDriver(Mock(), {'map_ids': [100001]})
+        driver.session = SimpleNamespace(map_id=100001)
+        slots = {n: WeaponSlotCooldown(n, 100+n) for n in range(1, 7)}
+        bindings = tuple(WeaponSkillCooldown(n, 100+n, 'e', SkillCooldown(106, 11, n, 12000, 900*n))
+                         for n in slots)
+        for n in slots:
+            driver._read_weapon_cooldowns = Mock(side_effect=[
+                WeaponCooldownSnapshot(100001, tick, current_slot=n, weapon_slots=slots, weapon_skills=bindings)
+                for tick in (10, 20)])
+            driver._observe_boost_key(ord('E'))
+            driver._observe_boost_key(ord('1'))
+            driver.player._log_event.assert_called_with(f'技能冷却：{n}槽 装备{100+n} E 剩余 {900*n} ms')
+
+    def test_cooldown_probe_rejects_stale_conflicting_or_unrelated_samples(self):
+        from dataclasses import replace
+        from macroflow.execution.ssjj_boost_scheduler import SkillCooldown, WeaponCooldownSnapshot, WeaponSlotCooldown
+        skill = SkillCooldown(106, 11, 91, 12000, 0)
+        cooling = replace(skill, current_cd_ms=5000)
+        before = WeaponCooldownSnapshot(100001, 10, current_slot=2,
+            weapon_slots={2: WeaponSlotCooldown(2, 222)}, skills=(skill,))
+        after = replace(before, client_time=11, skills=(cooling,))
+        for label, frame in (
+            ('read failed', None), ('expired', after), ('same tick', replace(after, client_time=10)),
+            ('new map', replace(after, map_id=100002)), ('other slot', replace(after, current_slot=1)),
+            ('other equipment', replace(after, weapon_slots={2: WeaponSlotCooldown(2, 223)})),
+            ('duplicate', replace(after, skills=(cooling, cooling))),
+            ('unchanged', replace(before, client_time=11)),
+        ):
+            with self.subTest(label=label):
+                driver = NativeBattleDriver(Mock(), {'map_ids': [100001]})
+                driver.session = SimpleNamespace(map_id=100001)
+                driver._read_weapon_cooldowns = Mock(side_effect=[before, frame])
+                driver._observe_boost_key(ord('V'))
+                if label == 'expired':
+                    driver.boost_pending = 1
+                driver._observe_boost_key(ord('1'))
+                driver.player._log_event.assert_not_called()
+                self.assertIsNone(driver._boost_probe)
+
     def test_shared_cancel_retries_only_unconsumed_key_and_does_not_complete_cycle(self):
         driver = NativeBattleDriver(Mock(), {'map_ids': [100001]})
         driver.session = SimpleNamespace(map_id=100001)

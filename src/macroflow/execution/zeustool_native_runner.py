@@ -486,6 +486,7 @@ class NativeBattleDriver:
         self.boost_scheduler = None
         self.boost_cycles = 0
         self.boost_pending = None
+        self._boost_probe = None
         self._boost_receipt_error = None
         self.boost_loop_seconds = 0
         self._door_recognizer = None
@@ -642,6 +643,7 @@ class NativeBattleDriver:
         actions = boost_actions(keys + '1' if ''.join(keys.split()) else '', key_interval_ms)
         if type(loop_interval_seconds) is not int or loop_interval_seconds < 0:
             raise ValueError('整套加成循环间隔须为不小于0的整数秒')
+        self._boost_probe = None
         self.boost_loop_seconds = loop_interval_seconds
         if self.boost is not None:
             self.boost.cancel_actions()
@@ -716,8 +718,55 @@ class NativeBattleDriver:
                 self.boost._ready_at[0] = now + self.boost_loop_seconds
         combat.actions_blocked = active
 
+    def _observe_boost_key(self, key):
+        """Pair two existing combo boundaries. Candidate evidence never authorizes a key."""
+        from .ssjj_boost_scheduler import WeaponCooldownSnapshot, slot_skill_remaining_ms
+        previous, self._boost_probe = self._boost_probe, None
+        if self.boost_pending is not None:  # expired/cancelled attempt, not an applied press
+            previous = None
+        letter = chr(key).lower() if isinstance(key, int) and 65 <= key <= 90 else None
+        if previous is None and not letter:
+            return
+        frame = self._read_weapon_cooldowns()
+        if not isinstance(frame, WeaponCooldownSnapshot) or frame.map_id != self.session.map_id:
+            return
+        slot = frame.current_slot
+        weapon = (frame.weapon_slots or {}).get(slot)
+        if weapon is None or weapon.slot != slot or weapon.weapon_id <= 0:
+            return
+        if letter:
+            self._boost_probe = (letter, frame)
+        if previous is None:
+            return
+        name, before = previous
+        if (before.map_id != frame.map_id or before.current_slot != slot
+                or before.weapon_slots[slot].weapon_id != weapon.weapon_id
+                or frame.client_time <= before.client_time):
+            return
+        label = f'技能冷却：{slot}槽 装备{weapon.weapon_id} {name.upper()}'
+        remaining = slot_skill_remaining_ms(frame, slot, key=name)
+        if remaining is not None:
+            self.player._log_event(f'{label} 剩余 {remaining} ms')
+            return
+        # Global skills include character effects. Record a unique edge for diagnosis only.
+        def indexed(sample):
+            result = {}
+            for skill in sample.skills:
+                identity = skill.kind, skill.skill_type, skill.skill_id
+                result[identity] = skill if identity not in result else None
+            return result
+
+        old = indexed(before)
+        changes = [(identity, skill.current_cd_ms) for identity, skill in indexed(frame).items()
+                   if skill and old.get(identity) and old[identity].current_cd_ms == 0
+                   and skill.current_cd_ms > 0]
+        if len(changes) == 1:
+            identity, remaining = changes[0]
+            self.player._log_event(f'{label} 候选 {identity} 剩余 {remaining} ms（未确认归属）')
+
     def send_boost_action(self, key, down):
         if down:
+            self._observe_boost_key(key)
             self.boost_pending = 0
             try:
                 self.boost_pending = self.channel.queue_key(key)
