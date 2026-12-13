@@ -65,6 +65,53 @@ class NativeLobbyEntryRecoveryTests(TestCase):
         runtime.assert_not_called()
         self.assertTrue(any('建房请求已尝试' in c.args[0] for c in player._log_event.call_args_list))
 
+    def test_proven_unsent_adventure_rechecks_then_creates_once(self):
+        from macroflow.execution.adventure_bridge import NativeSendNotSent
+        player, room, receipt, create, bind, runtime = self.fixture([[], []])
+        def attempt(*args):
+            if create.call_count == 1:
+                raise NativeSendNotSent('not posted')
+            self.assertEqual(player.stop_event.wait.call_count, 1)
+            bind.assert_not_called()
+            player._created_challenge_battle = receipt
+        create.side_effect = attempt
+        self.assertEqual(runner.run_native_autoroute('fixture', player, room=room), 'finished')
+        self.assertEqual(create.call_count, 2)
+        bind.assert_called_once()
+
+    def test_proven_unsent_adventure_wait_can_be_stopped(self):
+        from macroflow.execution.adventure_bridge import NativeSendNotSent
+        player, room, _, create, bind, runtime = self.fixture([[]])
+        create.side_effect = NativeSendNotSent('not posted')
+        player.stop_event.wait.return_value = True
+        with self.assertRaises(PlaybackStopped):
+            runner.run_native_autoroute('fixture', player, room=room)
+        create.assert_called_once()
+        bind.assert_not_called()
+        runtime.assert_not_called()
+
+    def test_proven_unsent_rechecks_new_unowned_battle_before_retry(self):
+        from macroflow.execution.adventure_bridge import NativeSendNotSent
+        player, room, _, create, bind, runtime = self.fixture([[], [211]])
+        create.side_effect = NativeSendNotSent('not posted')
+        player.stop_event.wait.side_effect = [False, True]
+        with self.assertRaises(PlaybackStopped):
+            runner.run_native_autoroute('fixture', player, room=room)
+        create.assert_called_once()
+        bind.assert_not_called()
+        runtime.assert_not_called()
+        self.assertTrue(any('未确认的战斗端' in c.args[0] for c in player._log_event.call_args_list))
+
+    def test_untyped_interruption_never_retries_create(self):
+        player, room, _, create, bind, runtime = self.fixture([[]])
+        create.side_effect = InterruptedError('interrupted without delivery evidence')
+        player.stop_event.wait.side_effect = [False, True]
+        with self.assertRaises(PlaybackStopped):
+            runner.run_native_autoroute('fixture', player, room=room)
+        create.assert_called_once()
+        bind.assert_not_called()
+        runtime.assert_not_called()
+
     def test_create_return_without_receipt_does_not_start_runtime(self):
         player, room, _, create, bind, runtime = self.fixture([[]])
         create.side_effect = None

@@ -753,6 +753,7 @@ def create_and_enter_adventure(*, difficulty_id, scene_id, password='132', stopp
     if entry.map_id != scene_id:
         raise ValueError('冒险难度与地图未在目录中唯一匹配')
     bridge = None
+    creation_not_sent = False
     stage = '连接大厅'
     try:
         pid = lobby_pid()
@@ -781,9 +782,14 @@ def create_and_enter_adventure(*, difficulty_id, scene_id, password='132', stopp
             _require_no_battle(pid)
             stage = '创建并加入房间'
             started_at = time()
-            receipt = client.bridge.create_adventure_room(
-                difficulty_id, password, stopped, multiple_id=multiple_id, camp=camp,
-                expected_context=client.mutation_context())
+            try:
+                receipt = client.bridge.create_adventure_room(
+                    difficulty_id, password, stopped, multiple_id=multiple_id, camp=camp,
+                    expected_context=client.mutation_context())
+            except NativeSendNotSent:
+                # Team preparation may have succeeded, but the room was not posted.
+                creation_not_sent = True
+                raise
             if (receipt.difficulty_id, receipt.multiple_id) != (difficulty_id, multiple_id):
                 raise RuntimeError('建房回执中的冒险难度与请求不一致')
             if camp is not None and receipt.camp != camp:
@@ -801,6 +807,11 @@ def create_and_enter_adventure(*, difficulty_id, scene_id, password='132', stopp
             stage = '分离大厅连接'
         _check_stop(stopped)
         return process
+    except NativeSendNotSent as error:
+        if creation_not_sent:
+            raise NativeSendNotSent(_redacted_error(error, password)) from None
+        # A later send can fail after the room already exists; never re-create it.
+        raise InterruptedError(_redacted_error(error, password)) from None
     except InterruptedError as error:
         raise InterruptedError(_redacted_error(error, password)) from None
     except COMMAND_ERRORS as error:

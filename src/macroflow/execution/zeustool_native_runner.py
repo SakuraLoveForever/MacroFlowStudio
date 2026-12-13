@@ -1383,7 +1383,13 @@ def run_native_autoroute(path, player, *, source_globals=None, room=None):
                     # Consume only an actual attempt, before sending: an ambiguous
                     # failure must not blindly create a second room on retry.
                     entry_pending = False
-                    run_challenge_action(player, {**expected_room, 'type': CREATE_AND_JOIN_ROOM})
+                    from .adventure_bridge import NativeSendNotSent
+                    try:
+                        run_challenge_action(player, {**expected_room, 'type': CREATE_AND_JOIN_ROOM})
+                    except NativeSendNotSent:
+                        if expected_room['channel'] == 'adventure':
+                            entry_pending = True
+                        raise
                 else:
                     if (expected_room['channel'] == 'adventure'
                             and player._created_challenge_battle is None):

@@ -1273,6 +1273,35 @@ class RoomCLITests(TestCase):
             cli._wait_for_new_battle(73, '90003', 100, self.stop, scene_id=36, race_type=3)
         self.assertEqual(initialized.call_args_list, [call(process, '90003')] * 2)
 
+    def test_adventure_unsent_type_survives_only_before_room_receipt_and_is_redacted(self):
+        receipt = SimpleNamespace(room_id='917', difficulty_id=3056, password_protected=True,
+                                  multiple_id=1, camp=None)
+        for stage in ('create', 'battle', 'detach', 'ambiguous'):
+            with self.subTest(stage=stage):
+                self.bridge.create_adventure_room.reset_mock(side_effect=True)
+                self.bridge.create_adventure_room.return_value = receipt
+                error = NativeSendNotSent('unsent sample')
+                if stage == 'create':
+                    self.bridge.create_adventure_room.side_effect = error
+                elif stage == 'ambiguous':
+                    self.bridge.create_adventure_room.side_effect = TimeoutError('no receipt sample')
+                with (patch.object(cli, 'lobby_pid', return_value=73),
+                      patch.object(cli, '_connect', return_value=(self.client, 73)),
+                      patch.object(cli, '_confirm_adventure_channel'),
+                      patch.object(cli, '_require_no_battle'),
+                      patch.object(cli, 'desktop_key_down', return_value=False),
+                      patch.object(cli, '_confirm_battle_entry', side_effect=error if stage == 'battle' else None),
+                      patch.object(cli, '_close_client', side_effect=error if stage == 'detach' else None)):
+                    with self.assertRaises(Exception) as raised:
+                        cli.create_and_enter_adventure(difficulty_id=3056, scene_id=100028,
+                            password='sample', stopped=self.stop, report=Mock())
+                self.assertNotIn('sample', str(raised.exception))
+                if stage == 'create':
+                    self.assertIsInstance(raised.exception, NativeSendNotSent)
+                else:
+                    self.assertNotIsInstance(raised.exception, NativeSendNotSent)
+                self.bridge.create_adventure_room.assert_called_once()
+
     def test_adventure_room_uses_authenticated_channel_without_lobby_ui(self):
         receipt = SimpleNamespace(room_id='917', difficulty_id=3056, password_protected=True, multiple_id=1, camp=None)
         self.bridge.create_adventure_room.return_value = receipt
