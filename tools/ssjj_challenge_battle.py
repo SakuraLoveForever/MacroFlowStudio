@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 from macroflow.execution.adventure_desktop import VK_F12, desktop_key_down
 from macroflow.execution.memory_plugin import import_plugin
-from macroflow.execution.motion_geometry import AIM_RESPONSE_SECONDS, TargetLock
+from macroflow.execution.motion_geometry import AIM_PARTIAL_WAIT_SECONDS, AIM_RESPONSE_SECONDS, TargetLock
 from macroflow.execution.player.control import PlaybackStopped
 from macroflow.execution.navigation_minimap import (
     navigation_overlay, navigation_scope, pause_navigation, update_suspended_pose,
@@ -322,10 +322,28 @@ def bind_route_combat(reader, context, map_id, *, player=None, deadline=math.inf
     return session
 
 
+def _travel_fire(inputs, observation, radius, target_point):
+    """Navigation owns movement and view; never wait for a turn or a clear room."""
+    combat = vars(inputs.battle).get('native_combat')
+    if observation is not None and (combat is None or combat.auto_fire):
+        until = observation.sampled_at + AIM_LEASE
+        if monotonic() < until:
+            _, camera, angles, _, enemies, actor = observation.frame
+            for enemy in enemies:
+                if getattr(enemy, 'dead', False) or not navigation_enemy_near(actor, enemy, radius, include_boss=True):
+                    continue
+                point = navigation_aim_point(enemy, 'body' if target_point == 'center' else target_point)
+                if point and math.dist(camera, point) > 1 and max(map(abs, aim_error(camera, angles, point))) <= AIM_TOLERANCE:
+                    inputs.hold_fire(fresh_until=until)
+                    return
+    inputs.release_fire('赶路时没有对准有效目标')
+
+
 @navigation_scope()
 def follow_combat_route(context, route, *, session, on_progress=None, checkpoint=None,
                         can_fight=None, engage_distance=NAVIGATION_ENGAGE_DISTANCE,
-                        aim_distance=NAVIGATION_AIM_DISTANCE, target_point='feet', follow=None, **options):
+                        aim_distance=NAVIGATION_AIM_DISTANCE, target_point='feet', follow=None,
+                        moving_combat=False, **options):
     """Resume the same unfinished path after combat, with its authored indices intact."""
     from macroflow.execution.ssjj_navigation import follow_route
     if follow is None:
@@ -335,9 +353,11 @@ def follow_combat_route(context, route, *, session, on_progress=None, checkpoint
     overlay.plan(route, hwnd if type(hwnd) is int else None)
 
     index = options.pop('start_index', 0)
+    travel_inputs = None
+    travel_tick = None
 
     def progress(sample, next_index):
-        nonlocal index
+        nonlocal index, travel_tick
         if on_progress is not None:
             sample, next_index = on_progress(sample, next_index)
         index = min(next_index, len(route.points) - 1)
@@ -345,8 +365,16 @@ def follow_combat_route(context, route, *, session, on_progress=None, checkpoint
             checkpoint()
         if engage_distance is not None and (can_fight is None or can_fight(sample, next_index)):
             observation = session.nearby_frame(sample.position, engage_distance, target_point)
-            if observation is not None:
+            if not moving_combat and observation is not None:
                 raise _NearbyCombat(observation)
+            if travel_inputs is not None:
+                if observation is None or observation.frame[0] != travel_tick:
+                    if observation is not None:
+                        travel_tick = observation.frame[0]
+                    radius = engage_distance if aim_distance is None else min(engage_distance, aim_distance)
+                    _travel_fire(travel_inputs, observation, radius, target_point)
+        elif travel_inputs is not None:
+            travel_inputs.release_fire()
         return sample, next_index
 
     while True:
@@ -356,9 +384,17 @@ def follow_combat_route(context, route, *, session, on_progress=None, checkpoint
             session.input_guard()
             sample = session.player()
             overlay.track(sample, index, None)
-            progress(sample, index)
-            return follow(context, route, reader=session.reader, start_index=index,
-                                on_progress=progress, full_turns=True, overlay=overlay, **options)
+            if moving_combat and engage_distance is not None and _private_input(session) is not None:
+                travel_inputs = _AimInputs(session)
+            try:
+                progress(sample, index)
+                return follow(context, route, reader=session.reader, start_index=index,
+                              on_progress=progress, full_turns=True, overlay=overlay, **options)
+            finally:
+                if travel_inputs is not None:
+                    travel_inputs.close()
+                    if vars(session).get('native_aim_inputs') is travel_inputs:
+                        del session.native_aim_inputs
         except _NearbyCombat as encounter:
             context.release()
             frame = encounter.observation.frame
@@ -1810,8 +1846,15 @@ class _ChallengeAimFeedback:
             self.stable_angles = angles
             self.stable_since = now
         self.last_sample_at = now
+        # A settled vertical response can be corrected as soon as both axes
+        # arrived. Reuse the shared minimum feedback window; do not speed up a
+        # missing/late axis or a command that has shown no progress.
+        pitch_progress = (abs(requested[1]) > AIM_TOLERANCE and all(moved)
+                          and residual < self.initial_residual - AIM_PARTIAL_JITTER)
+        correction_at = (self.turn.expires - AIM_TURN_TIMEOUT + AIM_PARTIAL_WAIT_SECONDS
+                         if pitch_progress else self.turn.expires)
         if (target_id is not None and self.corrections < AIM_MAX_CORRECTIONS
-                and self.turn.expires <= now < self.turn.expires + AIM_PARTIAL_GRACE):
+                and correction_at <= now < self.turn.expires + AIM_PARTIAL_GRACE):
             if residual < self.initial_residual - AIM_PARTIAL_JITTER:
                 return 'correct' if now - self.stable_since >= AIM_PARTIAL_SETTLE else 'waiting'
             # Retry the complete remaining error after a correction received no feedback.

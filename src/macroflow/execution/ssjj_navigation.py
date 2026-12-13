@@ -704,10 +704,12 @@ def follow_route(ctx, route, *, reader=None, progress_timeout=3.0, final_yaw=Non
                  slow_walk_at_goal=False, planar_arrival=False, observe_foreground_stalls=False,
                  replan_on_displacement=False, check_rejoin=None, planar_arrival_algorithm='astar', overlay=None,
                  corridor_tolerance=NAVIGATION_CORRIDOR_TOLERANCE, plan_rejoin=None, align_initial_pitch=True,
-                 update_route=None):
+                 update_route=None, terminal_arrival_radius=None):
     """Track fresh state continuously, optionally carrying movement through corridor bends."""
     if not math.isfinite(progress_timeout) or progress_timeout <= 0:
         raise ValueError('进展超时必须大于零')
+    if terminal_arrival_radius is not None and not valid_navigation_distance(terminal_arrival_radius):
+        raise ValueError('末点到达范围必须大于零')
     if type(start_index) is not int or not 0 <= start_index < len(route.points):
         raise ValueError('无效的路线起始点索引')
     _validate_final_heading(final_yaw, final_pitch)
@@ -783,6 +785,9 @@ def follow_route(ctx, route, *, reader=None, progress_timeout=3.0, final_yaw=Non
         if not planar_arrival or point_index in stop_indices:
             return False
         target = route.points[point_index]
+        if terminal_arrival_radius is not None and point_index == len(route.points) - 1:
+            return (value.on_ground and abs(value.position[2] - target[2]) <= waypoint_height_tolerance
+                    and math.dist(value.position[:2], target[:2]) < terminal_arrival_radius)
         if projected_course and point_index < len(route.points) - 1 and point_index not in required_indices:
             return (value.on_ground and abs(value.position[2] - target[2]) <= waypoint_height_tolerance
                     and math.dist(value.position[:2], target[:2]) < _DIJKSTRA_WAYPOINT_RADIUS)
@@ -1368,8 +1373,9 @@ def follow_route(ctx, route, *, reader=None, progress_timeout=3.0, final_yaw=Non
                 break
             corner = not joining and (index in stop_indices or _corner(route.points, index))
             recover_corner = not joining and index == precision_corner
-            precise_stop = terminal or (strict_path and corner and (
-                not continuous_walk or index in stop_indices or recover_corner))
+            precise_stop = (not (terminal and terminal_arrival_radius is not None)
+                            and (terminal or (strict_path and corner and (
+                                not continuous_walk or index in stop_indices or recover_corner))))
             tolerance = terminal_tolerance if terminal else (20 if joining else 12 if strict_path else 25 if corner else 80)
             if local_bend:
                 tolerance = _LATERAL_TOLERANCE

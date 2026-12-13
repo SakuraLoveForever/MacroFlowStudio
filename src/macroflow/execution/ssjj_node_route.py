@@ -401,12 +401,13 @@ class NodeRoute:
             return 'walk' if door.mode == 'skip' else 'gate'
         return self.point_roles.get(node, {5: 'finish', 6: 'gate'}.get(self.point_flags.get(node), 'walk'))
 
-    def confirm_arrival(self, target, position):
+    def confirm_arrival(self, target, position, *, arrival_radius=None):
         """Record only the current successfully planned node after the driver verifies arrival."""
         matches = ([self.goal] if self.goal is not None and self.nodes[self.goal] == target else
                    [node for node, point in self.nodes.items() if point == target])
         if (target != self._planned_target or len(matches) != 1
-                or not navigation_arrived(position, target, algorithm=self.algorithm)
+                or not (navigation_arrived(position, target, algorithm=self.algorithm) if arrival_radius is None
+                        else dist(position[:2], target[:2]) < arrival_radius)
                 or abs(position[2] - target[2]) > _REJOIN_HEIGHT):
             raise ValueError('尚未确认到达本次规划的同层节点，未记录路网入口。')
         self.confirmed_entry = matches[0]

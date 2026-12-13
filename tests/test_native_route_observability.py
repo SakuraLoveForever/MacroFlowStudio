@@ -86,6 +86,47 @@ class NativeRouteObservabilityTests(TestCase):
             self.assertEqual(frame.engagements, ())
             self.assertEqual(frame.trail, ((POINTS[1],),))
 
+    def test_travel_keeps_steering_and_releases_only_combat_on_exit(self):
+        def frame(tick, point, sampled=1.):
+            enemy = SimpleNamespace(dead=False, boss=False, feet=point)
+            return battle.CombatObservation((tick, POINTS[0], (0., 0.), (1., 1.), [enemy], POINTS[0]), sampled)
+
+        for cancel in (False, True):
+            with self.subTest(cancel=cancel):
+                channel, context = Mock(), Mock()
+                session = SimpleNamespace(playback_player=None, native_single_owner=True, deadline=float('inf'),
+                    process_input=channel, reader=SimpleNamespace(), input_guard=Mock(),
+                    native_combat=SimpleNamespace(auto_fire=True, actions_blocked=False),
+                    player=lambda: pose(POINTS[0]), nearby_frame=Mock(side_effect=[
+                        frame(1, POINTS[1]), frame(1, POINTS[1]), frame(2, POINTS[2]),
+                        frame(3, POINTS[1], 0.), None,
+                        frame(4, POINTS[1])]))
+
+                def follow(ctx, route, *, on_progress, **kwargs):
+                    channel.combat.assert_called_once()
+                    on_progress(pose(POINTS[0]), 0)  # repeated frame must not renew input
+                    for i in range(1, 4):
+                        on_progress(pose(POINTS[i]), i)
+                    channel.combat.assert_called_once()
+                    channel.release_combat.assert_called_once()
+                    on_progress(pose(POINTS[3]), 3)
+                    if cancel:
+                        raise InterruptedError('cancel')
+                    return 'arrived'
+
+                with patch.object(battle, '_aim', side_effect=AssertionError('stationary combat')), \
+                        patch.object(battle, 'monotonic', return_value=1.01):
+                    def walk():
+                        return battle.follow_combat_route(context, navigation.Route(47, list(POINTS)),
+                            session=session, moving_combat=True, engage_distance=400, follow=follow)
+                    if cancel:
+                        self.assertRaises(InterruptedError, walk)
+                    else:
+                        self.assertEqual(walk(), 'arrived')
+                context.release.assert_not_called()
+                self.assertEqual((channel.combat.call_count, channel.release_combat.call_count), (2, 2))
+                self.assertFalse(hasattr(session, 'native_aim_inputs'))
+
     def test_encounter_logs_actual_stop_once_and_resumes_only_after_clear(self):
         player = Mock()
         observation = battle.CombatObservation((4, (20., 0., 20.), (0., 0.), (1., 1.),

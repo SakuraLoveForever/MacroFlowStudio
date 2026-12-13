@@ -2301,10 +2301,43 @@ class ChallengeBattleTests(unittest.TestCase):
                     result = challenge._aim(session)
 
                 self.assertEqual([(x, y) for x, y, _ in moves], [(-138, 26), (-28, 6)])
-                self.assertGreaterEqual(moves[1][2] - moves[0][2], max(
-                    challenge.AIM_TURN_TIMEOUT, response_delay + challenge.AIM_PARTIAL_SETTLE))
+                elapsed = moves[1][2] - moves[0][2]
+                self.assertGreaterEqual(elapsed, max(
+                    challenge.AIM_PARTIAL_WAIT_SECONDS, response_delay + challenge.AIM_PARTIAL_SETTLE))
+                if response_delay == 0:
+                    self.assertLess(elapsed, challenge.AIM_TURN_TIMEOUT)
                 self.assertEqual(result['turns_observed'], 1)
                 self.assertEqual(button.call_args_list, [call('left', True), call('left', False)])
+
+    def test_pitch_partial_feedback_requires_both_axes_and_a_settled_response(self):
+        feedback = challenge._ChallengeAimFeedback((20., 15.), (0., 0.), 0., 2)
+        self.assertEqual(feedback.update((10., 8.), .02, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 8.), .08, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 8.), .16, target_id=2), 'correct')
+
+        feedback = challenge._ChallengeAimFeedback((20., 15.), (0., 0.), 0., 2)
+        self.assertEqual(feedback.update((10., 0.), .02, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 0.), .30, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 8.), .32, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 8.), .34, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 8.), .39, target_id=2), 'correct')
+
+    def test_pitch_partial_feedback_does_not_speed_up_missing_or_unsettled_input(self):
+        for angles in ((0., 0.), (-1., -1.)):
+            with self.subTest(angles=angles):
+                feedback = challenge._ChallengeAimFeedback((20., 15.), (0., 0.), 0., 2)
+                self.assertEqual(feedback.update(angles, .02, target_id=2), 'waiting')
+                self.assertEqual(feedback.update(angles, .16, target_id=2), 'waiting')
+        feedback = challenge._ChallengeAimFeedback((20., 15.), (0., 0.), 0., 2)
+        for now, angles in ((.02, (8., 4.)), (.10, (10., 8.)), (.16, (12., 10.))):
+            self.assertEqual(feedback.update(angles, now, target_id=2), 'waiting')
+
+    def test_yaw_only_partial_feedback_keeps_existing_response_window(self):
+        feedback = challenge._ChallengeAimFeedback((20., 0.), (0., 0.), 0., 2)
+        self.assertEqual(feedback.update((10., 0.), .02, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 0.), .16, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 0.), .30, target_id=2), 'waiting')
+        self.assertEqual(feedback.update((10., 0.), .41, target_id=2), 'correct')
 
     def test_challenge_aim_reports_lost_correction_without_resending_unconfirmed_input(self):
         expected = (54.88, -4.22)

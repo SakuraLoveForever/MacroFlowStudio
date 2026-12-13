@@ -1,6 +1,5 @@
-"""Gate approaches must stop inside the existing door check after their coast."""
+"""Native red doors use the configured range without precision stopping."""
 from contextlib import nullcontext
-import math
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
@@ -8,184 +7,136 @@ from unittest.mock import Mock, patch
 from macroflow.execution import ssjj_navigation as navigation
 from macroflow.execution import zeustool_native_runner as native
 from macroflow.execution.ssjj_navigation_planner import GraphPath
+from tests import test_native_planar_arrival as planar
 from tests.test_ssjj_route_precision import InertialMovement
 from tools import ssjj_challenge_battle as battle
 
 
-class GateMovement(InertialMovement):
-    single_frame_turns = continuous_turns = True
-
-    def __init__(self):
-        super().__init__(frame_seconds=.10, coast_seconds=.243)
-        self._route_sensitivity = self._route_pitch_sensitivity = .2
-
-    def release(self):
-        self.move()
-
-
 class NativeGateStopTests(TestCase):
-    def driver(self):
-        motion = GateMovement()
-        driver = native.NativeBattleDriver(Mock(), {})
-        driver.session = SimpleNamespace(map_id=126002, map_room=(126002, 1),
-            reader=motion, player=motion.snapshot_stable, playback_player=None,
-            nearby_frame=Mock(return_value=None), input_guard=Mock(), active=Mock())
-        driver.runtime = SimpleNamespace(index=0, generation=1, result={}, enemy_distance=300)
-        driver._check = Mock(return_value=False)
+    def driver(self, pose=(0., 0., 0.)):
+        driver, motion = planar.NativePlanarArrivalTests().driver(pose)
+        driver.session.map_room = (100003, 1)
         driver._arm_gate = Mock()
         return driver, motion
 
-    def walk(self, driver, motion, path):
-        with patch.object(battle, '_route_input', return_value=nullcontext(motion)), \
-                patch.object(navigation.time, 'monotonic', side_effect=lambda: motion.now):
-            driver._walk_navigation_points(path, {}, None, 300, 'feet', 'astar')
-
-    def test_gate_span_stays_inside_door_radius_after_delayed_pose_and_coast(self):
-        driver, motion = self.driver()
-        path = GraphPath([(0., 0., 0.), (450., 0., 0.), (950., 0., 0.), (1400., 0., 0.)])
-        path.gate_segments = ((2, 3),)
-        visits = []
-        # Keep the real gate-position predicate and same-room break receipt.
-        driver._read_progress = Mock(return_value=SimpleNamespace(sequence=1, door_state='broken', state='broken', wave=None, mobs=0, bosses=0, hp_ratio=None, no_mob_elapsed=0))
-        driver._read_gate_enemies = Mock(return_value=SimpleNamespace(mobs=0, bosses=0))
-        driver.barrier = 0
-        original_gate = driver.gate
-        original_span = driver._walk_navigation_span
-
-        def gate(point, following, runtime, **options):
-            # The live client keeps coasting while the next actor read arrives.
-            motion.wait(ms=300)
-            visits.append(('gate', motion.snapshot_stable().position))
-            original_gate(point, following, runtime, **options)
-            motion.wait(ms=1500)
-            self.assertLess(math.dist(motion.position[:2], point.position[:2]), 50)
-            self.assertFalse(motion.forward or motion.backward)
-
-        def span(points, *args, **kwargs):
-            visits.append(('walk', tuple(points)))
-            return original_span(points, *args, **kwargs)
-
-        driver.gate = gate
-        driver._walk_navigation_span = span
-        self.walk(driver, motion, path)
-        self.assertEqual([kind for kind, _ in visits], ['walk', 'gate', 'walk'])
-        self.assertEqual(visits[0][1], tuple(path[:3]))
-        self.assertEqual(visits[2][1], tuple(path[2:]))
-        self.assertLess(math.dist(visits[1][1][:2], path[2][:2]), 50)
-        self.assertTrue(any(slow for _, _, slow, _ in motion.inputs))
-        # The authored intermediate point remains on the approach, not a new stop.
-        moving_at_midpoint = [(forward, slow) for pos, forward, slow, _ in motion.inputs
-                              if 380 < pos[0] < 470]
-        self.assertTrue(moving_at_midpoint)
-        self.assertTrue(all(forward and not slow for forward, slow in moving_at_midpoint))
-
-    def test_door_at_end_settles_even_without_an_outgoing_gate_span_yet(self):
-        driver, motion = self.driver()
-        # The log's last approach read was still moving at 1958.8 units/s.
-        # A live update can already lie inside the planar 50-unit radius.
-        pose = (940., 0., 0.)
-        motion.position, motion.speed = list(pose), 1958.8
-        motion.published = SimpleNamespace(map_id=126002, position=pose, yaw=0.,
-            pitch=0., client_time=1, dead=False, on_ground=True)
-        path = GraphPath([pose, (950., 0., 0.)])
-        path.gate_segments, path.door_at_end = (), True
-        self.walk(driver, motion, path)
-        motion.wait(ms=1500)
-        self.assertLess(math.dist(motion.position[:2], path[-1][:2]), 50)
-        self.assertFalse(motion.forward or motion.backward)
-        self.assertTrue(any(slow for _, _, slow, _ in motion.inputs))
-
-    def test_gate_segment_already_in_radius_must_wait_for_momentum_before_gate(self):
-        driver, motion = self.driver()
-        pose = (940., 0., 0.)
-        motion.position, motion.speed = list(pose), 1958.8
-        motion.published = SimpleNamespace(map_id=126002, position=pose, yaw=0.,
-            pitch=0., client_time=1, dead=False, on_ground=True)
-        path = GraphPath([pose, (950., 0., 0.), (1400., 0., 0.)])
-        path.gate_segments = ((1, 2),)
-        driver._read_progress = Mock(return_value=SimpleNamespace(sequence=1, door_state='broken', state='broken', wave=None, mobs=0, bosses=0, hp_ratio=None, no_mob_elapsed=0))
-        driver._read_gate_enemies = Mock(return_value=SimpleNamespace(mobs=0, bosses=0))
-        driver.barrier = 0
-        original_gate = driver.gate
-        gate_poses = []
-
-        def gate(point, following, runtime, **options):
-            motion.wait(ms=300)
-            gate_poses.append(motion.snapshot_stable().position)
-            original_gate(point, following, runtime, **options)
-            motion.wait(ms=1500)
-            self.assertLess(math.dist(motion.position[:2], point.position[:2]), 50)
-
-        driver.gate = gate
-        self.walk(driver, motion, path)
-        self.assertEqual(len(gate_poses), 1)
-        self.assertLess(math.dist(gate_poses[0][:2], path[1][:2]), 50)
-        self.assertTrue(any(slow for _, _, slow, _ in motion.inputs))
-
-    def test_regular_span_retains_its_planar_arrival_without_gate_slow_walk(self):
-        driver, motion = self.driver()
-        pose = (920., 0., 0.)
-        motion.position = list(pose)
-        motion.published = SimpleNamespace(map_id=126002, position=pose, yaw=0.,
-            pitch=0., client_time=1, dead=False, on_ground=True)
-        path = GraphPath([pose, (950., 0., 0.)])
-        path.gate_segments, path.door_at_end = (), False
-        self.walk(driver, motion, path)
-        self.assertEqual(motion.now, 0)
-        self.assertFalse(any(forward or slow for _, forward, slow, _ in motion.inputs))
-
-    def test_explicit_gate_inside_precision_radius_never_accepts_unsettled_timeout(self):
-        class Unsettled(GateMovement):
-            def wait(self, ms=0):
-                super().wait(ms=ms)
-                self.position[0] += 5
-                self.published = SimpleNamespace(map_id=126002, position=tuple(self.position), yaw=0.,
-                    pitch=0., client_time=self.tick, dead=False, on_ground=True)
-
-        driver, _ = self.driver()
-        motion = Unsettled()
-        pose = (940., 0., 0.)
-        motion.position = list(pose)
-        motion.published = SimpleNamespace(map_id=126002, position=pose, yaw=0.,
-            pitch=0., client_time=1, dead=False, on_ground=True)
-        driver.session.reader, driver.session.player = motion, motion.snapshot_stable
-        path = GraphPath([pose, (950., 0., 0.), (1400., 0., 0.)])
-        path.gate_segments = ((1, 2),)
-        driver.gate = Mock()
-        with self.assertRaisesRegex(navigation.RouteBlocked, '未确认停稳'):
-            self.walk(driver, motion, path)
-        driver.gate.assert_not_called()
-        self.assertFalse(motion.forward or motion.backward)
-
-    def test_failed_gate_receipt_never_sends_the_post_gate_span(self):
+    def test_gate_span_passes_configured_radius_without_stop_indices_or_slow_walk(self):
         driver, motion = self.driver()
         path = GraphPath([(0., 0., 0.), (950., 0., 0.), (1400., 0., 0.)])
         path.gate_segments = ((1, 2),)
-        driver.gate = Mock(side_effect=TimeoutError('same-room break was not observed'))
-        original_span = driver._walk_navigation_span
-        driver._walk_navigation_span = Mock(wraps=original_span)
-        with self.assertRaisesRegex(TimeoutError, 'same-room break'):
-            self.walk(driver, motion, path)
-        driver._walk_navigation_span.assert_called_once()
-        self.assertEqual(tuple(driver._walk_navigation_span.call_args.args[0]), tuple(path[:2]))
-        motion.wait(ms=1500)
-        self.assertLess(math.dist(motion.position[:2], path[1][:2]), 50)
+        driver.gate = Mock()
+        with (patch.object(battle, '_route_input', return_value=nullcontext(motion)),
+              patch.object(battle, 'follow_combat_route',
+                           side_effect=lambda _ctx, route, **_kw: setattr(motion, 'position', list(route.points[-1]))) as follow):
+            driver._walk_navigation_points(path, {'corridor_tolerance': 85}, 300, 300, 'feet', 'astar')
+        first, second = follow.call_args_list
+        self.assertEqual(first.kwargs['terminal_arrival_radius'], 85)
+        self.assertEqual(second.kwargs['terminal_arrival_radius'], 50)
+        for call in follow.call_args_list:
+            self.assertNotIn('stop_indices', call.kwargs)
+            self.assertNotIn('slow_walk_at_goal', call.kwargs)
+            self.assertTrue(call.kwargs['moving_combat'])
+            self.assertEqual(call.kwargs['engage_distance'], 300)
+        self.assertEqual(driver.gate.call_args.kwargs['arrival_radius'], 85)
 
-    def test_bad_gate_pose_keeps_original_distance_floor_and_ground_rejection(self):
-        for position, grounded in (((899., 0., 0.), True),
-                                   ((950., 0., 26.), True),
-                                   ((950., 0., 0.), False)):
+    def test_terminal_door_inside_configured_range_finishes_without_input_or_settle(self):
+        GOAL = planar.GOAL
+        pose = (GOAL[0] - 70, GOAL[1], GOAL[2])
+        driver, motion = self.driver(pose)
+        path = GraphPath([pose, GOAL])
+        path.gate_segments, path.door_at_end = (), True
+        with (patch.object(battle, '_route_input', return_value=nullcontext(motion)),
+              patch.object(navigation.time, 'monotonic', side_effect=lambda: motion.now)):
+            driver._walk_navigation_points(path, {'corridor_tolerance': 85}, None, 300, 'feet', 'dijkstra')
+        self.assertEqual(motion.now, 0)
+        self.assertFalse(any(forward or slow for _, forward, slow, _ in motion.inputs))
+
+    def test_regular_span_keeps_algorithm_radius_and_does_not_use_gate_range(self):
+        GOAL = planar.GOAL
+        pose = (GOAL[0] - 70, GOAL[1], GOAL[2])
+        driver, motion = self.driver(pose)
+        path = GraphPath([pose, GOAL])
+        path.gate_segments, path.door_at_end = (), False
+        with (patch.object(battle, '_route_input', return_value=nullcontext(motion)),
+              patch.object(navigation.time, 'monotonic', side_effect=lambda: motion.now),
+              self.assertRaises(navigation.RouteBlocked)):
+            driver._walk_navigation_points(path, {'corridor_tolerance': 85}, None, 300, 'feet', 'dijkstra')
+
+    def test_invalid_gate_radius_is_rejected(self):
+        for radius in (0, -1, float('inf'), float('nan'), True):
+            with self.subTest(radius=radius):
+                driver, motion = self.driver()
+                with (patch.object(battle, '_route_input', return_value=nullcontext(motion)),
+                      self.assertRaisesRegex(ValueError, '到达范围')):
+                    driver._walk_navigation_span([(0., 0., 0.), (950., 0., 0.)], {}, None, 300,
+                                                 'feet', 'astar', arrival_radius=radius)
+
+    def test_gate_recheck_uses_same_range_and_keeps_floor_and_ground_guards(self):
+        point, following = native.NativePoint((950., 0., 0.), 6), native.NativePoint((1400., 0., 0.))
+        for position, grounded, accepted in (((880., 0., 0.), True, True),
+                                              ((865., 0., 0.), True, False),
+                                              ((950., 0., 26.), True, False),
+                                              ((950., 0., 0.), False, False)):
             with self.subTest(position=position, grounded=grounded):
                 driver, _ = self.driver()
                 driver.session.player = Mock(return_value=SimpleNamespace(position=position, on_ground=grounded))
-                driver._read_progress = Mock()
-                with self.assertRaisesRegex(RuntimeError, '尚未确认当前门口站位') as caught:
-                    driver.gate(native.NativePoint((950., 0., 0.), 6),
-                                native.NativePoint((1400., 0., 0.)), driver.runtime)
-                message = str(caught.exception)
-                self.assertIn('实际', message)
-                self.assertIn('水平距离', message)
-                self.assertIn('高度差', message)
-                self.assertIn(f'已落地 {grounded}', message)
-                driver._arm_gate.assert_not_called()
-                driver._read_progress.assert_not_called()
+                driver._read_progress = Mock(side_effect=TimeoutError('receipt wait entered'))
+                driver._read_gate_enemies = Mock(return_value=SimpleNamespace(mobs=0, bosses=0))
+                message = 'receipt wait entered' if accepted else '尚未确认当前门口站位'
+                error = TimeoutError if accepted else RuntimeError
+                with self.assertRaisesRegex(error, message):
+                    driver.gate(point, following, driver.runtime, arrival_radius=85)
+                self.assertEqual(driver._arm_gate.called, accepted)
+
+    def test_failed_gate_receipt_never_sends_post_gate_span(self):
+        driver, _ = self.driver()
+        path = GraphPath([(0., 0., 0.), (950., 0., 0.), (1400., 0., 0.)])
+        path.gate_segments = ((1, 2),)
+        driver.gate = Mock(side_effect=TimeoutError('same-room break was not observed'))
+        driver._walk_navigation_span = Mock()
+        with self.assertRaisesRegex(TimeoutError, 'same-room break'):
+            driver._walk_navigation_points(path, {}, None, 300, 'feet', 'astar')
+        driver._walk_navigation_span.assert_called_once()
+
+    def test_gate_approach_from_outside_range_never_uses_precision_braking(self):
+        motion = InertialMovement(frame_seconds=.035)
+        motion._route_sensitivity = motion._route_pitch_sensitivity = .2
+        motion.run([(0., 0., 0.), (950., 0., 0.)],
+                   strict_path=True, full_turns=True, planar_arrival=True,
+                   continuous_walk=True, follow_corners_in_motion=True, advance_past_corners=True,
+                   terminal_arrival_radius=85, pace_steep_descents=False)
+        self.assertFalse(any(slow for _, _, slow, _ in motion.inputs))
+        self.assertTrue(motion.release_positions)
+        self.assertLess(abs(950 - motion.release_positions[0][0]), 85)
+        self.assertLess(len(motion.release_positions), 4)
+
+    def test_gate_node_confirmation_accepts_same_range_without_changing_ordinary_nodes(self):
+        route = planar.NodeRoute.source(({0: (0., 0., 0.), 1: (950., 0., 0.)}, [
+            {'a': 0, 'b': 1, 'act': 0, 'dir': 1, 'cost': -1}]), 1, algorithm='dijkstra')
+        route.plan(100003, (0., 0., 0.), (950., 0., 0.), Mock())
+        with self.assertRaisesRegex(ValueError, '同层节点'):
+            route.confirm_arrival((950., 0., 0.), (880., 0., 0.))
+        route.confirm_arrival((950., 0., 0.), (880., 0., 0.), arrival_radius=85)
+        self.assertEqual(route.confirmed_entry, 1)
+
+    def test_final_gate_goal_keeps_accepted_live_station_without_smaller_recheck(self):
+        goal, pose = (950., 0., 0.), (880., 0., 0.)
+        route = planar.NodeRoute.source(({0: (0., 0., 0.), 1: goal}, [
+            {'a': 0, 'b': 1, 'act': 0, 'dir': 1, 'cost': -1}]), 1, algorithm='dijkstra')
+        route.point_flags[1] = 6
+        driver, motion = self.driver(pose)
+        driver.battle = Mock()
+        driver.session.player = Mock(side_effect=[SimpleNamespace(position=(0., 0., 0.), on_ground=True),
+                                                 SimpleNamespace(position=pose, on_ground=True)])
+        driver.battle._plan_bound_leg.side_effect = lambda start, target, check, **kw: route.plan(100003, start, target, Mock())
+        driver._walk_navigation_points = Mock()
+        driver.observe = Mock(return_value=SimpleNamespace(victory=True))
+        action = {'type': 'ssjj_mojin_navigate', 'map_id': 100003, 'target': list(goal), 'node_target': 1, 'route_slot': 2,
+                  'algorithm': 'dijkstra', 'corridor_tolerance': 85, 'attack_at_goal': True,
+                  'network_nodes': [(0., 0., 0.), goal],
+                  'network_edges': [{'a': 0, 'b': 1, 'act': 0, 'dir': 1, 'cost': -1}]}
+        with (patch.object(planar.NodeRoute, 'from_action', return_value=route),
+              patch('copy.copy', return_value=route),
+              patch.object(battle, '_aim', side_effect=battle.ChallengeBattleSettled) as aim):
+            driver.navigate(action)
+        self.assertEqual(aim.call_args.kwargs['station'], pose)
+        self.assertEqual(route.confirmed_entry, 1)

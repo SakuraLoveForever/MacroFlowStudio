@@ -83,29 +83,29 @@ class NativeRouteContinuityTests(TestCase):
             driver.navigate(action)
         self.assertEqual(aim.call_args.kwargs['aim_distance'], radius)
 
-    def test_fresh_enemy_stops_mid_leg_before_the_next_node_and_resumes(self):
+    def test_fresh_enemy_does_not_stop_movement_or_enter_clear_loop(self):
         fixture = continuity.IndustrialContinuityTests()
         driver, movement, points = fixture.walking_fixture()
         encountered = []
 
         def nearby(position, radius, _point):
             if position[0] >= 140 and not encountered:
+                self.assertTrue(movement.forward)
                 encountered.append(position)
                 self.assertLess(position[0], 250)
-                return SimpleNamespace(frame=(), sampled_at=movement.now, tick=movement.tick)
+                enemy = SimpleNamespace(dead=False, boss=False, feet=(position[0]+15, *position[1:]),
+                                        center=(position[0]+15, *position[1:]))
+                return battle.CombatObservation((movement.tick, position, (0., 0.), (1., 1.),
+                                                 [enemy], position), movement.now)
 
         driver.session.nearby_frame.side_effect = nearby
 
-        def fight(*args, **kwargs):
-            self.assertFalse(movement.forward)
-            self.assertLess(movement.position[0], points[1][0])
-            return {'navigation_handoff': False}
-
         with (patch.object(navigation.time, 'monotonic', side_effect=lambda: movement.now),
-              patch.object(battle, '_aim', side_effect=fight) as aim):
+              patch.object(battle, '_aim', side_effect=AssertionError) as aim):
             driver._walk_navigation_span(points, {}, 300, 300, 'body', 'astar',
                                          required_points=tuple(points))
-        aim.assert_called_once()
+        aim.assert_not_called()
+        self.assertEqual(len(encountered), 1)
         self.assertTrue(navigation.navigation_arrived(movement.position, points[-1], algorithm='astar'))
         self.assertFalse(movement.forward)
 

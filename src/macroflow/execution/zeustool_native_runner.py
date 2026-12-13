@@ -804,7 +804,7 @@ class NativeBattleDriver:
         from functools import partial
         from .motion_geometry import navigation_arrived
         from .ssjj_handpicked_network import build_handpicked_network, plan_handpicked_route
-        from .ssjj_navigation import NAVIGATION_ENGAGE_DISTANCE
+        from .ssjj_navigation import NAVIGATION_CORRIDOR_TOLERANCE, NAVIGATION_ENGAGE_DISTANCE
         from .ssjj_navigation_planner import navigation_source_graph
         from .ssjj_navigation_slots import ROUTE_SLOT_1
         from .ssjj_node_route import NodeRoute
@@ -871,11 +871,18 @@ class NativeBattleDriver:
                         def confirm_arrivals(sample, index):
                             while pending_arrivals:
                                 goal, planned = pending_arrivals[0]
+                                door_radius = (action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE)
+                                               if goal in door_nodes else None)
+                                arrived = (navigation_arrived(sample.position, goal, algorithm=algorithm)
+                                           if door_radius is None else dist(sample.position[:2], goal[:2]) < door_radius)
                                 if (not sample.on_ground
-                                        or not navigation_arrived(sample.position, goal, algorithm=algorithm)):
+                                        or not arrived):
                                     break
                                 if planned is not None:
-                                    planned.confirm_arrival(goal, sample.position)
+                                    if door_radius is None:
+                                        planned.confirm_arrival(goal, sample.position)
+                                    else:
+                                        planned.confirm_arrival(goal, sample.position, arrival_radius=door_radius)
                                     node_route.confirmed_entry = planned.confirmed_entry
                                 elif abs(sample.position[2] - goal[2]) > 25:
                                     break
@@ -894,6 +901,11 @@ class NativeBattleDriver:
                             points.terminal = terminal
                             points.gate_segments, points.door_at_end = tuple(gates), at_end
                             points.door_configs = configs
+                        configs = points.door_configs
+                        door_nodes = {points[door] for door, _ in points.gate_segments
+                                      if not (configs.get(points[door]) and configs[points[door]].mode == 'skip')}
+                        if points.door_at_end and not (configs.get(points[-1]) and configs[points[-1]].mode == 'skip'):
+                            door_nodes.add(points[-1])
                         overlay = navigation_overlay()
                         overlay.plan(SimpleNamespace(map_id=self.session.map_id, points=points,
                             gate_segments=points.gate_segments, door_at_end=points.door_at_end,
@@ -915,7 +927,10 @@ class NativeBattleDriver:
                         if not terminal and (not action.get('target') or not action.get('attack_at_goal', True)):
                             break
                         goals = (target,)
-                        _aim(self.session, checkpoint=self._check, station=target,
+                        # The accepted door range is not the ordinary node radius.
+                        # Keep the observed same-floor arrival as the combat station.
+                        station = actor.position if target in door_nodes else target
+                        _aim(self.session, checkpoint=self._check, station=station,
                              aim_distance=aim_distance, target_point=target_point, station_algorithm=algorithm,
                              use_weapon_skill=action.get('use_weapon_skill', False))
                     except RouteActorDead:
@@ -935,6 +950,7 @@ class NativeBattleDriver:
 
     def _walk_navigation_points(self, points, action, engage, aim_distance, target_point, algorithm,
                                 *, on_progress=None, required_points=()):
+        from .ssjj_navigation import NAVIGATION_CORRIDOR_TOLERANCE
         door_configs = getattr(points, 'door_configs', {}) or {}
         if not door_configs and action.get('red_doors'):
             raw_doors = normalize_red_doors(action['red_doors'])
@@ -960,9 +976,10 @@ class NativeBattleDriver:
             if door > cursor:
                 self._arm_gate(NativePoint(points[door], 6))
                 self._walk_navigation_span(points[cursor:door + 1], action, engage, aim_distance, target_point, algorithm,
-                                           after_gate=after_gate, stop_at_gate=True,
+                                           after_gate=after_gate, arrival_radius=action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE),
                                            on_progress=on_progress, required_points=required_points)
-            gate_kwargs = {'engage_distance': engage or 0, 'target_point': target_point}
+            gate_kwargs = {'engage_distance': engage or 0, 'target_point': target_point,
+                           'arrival_radius': action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE)}
             if cfg is not None:
                 gate_kwargs['door_config'] = cfg
             if default_delay > 0:
@@ -980,15 +997,17 @@ class NativeBattleDriver:
                 if overlay is not None:
                     overlay.gate_state(points[-1], 'skipped', config=end_cfg.to_dict())
             self._walk_navigation_span(points[cursor:], action, engage, aim_distance, target_point, algorithm,
-                                       after_gate=after_gate, stop_at_gate=stop_at_end_door,
+                                       after_gate=after_gate,
+                                       arrival_radius=action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE) if stop_at_end_door else None,
                                        on_progress=on_progress, required_points=required_points)
             if stop_at_end_door and end_cfg is not None and end_cfg.aim_target is not None:
                 self.gate(NativePoint(points[-1], 6), None, self.runtime,
                           door_config=end_cfg, engage_distance=engage or 0, target_point=target_point,
-                          no_mob_attack_delay_seconds=default_delay)
+                           no_mob_attack_delay_seconds=default_delay,
+                           arrival_radius=action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE))
 
     def _walk_navigation_span(self, points, action, engage, aim_distance, target_point, algorithm,
-                              *, after_gate=False, stop_at_gate=False, on_progress=None, required_points=()):
+                              *, after_gate=False, arrival_radius=None, on_progress=None, required_points=()):
         from .ssjj_navigation import Route, NAVIGATION_CORRIDOR_TOLERANCE
         from tools.ssjj_challenge_battle import _route_input, follow_combat_route
         options = {}
@@ -1001,7 +1020,7 @@ class NativeBattleDriver:
             actor = self.session.player()
             if not actor.on_ground or abs(actor.position[2] - points[0][2]) > 25:
                 raise RuntimeError('门后角色尚未确认在原门同层落地')
-            if dist(actor.position[:2], points[0][:2]) > 50:
+            if dist(actor.position[:2], points[0][:2]) >= action.get('corridor_tolerance', NAVIGATION_CORRIDOR_TOLERANCE):
                 following = points[1]
                 with navigation_query(self.session.map_id, self._check) as query:
                     prefix = _checked_leg(query, self.session.map_id, actor.position, following, algorithm=algorithm)
@@ -1016,15 +1035,15 @@ class NativeBattleDriver:
             # The completed door or sampled live origin is an anchor, not a
             # mandatory target to revisit after combat.
             options['start_index'] = 1
-        if stop_at_gate:
-            # Entering the planar arrival circle is not a settled door station.
-            # Reuse the follower's existing precision stop only for this gate.
-            options.update(stop_indices=(len(points) - 1,), slow_walk_at_goal=True)
+        # Native running stops at its existing arrival range, never by precision pulses.
+        options['terminal_arrival_radius'] = (arrival_radius if arrival_radius is not None
+                                              else 35 if algorithm == 'dijkstra' else 50)
         with _route_input(self.session) as inputs:
             self.in_flight = True
             try:
                 follow_combat_route(inputs, Route(self.session.map_id, points, allow_long_segments=True),
                     session=self.session, checkpoint=self._check, engage_distance=engage, on_progress=on_progress,
+                    moving_combat=True,
                     aim_distance=aim_distance, target_point=target_point, strict_path=True,
                     continuous_walk=True, follow_corners_in_motion=True, advance_past_corners=True,
                     pace_steep_descents=False,
@@ -1064,6 +1083,7 @@ class NativeBattleDriver:
                         session=self.session, on_progress=progress, checkpoint=self._check,
                         start_index=1,
                         engage_distance=runtime.enemy_distance if runtime.combat_enabled else None,
+                        moving_combat=True, terminal_arrival_radius=50,
                         aim_distance=runtime.enemy_distance, strict_path=True, planar_arrival=True, align_initial_pitch=True)
                 except _PathChanged as changed:
                     pending = getattr(changed, 'pending_turn', None)
@@ -1103,8 +1123,12 @@ class NativeBattleDriver:
         no_mob_attack_delay_seconds: float = 0.0,
         engage_distance=None,
         target_point='feet',
+        arrival_radius=50,
     ):
         from tools.ssjj_challenge_battle import _aim
+        from .ssjj_navigation import valid_navigation_distance
+        if not valid_navigation_distance(arrival_radius):
+            raise ValueError('红门到达范围必须大于零')
         if door_config is not None and door_config.mode == 'skip':
             overlay = navigation_overlay()
             if overlay is not None:
@@ -1116,7 +1140,7 @@ class NativeBattleDriver:
         actor = self.session.player()
         horizontal = dist(actor.position[:2], point.position[:2])
         height = abs(actor.position[2] - point.position[2])
-        if not actor.on_ground or horizontal > 50 or height > 25:
+        if not actor.on_ground or horizontal >= arrival_radius or height > 25:
             raise RuntimeError(
                 f'尚未确认当前门口站位：实际 {tuple(round(value, 2) for value in actor.position)}，'
                 f'门口 {point.position}，水平距离 {horizontal:.1f}，高度差 {height:.1f}，'

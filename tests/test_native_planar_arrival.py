@@ -82,20 +82,20 @@ class NativePlanarArrivalTests(TestCase):
         self.assertEqual(movement.now, 0)
         self.assertEqual(tuple(movement.position), ACTUAL[0])
 
-    def test_combat_clear_resumes_at_following_without_revisiting_completed_origin(self):
+    def test_nearby_enemy_does_not_restart_the_span_after_a_gate(self):
         driver, movement = self.driver(PREVIOUS)
-        driver.session.nearby_frame.return_value = battle.CombatObservation((1,), 0)
 
-        def aim(*args, **kwargs):
+        def nearby(*args):
             movement.position = list(ACTUAL[0])
-            driver.session.nearby_frame.return_value = None
-            return {'navigation_handoff': False}
+            return battle.CombatObservation((1,), 0)
 
-        with (patch.object(battle, '_aim', side_effect=aim),
+        driver.session.nearby_frame.side_effect = nearby
+        with (patch.object(battle, '_aim', side_effect=AssertionError('unexpected stationary combat')),
               patch('macroflow.execution.ssjj_navigation_planner.navigation_query') as query):
             self.span(driver, movement, [PREVIOUS, GOAL], after_gate=True)
         query.assert_not_called()
-        self.assertGreaterEqual(driver.session.nearby_frame.call_count, 2)
+        driver.session.nearby_frame.assert_called()
+        self.assertEqual(tuple(movement.position), ACTUAL[0])
         self.assertEqual(movement.now, 0)
 
     def test_arrived_first_mandatory_point_does_not_skip_the_next_one(self):
