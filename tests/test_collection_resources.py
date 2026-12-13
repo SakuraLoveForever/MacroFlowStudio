@@ -178,3 +178,75 @@ class CollectionDerivedCacheTests(unittest.TestCase):
             with patch.object(Path, 'read_text', read):
                 with self.assertRaises(InterruptedError):
                     load_catalog(paths=[path], stopped=stopped)
+
+    def test_native_abort_is_retried_once_and_can_publish_valid_catalog(self):
+        from macroflow.execution import collection_catalog as module
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self.resource(root, tables())
+            native_decode = module._decode_catalog_process
+            calls = []
+            def decode(*args):
+                calls.append(args)
+                return -1073740791 if len(calls) == 1 else native_decode(*args)
+            with patch.object(module, '_decode_catalog_process', side_effect=decode), patch.object(module.time, 'sleep'):
+                result = load_catalog(paths=[path])
+            self.assertIn(1, result.by_id)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(len(list(root.glob('collection-catalog-*'))), 1)
+            self.assertEqual(list(root.glob('*.tmp')), [])
+
+    def test_repeated_native_abort_reports_status_without_publishing(self):
+        from macroflow.execution import collection_catalog as module
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self.resource(root, tables())
+            with patch.object(module, '_decode_catalog_process', return_value=3221226505) as decode, patch.object(module.time, 'sleep'):
+                with self.assertRaisesRegex(RuntimeError, '0xC0000409.*内存'):
+                    load_catalog(paths=[path])
+            self.assertEqual(decode.call_count, 2)
+            self.assertEqual(list(root.glob('collection-catalog-*')), [])
+            self.assertEqual(list(root.glob('*.tmp')), [])
+
+    def test_unrelated_exit_and_normal_decode_error_are_not_retried(self):
+        from macroflow.execution import collection_catalog as module
+        for result in (7, RuntimeError('藏品资源解析失败：ValueError: invalid AMF3')):
+            with self.subTest(result=result), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                path = self.resource(root, tables())
+                options = {'side_effect': result} if isinstance(result, Exception) else {'return_value': result}
+                with patch.object(module, '_decode_catalog_process', **options) as decode:
+                    with self.assertRaises(RuntimeError):
+                        load_catalog(paths=[path])
+                self.assertEqual(decode.call_count, 1)
+                self.assertEqual(list(root.glob('collection-catalog-*')), [])
+                self.assertEqual(list(root.glob('*.tmp')), [])
+
+    def test_stop_during_abort_backoff_prevents_second_child(self):
+        from macroflow.execution import collection_catalog as module
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self.resource(root, tables())
+            stopped = threading.Event()
+            with patch.object(module, '_decode_catalog_process', return_value=-1073740791) as decode, patch.object(stopped, 'wait', side_effect=lambda timeout: stopped.set()):
+                with self.assertRaises(InterruptedError):
+                    load_catalog(paths=[path], stopped=stopped)
+            self.assertEqual(decode.call_count, 1)
+            self.assertEqual(list(root.glob('collection-catalog-*')), [])
+            self.assertEqual(list(root.glob('*.tmp')), [])
+
+    def test_pipe_eof_captures_joined_exit_status_and_closes_process(self):
+        from macroflow.execution import collection_catalog as module
+        context = Mock()
+        parent, child, process = Mock(), Mock(), Mock()
+        context.Pipe.return_value = parent, child
+        context.Process.return_value = process
+        parent.recv.side_effect = EOFError
+        process.is_alive.return_value = False
+        process.exitcode = -1073740791
+        with patch.object(module.multiprocessing, 'get_context', return_value=context):
+            result = module._decode_catalog_process([], {}, 'unused', None)
+        self.assertEqual(result, -1073740791)
+        process.join.assert_called()
+        process.close.assert_called_once_with()
+        parent.close.assert_called_once_with()

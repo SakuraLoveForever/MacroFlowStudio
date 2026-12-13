@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 import tempfile
+import time
 
 ZONE = timezone(timedelta(hours=8))
 TABLES = ('rpg_favorite', 'rpg_favorite_ability', 'rpg_favorite_classification',
@@ -133,6 +134,40 @@ def _decode_catalog_worker(paths, source, destination, connection):
         connection.close()
 
 
+def _decode_catalog_process(paths, source, destination, stopped):
+    """Return the exit code only when the child exits without a result."""
+    spawn = multiprocessing.get_context('spawn')
+    parent, child = spawn.Pipe(duplex=False)
+    process = spawn.Process(target=_decode_catalog_worker,
+                            args=(paths, source, str(destination), child), daemon=True)
+    try:
+        process.start()
+        child.close()
+        while True:
+            if stopped is not None and stopped.is_set():
+                raise InterruptedError('藏品自动合成激活已停止')
+            if parent.poll(.02):
+                try:
+                    error = parent.recv()
+                except EOFError:
+                    process.join()
+                    return process.exitcode
+                if error is not None:
+                    raise RuntimeError(f'藏品资源解析失败：{error}')
+                return None
+            if not process.is_alive():
+                process.join()
+                return process.exitcode
+    finally:
+        parent.close()
+        child.close()
+        if process.pid is not None:
+            if process.is_alive():
+                process.terminate()
+            process.join()
+            process.close()
+
+
 def load_catalog(paths=None, *, pid=None, cache_dir=None, opener=None, stopped=None):
     """Validate current resources; reuse six derived tables or decode outside the UI process."""
     def check_stopped():
@@ -162,38 +197,29 @@ def load_catalog(paths=None, *, pid=None, cache_dir=None, opener=None, stopped=N
         return catalog
     with tempfile.NamedTemporaryFile(dir=cache, suffix='.tmp', delete=False) as output:
         temporary = Path(output.name)
-    spawn = multiprocessing.get_context('spawn')
-    parent, child = spawn.Pipe(duplex=False)
-    process = spawn.Process(target=_decode_catalog_worker,
-                            args=(paths, source, str(temporary), child), daemon=True)
     try:
-        process.start()
-        child.close()
-        while True:
+        for attempt in range(2):
             check_stopped()
-            if parent.poll(.02):
-                try:
-                    error = parent.recv()
-                except EOFError as exc:
-                    raise RuntimeError('藏品资源解析进程未返回结果') from exc
-                if error is not None:
-                    raise RuntimeError(f'藏品资源解析失败：{error}')
+            exit_code = _decode_catalog_process(paths, source, temporary, stopped)
+            if exit_code is None:
                 break
-            if not process.is_alive():
-                raise RuntimeError(f'藏品资源解析进程异常退出：{process.exitcode}')
+            # The native allocator aborts with this Windows status under memory
+            # pressure. Other crashes and normal decode errors are not retried.
+            if attempt == 0 and exit_code & 0xffffffff == 0xc0000409:
+                if stopped is not None:
+                    stopped.wait(.1)
+                else:
+                    time.sleep(.1)
+                continue
+            raise RuntimeError(f'藏品资源解析进程异常退出：{exit_code} '
+                               f'(0x{exit_code & 0xffffffff:08X})；'
+                               '若系统内存不足，请释放内存后刷新重试')
         check_stopped()
         catalog = read_catalog(temporary)
         check_stopped()
         temporary.replace(target)
         return catalog
     finally:
-        parent.close()
-        child.close()
-        if process.pid is not None:
-            if process.is_alive():
-                process.terminate()
-            process.join()
-            process.close()
         temporary.unlink(missing_ok=True)
 
 
