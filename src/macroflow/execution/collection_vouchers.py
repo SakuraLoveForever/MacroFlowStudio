@@ -19,14 +19,20 @@ class CollectionVerificationRequired(RuntimeError):
     """The native server requested an in-game secondary-password check."""
 
 
+class CollectionRestartRequired(RuntimeError):
+    """A fresh login resolved an unchanged intent; require an explicit new run."""
+
+
 class CollectionVouchersClient:
     def __init__(self, warehouse, *, catalog=None, timeout=15, operation=None, blocked=(),
-                 persist_operation=None, on_confirm=None, on_reject=None, bridge_factory=AdventureBridge):
+                 persist_operation=None, on_confirm=None, on_reject=None, on_unapplied=None,
+                 bridge_factory=AdventureBridge):
         self.warehouse, self.catalog, self.timeout = warehouse, catalog, timeout
         self._catalog_injected = catalog is not None
         self._catalog_context = None
         self.persist_operation, self.on_confirm = persist_operation, on_confirm
         self.on_reject = on_reject
+        self.on_unapplied = on_unapplied
         self.bridge_factory = bridge_factory
         self.bridge = None
         self.stopped = threading.Event()
@@ -48,6 +54,7 @@ class CollectionVouchersClient:
         self.verification = dict(required=False, code=None, mode=None, scope='')
         self.last_rejection = None
         self.rejection_seq = 0
+        self.unapplied_seq = 0
         self.refreshed_at = 0
 
     @contextmanager
@@ -252,6 +259,8 @@ class CollectionVouchersClient:
     def _matches_result(self, operation, *, fresh_login=False):
         if operation['account_uid'] != self.uid:
             return False
+        if operation['kind'] == 'compose' and not self._compose_evidence_complete(operation):
+            return False
         if operation['kind'] == 'activate':
             if operation['favorite_id'] not in self.active:
                 return False
@@ -265,6 +274,32 @@ class CollectionVouchersClient:
             target = tuple(operation['target'])
             expected[target] += operation['output'] * operation['count']
         return all(amounts.get(key, 0) == amount for key, amount in expected.items())
+
+    @staticmethod
+    def _compose_evidence_complete(operation):
+        try:
+            inputs, target, before = operation['inputs'], operation['target'], operation['before']
+            if (not inputs or len(target) != 2 or operation['count'] < 1 or operation['output'] < 1
+                    or any(amount < 1 for _, _, amount in inputs)):
+                return False
+            keys = {tuple(target), *((kind, tid) for kind, tid, _ in inputs)}
+            return (set(before) == {f'{kind}:{tid}' for kind, tid in keys}
+                    and all(type(amount) is int and amount >= 0 for amount in before.values()))
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def _unchanged_after_login(self, operation):
+        """Only a new full, live login can resolve a lost compose with no changes."""
+        inventory = self.warehouse.inventory
+        if (operation['kind'] != 'compose' or 'ack' not in operation or operation['ack'] is not None
+                or self.verification['required'] or not operation.get('login_stamp')
+                or not inventory.login_stamp or inventory.login_stamp == operation['login_stamp']
+                or inventory.full_login_serial < 1 or not self._compose_evidence_complete(operation)):
+            return False
+        before = operation['before']
+        amounts = self._stock()
+        return all(amounts.get(tuple(map(int, key.split(':'))), 0) == amount
+                   for key, amount in before.items())
 
     def pending_operations(self):
         operation = self.operation
@@ -342,6 +377,12 @@ class CollectionVouchersClient:
                     self._reject_operation(operation)
                 elif self._matches_result(operation, fresh_login=True):
                     confirmed = self._complete(operation)
+                elif self._unchanged_after_login(operation):
+                    result = self._result_event(operation)
+                    self._discard_operation(operation)
+                    self.unapplied_seq += 1
+                    if self.on_unapplied is not None:
+                        self.on_unapplied(result)
         return confirmed
 
     def _execute(self, action, context):
@@ -436,9 +477,12 @@ class CollectionVouchersClient:
         with self.rpc_lock:
             source_context = self.mutation_context()[5:]
             rejection_seq = self.rejection_seq
+            unapplied_seq = self.unapplied_seq
             self.refresh()
             if self.rejection_seq != rejection_seq:
                 raise RuntimeError(self.rejection_message())
+            if self.unapplied_seq != unapplied_seq:
+                raise CollectionRestartRequired('新登录实时库存核对未变化，旧合成未计成功；请再次明确开始，当前未追加请求')
             if self.mutation_context()[5:] != source_context:
                 raise SendContextChanged('开始藏品处理时的实时仓库登录已变化')
             self._live_login()

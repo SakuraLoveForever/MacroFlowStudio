@@ -10,7 +10,7 @@ from pathlib import Path
 import threading
 
 from macroflow.core.storage import _write_json
-from macroflow.execution.collection_vouchers import CollectionVerificationRequired, CollectionVouchersClient
+from macroflow.execution.collection_vouchers import CollectionRestartRequired, CollectionVerificationRequired, CollectionVouchersClient
 
 
 class CollectionVouchersService:
@@ -47,6 +47,7 @@ class CollectionVouchersService:
         self.client.persist_operation = self._journal
         self.client.on_confirm = self._confirmed
         self.client.on_reject = self._rejected
+        self.client.on_unapplied = self._unapplied
 
     def state(self):
         with self.lock:
@@ -109,6 +110,12 @@ class CollectionVouchersService:
                       f'返回码 {operation["ack"]}；该笔未计成功')
             self._operation_labels.pop(operation['id'], None)
 
+    def _unapplied(self, operation):
+        with self.lock:
+            self._log(f'合成待确认已解除：{self._operation_label(operation)} ×{operation["count"]}；'
+                      '新登录实时材料和产物均未变化，该笔未计成功；请再次明确开始')
+            self._operation_labels.pop(operation['id'], None)
+
     def _confirmed(self, operation):
         with self.lock:
             if operation['kind'] == 'compose':
@@ -147,9 +154,12 @@ class CollectionVouchersService:
             if rearm:
                 self.client.stopped.clear()
             rejection_seq = self.client.rejection_seq
+            unapplied_seq = self.client.unapplied_seq
             self.client.refresh()
             if self.client.rejection_seq != rejection_seq:
                 self.outcome = 'error'
+            elif self.client.unapplied_seq != unapplied_seq:
+                self.outcome = 'awaiting_restart'
             elif self.client.verification['required']:
                 self._log_result('等待游戏内完成二级密码验证；原操作继续保留，未重复发送')
             elif self.client.pending_operations():
@@ -191,6 +201,9 @@ class CollectionVouchersService:
                     self._log_result(f'本次确认 {count} 项操作；仍有 {len(self.client.pending_operations())} 项未确认，相关材料组已跳过')
                 else:
                     self._log(f'本次确认 {count} 项操作；所选范围已完成或暂无可执行材料')
+            except CollectionRestartRequired as exc:
+                self.outcome = 'awaiting_restart'
+                self._log_result(str(exc))
             except CollectionVerificationRequired as exc:
                 self.outcome = 'waiting_verification'
                 self._log_result(str(exc))

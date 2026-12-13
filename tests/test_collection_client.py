@@ -339,6 +339,56 @@ class CollectionClientTests(unittest.TestCase):
         self.assertEqual([p['id'] for p in c.blocked],[old['id']]);self.assertFalse(done)
         self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in s['requests']))
 
+    def test_new_live_login_resolves_unchanged_compose_without_credit_or_write(self):
+        c,s,j,done,*_=self.unknown_ordinary()
+        old=copy.deepcopy(c.operation); events=[]; c.on_unapplied=events.append
+        c.warehouse.inventory.login_stamp='login-two'
+        c.refresh()
+        self.assertEqual(c.pending_operations(),[])
+        self.assertEqual(c.unapplied_seq,1)
+        self.assertEqual([e['id'] for e in events],[old['id']])
+        self.assertIsNone(events[0]['ack']); self.assertFalse(done)
+        self.assertIsNone(c.last_rejection); self.assertEqual(c.rejection_seq,0)
+        self.assertIsNone(j[-1])
+        self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in s['requests']))
+        c.refresh(); self.assertEqual(c.unapplied_seq,1)
+
+    def test_resolution_during_start_needs_another_explicit_start_then_activates(self):
+        c,s,j,done,*_=self.unknown_ordinary()
+        c.warehouse.inventory.login_stamp='login-two'
+        with self.assertRaisesRegex(collection_module.CollectionRestartRequired,'再次明确开始'):
+            c.run(directory=1801,max_requests=2)
+        self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in s['requests']))
+        self.assertEqual(c.run(directory=1801,max_requests=2),2)
+        self.assertEqual([(n,p) for n,p in s['requests'] if n in ('exchangeStorageItem','activeFavorite')],
+                         [('exchangeStorageItem',[300010,1,'']),('activeFavorite',[10])])
+        self.assertEqual(s['active'],{10}); self.assertEqual(len(done),2)
+
+    def test_unchanged_resolution_requires_complete_new_login_and_no_verification(self):
+        for case in ('same-login','no-login','no-old-login','not-live','wrong-account',
+                     'no-full-login','unattempted','acknowledged','verification',
+                     'partial-input','partial-output','missing-evidence','activation'):
+            with self.subTest(case=case):
+                c,s,j,done,receive,change=self.unknown_ordinary()
+                inv=c.warehouse.inventory; inv.login_stamp='login-two'
+                old=c.operation
+                if case=='same-login': inv.login_stamp=old['login_stamp']
+                elif case=='no-login': inv.login_stamp=None
+                elif case=='no-old-login': old['login_stamp']=None
+                elif case=='not-live': inv.live=False
+                elif case=='wrong-account': inv.account_uid=8
+                elif case=='no-full-login': inv.full_login_serial=0
+                elif case=='unattempted': old['attempted']=False
+                elif case=='acknowledged': old['ack']=1
+                elif case=='verification': c.verification['required']=True
+                elif case=='partial-input': change(3,950,-1)
+                elif case=='partial-output': change(3,110,1)
+                elif case=='missing-evidence': old['before'].pop('3:110')
+                elif case=='activation': old['kind']='activate'
+                c.reconcile()
+                self.assertIs(c.operation,old); self.assertEqual(c.unapplied_seq,0)
+                self.assertFalse(done); self.assertEqual(c.rejection_seq,0)
+
     def test_old_late_receipt_cannot_acknowledge_independent_current_operation(self):
         c,s,j,done,receive,_=self.unknown_ordinary();original=c.bridge.send.side_effect
         def late(role,name,params,*a,**kw):

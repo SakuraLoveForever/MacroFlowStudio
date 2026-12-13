@@ -117,6 +117,36 @@ class CollectionServiceTests(unittest.TestCase):
         self.assertEqual(restored.outcome,'partial');self.assertEqual(len(restored.snapshot()['blocked']),1)
         self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in server['requests']))
 
+    def test_unchanged_fresh_login_resolution_is_persisted_without_success_credit(self):
+        helper=test_collection_client.CollectionClientTests()
+        client,server,*_=helper.unknown_ordinary(); saved=[]
+        service=CollectionVouchersService(warehouse=client.warehouse,client=client,
+                                         persist_state=lambda state:saved.append(copy.deepcopy(state)))
+        client.warehouse.inventory.login_stamp='login-two'
+        service.refresh()
+        self.assertEqual(service.outcome,'awaiting_restart')
+        self.assertIsNone(saved[-1]['operation']); self.assertEqual(saved[-1]['blocked'],[])
+        self.assertEqual((service.composed,service.activated),(0,0))
+        self.assertIn('该笔未计成功',service.status); self.assertIn('再次明确开始',service.status)
+        self.assertIn(client.catalog.by_id[10]['name'],service.status)
+        self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in server['requests']))
+        restored,_,_=self.service()
+        restored=CollectionVouchersService(warehouse=restored.warehouse,client=restored.client,state=saved[-1])
+        self.assertEqual(restored.client.pending_operations(),[])
+
+    def test_start_resolving_old_compose_pauses_before_resuming_compose_and_activation(self):
+        helper=test_collection_client.CollectionClientTests()
+        client,server,*_=helper.unknown_ordinary()
+        service=CollectionVouchersService(warehouse=client.warehouse,client=client,persist_state=lambda state:None)
+        client.warehouse.inventory.login_stamp='login-two'
+        service.start(directory=1801,max_requests=2); self.wait(service)
+        self.assertEqual(service.outcome,'awaiting_restart')
+        self.assertEqual((service.composed,service.activated),(0,0))
+        self.assertFalse(any(n in ('exchangeStorageItem','activeFavorite') for n,_ in server['requests']))
+        service.start(directory=1801,max_requests=2); self.wait(service)
+        self.assertEqual((service.composed,service.activated),(1,1))
+        self.assertEqual(server['active'],{10})
+
     def test_default_state_owner_is_an_atomic_file_independent_of_app_settings(self):
         import json,tempfile
         from pathlib import Path
