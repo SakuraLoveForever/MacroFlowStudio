@@ -6,7 +6,8 @@ docs/ssjj-laomianku-analysis-2026-11-21.md）。本模块负责这套东西在�
 
 * verify_proxy_dll  —— 只用文件字节判断代理是否 x64、是否导出完整 17 个 version.dll 符号；
 * install_proxy / uninstall_proxy / proxy_status —— 备份、安装、还原，全部可逆；
-* write_guard_ini —— 写代理的守卫配置（拦截退出、丢弃 6 秒定时器、保活间隔、隐藏聊天框）；
+* write_guard_ini —— 写代理的守卫配置（拦截退出、丢弃 6 秒定时器、保活间隔、隐藏聊天框、
+  PEB 模块摘链 hide_module、日志落盘 verbose 默认关闭）；
 * jitter_ms —— 为固定间隔的动作加随机抖动，避免被固定周期特征识别。
 
 代理本体源码在 tools/version_proxy/（C，MinGW 构建），这里不做编译。
@@ -45,7 +46,8 @@ BACKUP_NAME = "version.dll.orig"
 GUARD_INI_NAME = "guard.ini"
 
 GUARD_DEFAULTS = {
-    "verbose": 1,
+    "verbose": 0,
+    "hide_module": 1,
     "block_exit": 0,
     "keepalive": 1,
     "keepalive_ms": 2000,
@@ -66,7 +68,7 @@ def _sha256(path: Path) -> str:
 
 
 def _pe_headers(data: bytes) -> dict:
-    """Minimal PE header read: enough to tell x64 from anything else."""
+    """Minimal PE header read: enough to tell x64/x86 from other machines."""
     if len(data) < 0x40 or data[:2] != b"MZ":
         return {"valid": False, "reason": "不是 MZ 文件"}
     offset = int.from_bytes(data[0x3C:0x40], "little")
@@ -78,6 +80,8 @@ def _pe_headers(data: bytes) -> dict:
         "valid": True,
         "machine": machine,
         "x64": machine == 0x8664,
+        "x86": machine == 0x14C,
+        "arch": {0x8664: "x64", 0x14C: "x86"}.get(machine, ""),
         "dll": bool(characteristics & 0x2000),
     }
 
@@ -100,11 +104,13 @@ def verify_proxy_dll(path) -> dict:
         return {"ok": False, "reason": headers.get("reason", "PE 头无效"), "path": str(target)}
     missing = [name for name in VERSION_DLL_EXPORTS if name.encode() + b"\x00" not in data]
     return {
-        "ok": not missing and headers["x64"] and headers["dll"],
+        "ok": not missing and headers["dll"] and (headers["x64"] or headers["x86"]),
         "path": str(target),
         "size": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "x64": headers["x64"],
+        "x86": headers["x86"],
+        "arch": headers["arch"],
         "dll": headers["dll"],
         "missing_exports": missing,
     }

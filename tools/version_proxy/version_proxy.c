@@ -20,6 +20,7 @@
 #include <string.h>
 #include <wchar.h>
 #include <wctype.h>
+#include "MinHook.h"
 
 #define LOG_SIZE 4096
 #define MAX_WIN_TRACK 8
@@ -27,11 +28,12 @@
 static HMODULE g_orig = NULL;
 static HMODULE g_self = NULL;
 static CRITICAL_SECTION g_lock;
-static int g_verbose = 1;
+static int g_verbose = 0;        /* 默认不落盘日志，避免在微端目录留下 guard.log 痕迹 */
 static int g_block_exit = 1;
 static int g_keepalive = 1;
 static int g_hide_scaling = 1;   /* 让客户端以为 100% 缩放，提示框根本不弹 */
 static int g_hide_chat = 1;      /* 隐藏外置聊天框窗口（独立进程 AirAloneChat.exe） */
+static int g_hide_module = 1;    /* 从 PEB 加载器模块列表摘除自身，降低被反作弊枚举发现的风险 */
 static DWORD g_last_chat_log = 0;
 static int g_dpi = 96;
 static volatile LONG g_allow_exit = 0;   /* 用户真的关窗口 / 放了 allow_exit 文件时放行退出 */
@@ -40,7 +42,7 @@ static int g_blocked_exits = 0;
 static DWORD g_keepalive_ms = 2000;
 static DWORD g_skip_timer_ms = 6000;
 static wchar_t g_host_module[64] = L"MicroClient.exe";
-static char g_log_path[MAX_PATH] = "";
+static char g_log_path[MAX_PATH + 16] = "";
 static volatile LONG g_hooked = 0;
 
 static void logf_msg(const char *fmt, ...)
@@ -91,7 +93,8 @@ static void read_config(void)
     wchar_t ini[MAX_PATH];
     path_beside_self(L"guard.ini", ini, MAX_PATH);
     if (!ini[0]) return;
-    g_verbose = (int)GetPrivateProfileIntW(L"guard", L"verbose", 1, ini);
+    g_verbose = (int)GetPrivateProfileIntW(L"guard", L"verbose", 0, ini);
+    g_hide_module = (int)GetPrivateProfileIntW(L"guard", L"hide_module", 1, ini);
     g_block_exit = (int)GetPrivateProfileIntW(L"guard", L"block_exit", 0, ini);
     g_keepalive = (int)GetPrivateProfileIntW(L"guard", L"keepalive", 1, ini);
     g_keepalive_ms = (DWORD)GetPrivateProfileIntW(L"guard", L"keepalive_ms", 2000, ini);
@@ -110,8 +113,8 @@ static void read_config(void)
     char *slash = strrchr(narrow, '\\');
     if (slash) {
         slash[1] = 0;
-        sprintf(g_log_path, "%sguard.log", narrow);
-        g_log_path[MAX_PATH - 1] = 0;
+        _snprintf(g_log_path, sizeof(g_log_path), "%sguard.log", narrow);
+        g_log_path[sizeof(g_log_path) - 1] = 0;
     }
 }
 
@@ -263,6 +266,8 @@ DWORD WINAPI VerInstallFileW(DWORD flags, LPWSTR src, LPWSTR dest, LPWSTR src_di
 static BOOL (WINAPI *real_TerminateProcess)(HANDLE, UINT) = NULL;
 static VOID (WINAPI *real_ExitProcess)(UINT) = NULL;
 static VOID (WINAPI *real_PostQuitMessage)(int) = NULL;
+typedef UINT_PTR (WINAPI *fn_SetTimer)(HWND, UINT_PTR, UINT, TIMERPROC);
+static fn_SetTimer real_SetTimer = NULL;
 
 static int exit_allowed(void)
 {
@@ -314,12 +319,10 @@ static void WINAPI guard_PostQuitMessage(int code)
 static UINT_PTR WINAPI guard_SetTimer(HWND window, UINT_PTR id, UINT elapse, TIMERPROC proc)
 {
     if (g_skip_timer_ms && elapse == g_skip_timer_ms) {
-        logf_msg("dropped watchdog timer %llu (%ums)", (unsigned long long)id, elapse);
+        logf_msg("dropped watchdog timer %lu (%lu ms)", (unsigned long)id, (unsigned long)elapse);
         return 0;
     }
-    typedef UINT_PTR (WINAPI *fn)(HWND, UINT_PTR, UINT, TIMERPROC);
-    fn func = (fn)GetProcAddress(GetModuleHandleW(L"user32.dll"), "SetTimer");
-    return func ? func(window, id, elapse, proc) : 0;
+    return real_SetTimer ? real_SetTimer(window, id, elapse, proc) : 0;
 }
 
 /* --------------------- 拦掉外置聊天框的启动（老棉裤 1.16 的做法） --------------------- */
@@ -481,6 +484,9 @@ typedef UINT (WINAPI *fn_GetDpiForSystem)(void);
 typedef HRESULT (WINAPI *fn_GetDpiForMonitor)(HMONITOR, int, UINT *, UINT *);
 
 static fn_GetDeviceCaps real_GetDeviceCaps = NULL;
+static fn_GetDpiForWindow real_GetDpiForWindow = NULL;
+static fn_GetDpiForSystem real_GetDpiForSystem = NULL;
+static fn_GetDpiForMonitor real_GetDpiForMonitor = NULL;
 
 #define LOGPIXELSX_ 88
 #define LOGPIXELSY_ 90
@@ -496,17 +502,13 @@ static int WINAPI guard_GetDeviceCaps(HDC hdc, int index)
 static UINT WINAPI guard_GetDpiForWindow(HWND window)
 {
     if (g_hide_scaling) return (UINT)g_dpi;
-    static fn_GetDpiForWindow real = NULL;
-    if (!real) real = (fn_GetDpiForWindow)GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForWindow");
-    return real ? real(window) : (UINT)g_dpi;
+    return real_GetDpiForWindow ? real_GetDpiForWindow(window) : (UINT)g_dpi;
 }
 
 static UINT WINAPI guard_GetDpiForSystem(void)
 {
     if (g_hide_scaling) return (UINT)g_dpi;
-    static fn_GetDpiForSystem real = NULL;
-    if (!real) real = (fn_GetDpiForSystem)GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForSystem");
-    return real ? real() : (UINT)g_dpi;
+    return real_GetDpiForSystem ? real_GetDpiForSystem() : (UINT)g_dpi;
 }
 
 static HRESULT WINAPI guard_GetDpiForMonitor(HMONITOR monitor, int type, UINT *dpi_x, UINT *dpi_y)
@@ -516,93 +518,113 @@ static HRESULT WINAPI guard_GetDpiForMonitor(HMONITOR monitor, int type, UINT *d
         if (dpi_y) *dpi_y = (UINT)g_dpi;
         return S_OK;
     }
-    static fn_GetDpiForMonitor real = NULL;
-    if (!real) real = (fn_GetDpiForMonitor)GetProcAddress(GetModuleHandleW(L"shcore.dll"), "GetDpiForMonitor");
-    if (!real) return E_FAIL;
-    return real(monitor, type, dpi_x, dpi_y);
+    if (!real_GetDpiForMonitor) return E_FAIL;
+    return real_GetDpiForMonitor(monitor, type, dpi_x, dpi_y);
 }
 
-static void patch_iat_in(BYTE *module, const char *module_name, const char *function_name,
-                         void *replacement)
+/* ------------------------- 内联钩子（MinHook） ------------------------- */
+/* IAT 改写会在各模块导入表里留下指向 version.dll 的指针，反作弊扫描即可发现；
+ * 改为在目标 API 入口写入跳转（Detours/样本同类做法），导入表保持原样，
+ * 且对所有调用方（含 GetProcAddress/延迟加载）生效。 */
+static int hook_api(HMODULE module, const char *name, LPVOID detour, LPVOID *original)
 {
-    IMAGE_DOS_HEADER *dos = (IMAGE_DOS_HEADER *)module;
-    if (dos->e_magic != IMAGE_DOS_SIGNATURE) return;
-    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(module + dos->e_lfanew);
-    if (nt->Signature != IMAGE_NT_SIGNATURE) return;
-    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
-    if (!dir.VirtualAddress) return;
-    IMAGE_IMPORT_DESCRIPTOR *descriptor = (IMAGE_IMPORT_DESCRIPTOR *)(module + dir.VirtualAddress);
-    for (; descriptor->Name; ++descriptor) {
-        const char *dll = (const char *)(module + descriptor->Name);
-        if (_stricmp(dll, module_name) != 0) continue;
-        IMAGE_THUNK_DATA *lookup = (IMAGE_THUNK_DATA *)(module + descriptor->OriginalFirstThunk);
-        IMAGE_THUNK_DATA *address = (IMAGE_THUNK_DATA *)(module + descriptor->FirstThunk);
-        if (!lookup) lookup = address;
-        for (; lookup->u1.AddressOfData; ++lookup, ++address) {
-            if (IMAGE_SNAP_BY_ORDINAL(lookup->u1.Ordinal)) continue;
-            IMAGE_IMPORT_BY_NAME *import = (IMAGE_IMPORT_BY_NAME *)(module + lookup->u1.AddressOfData);
-            if (strcmp((const char *)import->Name, function_name) != 0) continue;
-            if ((void *)address->u1.Function == replacement) return;  /* 已经挂过 */
-            DWORD old_protect = 0;
-            if (VirtualProtect(&address->u1.Function, sizeof(void *), PAGE_READWRITE, &old_protect)) {
-                address->u1.Function = (ULONG_PTR)replacement;
-                VirtualProtect(&address->u1.Function, sizeof(void *), old_protect, &old_protect);
-                FlushInstructionCache(GetCurrentProcess(), &address->u1.Function, sizeof(void *));
-            }
-            return;
-        }
+    if (!module) return 0;
+    FARPROC target = GetProcAddress(module, name);
+    if (!target) return 0;
+    MH_STATUS status = MH_CreateHook((LPVOID)target, detour, original);
+    if (status != MH_OK) {
+        logf_msg("MH_CreateHook(%s) failed: %d", name, (int)status);
+        return 0;
     }
-}
-
-/* 所有已加载模块的 IAT 都补一遍：提示框可能是宿主 exe 弹的，也可能来自某个插件 DLL。 */
-static int patch_all_modules(void)
-{
-    HMODULE modules[512];
-    DWORD needed = 0;
-    HANDLE process = GetCurrentProcess();
-    if (!EnumProcessModules(process, modules, sizeof(modules), &needed)) return 0;
-    int count = (int)(needed / sizeof(HMODULE));
-    if (count > 512) count = 512;
-    int patched = 0;
-    for (int i = 0; i < count; ++i) {
-        BYTE *base = (BYTE *)modules[i];
-        if (modules[i] == g_self) continue;
-        if (g_block_exit) {
-            patch_iat_in(base, "KERNEL32.dll", "ExitProcess", (void *)guard_ExitProcess);
-            patch_iat_in(base, "KERNEL32.dll", "TerminateProcess", (void *)guard_TerminateProcess);
-            patch_iat_in(base, "USER32.dll", "PostQuitMessage", (void *)guard_PostQuitMessage);
-            patch_iat_in(base, "USER32.dll", "SetTimer", (void *)guard_SetTimer);
-        }
-        if (g_hide_chat) {
-            patch_iat_in(base, "KERNEL32.dll", "CreateProcessW", (void *)guard_CreateProcessW);
-            patch_iat_in(base, "KERNEL32.dll", "CreateProcessA", (void *)guard_CreateProcessA);
-        }
-        if (g_hide_scaling) {
-            patch_iat_in(base, "GDI32.dll", "GetDeviceCaps", (void *)guard_GetDeviceCaps);
-            patch_iat_in(base, "USER32.dll", "GetDpiForWindow", (void *)guard_GetDpiForWindow);
-            patch_iat_in(base, "USER32.dll", "GetDpiForSystem", (void *)guard_GetDpiForSystem);
-            patch_iat_in(base, "SHCORE.dll", "GetDpiForMonitor", (void *)guard_GetDpiForMonitor);
-        }
-        ++patched;
-    }
-    return patched;
+    return 1;
 }
 
 static void install_hooks(void)
 {
     if (InterlockedExchange(&g_hooked, 1) != 0) return;
-    HANDLE kernel = GetModuleHandleW(L"kernel32.dll");
+    MH_STATUS status = MH_Initialize();
+    if (status != MH_OK) {
+        logf_msg("MinHook initialize failed: %d", (int)status);
+        return;
+    }
+    HMODULE kernel = GetModuleHandleW(L"kernel32.dll");
     HMODULE user = GetModuleHandleW(L"user32.dll");
-    real_TerminateProcess = (BOOL (WINAPI *)(HANDLE, UINT))GetProcAddress(kernel, "TerminateProcess");
-    real_ExitProcess = (VOID (WINAPI *)(UINT))GetProcAddress(kernel, "ExitProcess");
-    real_PostQuitMessage = (VOID (WINAPI *)(int))GetProcAddress(user, "PostQuitMessage");
-    real_CreateProcessW = (fn_create_process_w)GetProcAddress(kernel, "CreateProcessW");
-    real_CreateProcessA = (fn_create_process_a)GetProcAddress(kernel, "CreateProcessA");
-    real_GetDeviceCaps = (int (WINAPI *)(HDC, int))
-        GetProcAddress(GetModuleHandleW(L"gdi32.dll"), "GetDeviceCaps");
-    int modules = patch_all_modules();
-    logf_msg("hooks installed over %d modules (block_exit=%d hide_scaling=%d hide_chat=%d dpi=%d)",
-             modules, g_block_exit, g_hide_scaling, g_hide_chat, g_dpi);
+    HMODULE gdi = GetModuleHandleW(L"gdi32.dll");
+    HMODULE shcore = LoadLibraryW(L"shcore.dll");
+    int created = 0;
+    if (g_block_exit) {
+        created += hook_api(kernel, "ExitProcess", (LPVOID)guard_ExitProcess, (LPVOID *)&real_ExitProcess);
+        created += hook_api(kernel, "TerminateProcess", (LPVOID)guard_TerminateProcess, (LPVOID *)&real_TerminateProcess);
+        created += hook_api(user, "PostQuitMessage", (LPVOID)guard_PostQuitMessage, (LPVOID *)&real_PostQuitMessage);
+        created += hook_api(user, "SetTimer", (LPVOID)guard_SetTimer, (LPVOID *)&real_SetTimer);
+    }
+    if (g_hide_chat) {
+        created += hook_api(kernel, "CreateProcessW", (LPVOID)guard_CreateProcessW, (LPVOID *)&real_CreateProcessW);
+        created += hook_api(kernel, "CreateProcessA", (LPVOID)guard_CreateProcessA, (LPVOID *)&real_CreateProcessA);
+    }
+    if (g_hide_scaling) {
+        created += hook_api(gdi, "GetDeviceCaps", (LPVOID)guard_GetDeviceCaps, (LPVOID *)&real_GetDeviceCaps);
+        created += hook_api(user, "GetDpiForWindow", (LPVOID)guard_GetDpiForWindow, (LPVOID *)&real_GetDpiForWindow);
+        created += hook_api(user, "GetDpiForSystem", (LPVOID)guard_GetDpiForSystem, (LPVOID *)&real_GetDpiForSystem);
+        created += hook_api(shcore, "GetDpiForMonitor", (LPVOID)guard_GetDpiForMonitor, (LPVOID *)&real_GetDpiForMonitor);
+    }
+    if (!created) {
+        logf_msg("no inline hooks created");
+        return;
+    }
+    status = MH_EnableHook(MH_ALL_HOOKS);
+    if (status != MH_OK) {
+        logf_msg("MinHook enable failed: %d", (int)status);
+        return;
+    }
+    logf_msg("inline hooks installed: %d (block_exit=%d hide_scaling=%d hide_chat=%d dpi=%d)",
+             created, g_block_exit, g_hide_scaling, g_hide_chat, g_dpi);
+}
+
+/* ------------------------- 隐藏自身模块 ------------------------- */
+/* 样本的 passNp 构建把代理伪装成 version.dll；再把自己从 PEB 的模块链表中摘除，
+ * 使 EnumProcessModules / 模块枚举看不到我们的代理（转发用的 System32 version.dll
+ * 仍保持正常登记，看起来就是系统原件）。只在本进程、只摘自身，不碰其他模块。 */
+typedef struct _MF_LIST_ENTRY {
+    struct _MF_LIST_ENTRY *Flink;
+    struct _MF_LIST_ENTRY *Blink;
+} MF_LIST_ENTRY;
+
+static void unlink_loader_entry(MF_LIST_ENTRY *entry)
+{
+    if (!entry || !entry->Flink || !entry->Blink || entry->Flink == entry || entry->Blink == entry) return;
+    entry->Flink->Blink = entry->Blink;
+    entry->Blink->Flink = entry->Flink;
+    entry->Flink = entry;
+    entry->Blink = entry;
+}
+
+static void hide_from_loader(void)
+{
+    if (!g_hide_module || !g_self) return;
+#ifdef _WIN64
+    BYTE *peb = (BYTE *)__readgsqword(0x60);
+    BYTE *ldr = *(BYTE **)(peb + 0x18);
+    MF_LIST_ENTRY *head = (MF_LIST_ENTRY *)(ldr + 0x10);
+    const DWORD mem_off = 0x10, init_off = 0x20, base_off = 0x30;
+#else
+    BYTE *peb = (BYTE *)__readfsdword(0x30);
+    BYTE *ldr = *(BYTE **)(peb + 0x0C);
+    MF_LIST_ENTRY *head = (MF_LIST_ENTRY *)(ldr + 0x0C);
+    const DWORD mem_off = 0x08, init_off = 0x10, base_off = 0x18;
+#endif
+    if (!peb || !ldr || !head) return;
+    MF_LIST_ENTRY *link = head->Flink;
+    for (int guard = 0; guard < 4096 && link && link != head; ++guard, link = link->Flink) {
+        BYTE *entry = (BYTE *)link;  /* InLoadOrderLinks 是表头，位于结构偏移 0 */
+        if (*(HMODULE *)(entry + base_off) == g_self) {
+            unlink_loader_entry((MF_LIST_ENTRY *)entry);
+            unlink_loader_entry((MF_LIST_ENTRY *)(entry + mem_off));
+            unlink_loader_entry((MF_LIST_ENTRY *)(entry + init_off));
+            logf_msg("module hidden from loader lists");
+            return;
+        }
+    }
 }
 
 static int g_seen_window = 0;
@@ -758,17 +780,13 @@ static BOOL CALLBACK keepalive_window(HWND window, LPARAM param)
 static DWORD WINAPI guard_thread(LPVOID unused)
 {
     (void)unused;
+    /* DllMain 返回前不能做线程挂起/内联钩子安装；先让加载器锁释放。 */
+    Sleep(200);
     install_hooks();
+    hide_from_loader();
     DWORD last_keepalive = 0;
-    DWORD last_scan = GetTickCount();
     DWORD last_chat = 0;
     while (TRUE) {
-        if (g_block_exit || g_hide_scaling) {
-            if (GetTickCount() - last_scan >= 2000) {
-                patch_all_modules();   /* 新加载的 DLL 也挂上 */
-                last_scan = GetTickCount();
-            }
-        }
         if (g_block_exit) {
             /* 用户真的关掉客户端窗口后放行退出，别再让游戏变成关不掉的僵尸进程。 */
             int found = 0;

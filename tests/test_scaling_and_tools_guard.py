@@ -533,6 +533,38 @@ class InstallReportingTests(unittest.TestCase):
         applied = guard.apply_install()
         self.assertIn("微端目录未知", " ".join(applied["actions"]))
 
+    def test_client_architecture_reads_pe_machine_and_defaults_to_x64(self):
+        import struct
+        import tempfile
+        from pathlib import Path
+
+        def pe(machine):
+            data = bytearray(0x100)
+            data[:2] = b"MZ"
+            struct.pack_into("<I", data, 0x3C, 0x80)
+            data[0x80:0x84] = b"PE\0\0"
+            struct.pack_into("<H", data, 0x84, machine)
+            return bytes(data)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "MicroClient.exe").write_bytes(pe(0x14C))
+            self.assertEqual(tools_guard.client_architecture(root), "x86")
+            (root / "MicroClient.exe").write_bytes(pe(0x8664))
+            self.assertEqual(tools_guard.client_architecture(root), "x64")
+            (root / "MicroClient.exe").write_bytes(b"MZ broken")
+            self.assertEqual(tools_guard.client_architecture(root), "x64")
+        self.assertEqual(tools_guard.client_architecture(root / "missing"), "x64")
+
+    def test_proxy_resolution_uses_the_x86_asset_for_x86_clients(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            chosen = tools_guard.resolve_proxy_dll({}, None, arch="x86")
+        self.assertEqual(Path(chosen).name, "version_proxy_x86.dll")
+        self.assertEqual(tools_guard.guard_settings({})["verbose"], 0)
+        self.assertEqual(tools_guard.guard_settings({})["hide_module"], 1)
+
     def test_proxy_candidates_prefer_the_plugin_directory(self):
         import tempfile
         from pathlib import Path

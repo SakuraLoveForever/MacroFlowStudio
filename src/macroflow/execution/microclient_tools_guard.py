@@ -72,30 +72,71 @@ def target_size(values):
     return (width, height) if width > 0 and height > 0 else None
 
 
-def packaged_proxy_path():
-    """随软件发布的代理（打包后在 macroflow/assets/native 下）。"""
-    return Path(__file__).resolve().parent.parent / "assets" / "native" / "version_proxy.dll"
+def packaged_proxy_path(arch="x64"):
+    """随软件发布的代理（打包后在 macroflow/assets/native 下）；x86 用独立文件名。"""
+    name = "version_proxy_x86.dll" if str(arch).lower() in ("x86", "x32", "32") else "version_proxy.dll"
+    return Path(__file__).resolve().parent.parent / "assets" / "native" / name
 
 
-def proxy_candidates(plugin_dir=None):
+def proxy_candidates(plugin_dir=None, arch="x64"):
     """Where the built proxy may live：插件目录 → 随包资源 → tools 输出 → .tmp 构建目录。"""
     roots = []
     if plugin_dir:
         roots.append(Path(plugin_dir) / "version.dll")
-    roots.append(packaged_proxy_path())
-    roots.append(Path.cwd() / "tools" / "version_proxy" / "dist" / "version.dll")
-    roots.append(Path.cwd() / ".tmp" / "version_proxy" / "build" / "version.dll")
+    roots.append(packaged_proxy_path(arch))
+    if str(arch).lower() not in ("x86", "x32", "32"):
+        roots.append(Path.cwd() / "tools" / "version_proxy" / "dist" / "version.dll")
+        roots.append(Path.cwd() / ".tmp" / "version_proxy" / "build" / "version.dll")
     return roots
 
 
-def resolve_proxy_dll(values, plugin_dir=None):
+def resolve_proxy_dll(values, plugin_dir=None, arch="x64"):
     configured = str((values or {}).get("proxy_dll") or "").strip()
     if configured:
         return Path(configured)
-    for candidate in proxy_candidates(plugin_dir):
+    for candidate in proxy_candidates(plugin_dir, arch):
         if candidate.is_file():
             return candidate
-    return proxy_candidates(plugin_dir)[-1]
+    return proxy_candidates(plugin_dir, arch)[-1]
+
+
+def _exe_machine(path):
+    """Read the COFF machine field without loading the executable."""
+    try:
+        with Path(path).open("rb") as handle:
+            head = handle.read(0x40)
+            if len(head) < 0x40 or head[:2] != b"MZ":
+                return 0
+            offset = int.from_bytes(head[0x3C:0x40], "little")
+            if offset <= 0 or offset > 64 * 1024 * 1024:
+                return 0
+            handle.seek(offset)
+            pe = handle.read(6)
+    except OSError:
+        return 0
+    if len(pe) < 6 or pe[:4] != b"PE\0\0":
+        return 0
+    return int.from_bytes(pe[4:6], "little")
+
+
+def client_architecture(folder):
+    """Return 'x86' for a 32-bit client, otherwise 'x64' (including unknown/missing files)."""
+    folder = Path(folder) if folder else None
+    if folder is None or not folder.is_dir():
+        return "x64"
+    for name in ("MicroClient64.exe", "MicroClient.exe", "WDlauncher.exe", "HD_WDlauncher.exe"):
+        candidate = folder / name
+        if candidate.is_file():
+            machine = _exe_machine(candidate)
+            if machine == 0x14C:
+                return "x86"
+            if machine == 0x8664:
+                return "x64"
+    return "x64"
+
+
+def _proxy_source_for(values, folder, plugin_dir=None):
+    return resolve_proxy_dll(values, plugin_dir, arch=client_architecture(folder))
 
 
 def client_executables_from_processes():
@@ -300,6 +341,10 @@ def guard_settings(values):
         # 外置聊天框在独立进程里；交给代理每秒钟藏一次，软件不运行也照样生效。
         "hide_chat": 1 if flags["window_ops"] else 0,
         "dpi": int(values.get("dpi") or 96),
+        # 默认不把 guard.log 写进微端目录，避免留下可被游戏/反作弊扫描的日志文件；
+        # 代理从 PEB 模块链表摘除自身（hide_module=1）。
+        "verbose": 0,
+        "hide_module": 1,
     }
 
 
@@ -522,7 +567,7 @@ class ToolsGuard:
         actions.append(f"目录 {folder.name}")
 
         if flags["scaling"] or flags["block_exit"] or flags["auto_repair"]:
-            dll_path = resolve_proxy_dll(self.values, self.values.get("_plugin_dir"))
+            dll_path = _proxy_source_for(self.values, folder, self.values.get("_plugin_dir"))
             result = self._patcher.install_proxy(folder, dll_path)
             applied["installed_proxy"] = bool(result.get("ok"))
             if result.get("ok"):
@@ -566,7 +611,7 @@ class ToolsGuard:
         folder = self.client_dir()
         if folder is None:
             return ""
-        source = resolve_proxy_dll(self.values, self.values.get("_plugin_dir"))
+        source = _proxy_source_for(self.values, folder, self.values.get("_plugin_dir"))
         if not source.is_file():
             return ""
         import hashlib
@@ -664,13 +709,14 @@ class ToolsGuard:
                 undone["actions"].append(f"窗口大小未还原：{restored['reason']}")
         except OSError as exc:
             undone["actions"].append(f"窗口大小还原失败：{exc}")
-        ini = Path(folder) / "guard.ini"
-        try:
-            if ini.is_file():
-                ini.unlink()
-                undone["actions"].append("guard.ini 已删除")
-        except OSError as exc:
-            undone["actions"].append(f"guard.ini 删除失败：{exc}")
+        for name in ("guard.ini", "guard.log"):
+            artifact = Path(folder) / name
+            try:
+                if artifact.is_file():
+                    artifact.unlink()
+                    undone["actions"].append(f"{name} 已删除")
+            except OSError as exc:
+                undone["actions"].append(f"{name} 删除失败：{exc}")
         return undone
 
     # ---- resident loop ---------------------------------------------------

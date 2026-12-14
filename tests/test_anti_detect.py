@@ -40,13 +40,23 @@ class VerifyProxyTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(result["missing_exports"], ["VerQueryValueW"])
 
-    def test_x86_image_is_rejected(self):
+    def test_x86_image_is_accepted_as_the_32_bit_proxy(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "version.dll"
             path.write_bytes(fake_proxy(machine=0x014C))
             result = anti_detect.verify_proxy_dll(path)
-        self.assertFalse(result["ok"])
+        self.assertTrue(result["ok"])
+        self.assertTrue(result["x86"])
         self.assertFalse(result["x64"])
+        self.assertEqual(result["arch"], "x86")
+
+    def test_other_machines_are_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "version.dll"
+            path.write_bytes(fake_proxy(machine=0xAA64))
+            result = anti_detect.verify_proxy_dll(path)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["arch"], "")
 
     def test_exe_instead_of_dll_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -160,6 +170,16 @@ class GuardIniTests(unittest.TestCase):
             anti_detect.write_guard_ini(None)
 
 
+class GuardStealthDefaultsTests(unittest.TestCase):
+    def test_logging_is_off_by_default_and_module_cloak_is_on(self):
+        self.assertEqual(anti_detect.GUARD_DEFAULTS["verbose"], 0)
+        self.assertEqual(anti_detect.GUARD_DEFAULTS["hide_module"], 1)
+        with tempfile.TemporaryDirectory() as folder:
+            text = Path(anti_detect.write_guard_ini(folder)).read_text(encoding="utf-8")
+        self.assertIn("verbose=0", text)
+        self.assertIn("hide_module=1", text)
+
+
 class JitterTests(unittest.TestCase):
     def test_zero_ratio_returns_the_base(self):
         self.assertEqual(anti_detect.jitter_ms(1000, 0), 1000.0)
@@ -187,6 +207,19 @@ class BuiltProxyTests(unittest.TestCase):
         result = anti_detect.verify_proxy_dll(BUILT_PROXY)
         self.assertTrue(result["ok"], result.get("missing_exports"))
         self.assertTrue(result["x64"])
+
+
+class ShippedProxyTests(unittest.TestCase):
+    def test_shipped_x64_and_x86_proxies_verify_with_their_architecture(self):
+        native = Path(__file__).resolve().parent.parent / "src" / "macroflow" / "assets" / "native"
+        for name, arch in (("version_proxy.dll", "x64"), ("version_proxy_x86.dll", "x86")):
+            with self.subTest(name=name):
+                path = native / name
+                self.assertTrue(path.is_file(), name)
+                result = anti_detect.verify_proxy_dll(path)
+                self.assertTrue(result["ok"], result.get("missing_exports"))
+                self.assertEqual(result["arch"], arch)
+                self.assertEqual(result["missing_exports"], [])
 
 
 if __name__ == '__main__':
