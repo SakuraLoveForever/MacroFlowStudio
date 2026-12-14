@@ -299,7 +299,14 @@ def run_background_game_action(kind, *, stopped, wait, progress,
             nonlocal click_attempted
             click_attempted = True
             try:
-                return entry._click(name, hit, frame, token)
+                sent = entry._click(name, hit, frame, token)
+                if not sent and background and (recovery is None or recovery.desktop is None):
+                    import win32gui
+                    from .foreground_fallback import foreground_click_surface
+                    hwnd = frame[2]
+                    local = win32gui.ScreenToClient(hwnd, (int(hit['center_x']), int(hit['center_y'])))
+                    sent = foreground_click_surface(hwnd, local, token, hold_ms=50)
+                return sent
             except InterruptedError:
                 raise
             except (OSError, pywintypes.error) as exc:
@@ -486,6 +493,14 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                         raise
                     except BackgroundClickTimeout as exc:
                         if not exc.press_attempted:
+                            from .foreground_fallback import foreground_click_surface
+                            if background and foreground_click_surface(surface.hwnd, local, token, hold_ms=50):
+                                confirmation_deadline = deadline
+                                entry.status = '冒险入口后台移动超时，已切到前台点击一次，等待冒险首页确认'
+                                progress(entry.status)
+                                if not wait_active(1.5):
+                                    return
+                                continue
                             move_timeouts += 1
                             if move_timeouts == 1 or move_timeouts % 10 == 0:
                                 progress(f'冒险入口后台移动消息超时，未发送按下；重新查找窗口后重试（{move_timeouts} 次）')
