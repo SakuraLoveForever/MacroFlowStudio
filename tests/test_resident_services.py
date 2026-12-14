@@ -258,6 +258,24 @@ class DiagnoseReportTests(unittest.TestCase):
         self.assertIn("hide_chat=1", text)
         self.assertIn("hide_scaling=0", text)
 
+    def test_structured_report_has_categories_and_colored_toggle_states(self):
+        report = resident_services.diagnose_tools_report()
+        self.assertEqual(report["title"], "微端窗口助手诊断")
+        self.assertIn(report["summary"]["tone"], {"on", "off", "info", "warn", "danger"})
+        titles = [section["title"] for section in report["sections"]]
+        self.assertEqual(titles, ["安装与代理", "功能开关", "进程与窗口", "守护状态"])
+        toggles = next(section for section in report["sections"] if section["title"] == "功能开关")["items"]
+        self.assertEqual(len(toggles), 6)
+        for item in toggles:
+            self.assertIn(item["value"], ("开", "关"))
+            self.assertEqual(item["tone"], "on" if item["value"] == "开" else "off")
+            self.assertTrue(item["detail"])
+        for section in report["sections"]:
+            for item in section["items"]:
+                self.assertIn(item["tone"], {"on", "off", "info", "warn", "danger"})
+                self.assertTrue(item["label"] and item["value"])
+        self.assertEqual(report["lines"][0], "微端窗口助手诊断")
+
 
 class ForceCloseBeforeProxyTests(unittest.TestCase):
     """装/卸代理前必须先结束微端，否则 version.dll 被占用，写盘/删除都会失败。"""

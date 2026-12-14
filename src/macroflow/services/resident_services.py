@@ -297,8 +297,19 @@ def _guard_ini_values(path: Path) -> dict:
     return data
 
 
-def diagnose_tools() -> list[str]:
-    """装没装上、窗口长什么样、守卫在干什么——一次说清，日志里直接能看。"""
+def _status_card(label: str, value: str, tone: str, detail: str = "") -> dict:
+    return {"label": label, "value": value, "tone": tone, "detail": detail}
+
+
+def _ini_switch(ini: dict, key: str) -> str:
+    raw = str(ini.get(key, "")).strip().lower()
+    if raw in ("", "0", "false", "no", "off", "?"):
+        return "关"
+    return "开"
+
+
+def diagnose_tools_report() -> dict:
+    """收集窗口助手诊断的结构化报告；`lines` 继续供日志与复制使用。"""
     from macroflow.execution import anti_detect
     from macroflow.execution import microclient_tools_guard as tools_module
     from macroflow.execution.scaling_warning_guard import probe
@@ -307,6 +318,21 @@ def diagnose_tools() -> list[str]:
     values = dict(getattr(guard, "values", {}) or {})
     flags = tools_module.feature_flags(values)
     lines: list[str] = ["微端窗口助手诊断"]
+    proxy_installed = False
+    proxy_present = False
+    proxy_bad = False
+    directory = None
+    has_exe = False
+    status: dict = {}
+    ini: dict = {}
+    backup_path = None
+
+    try:
+        state = guard.state.snapshot()
+    except (AttributeError, RuntimeError):
+        state = {}
+    running = bool(state.get("running"))
+    last_error = str(state.get("last_error") or "").strip()
 
     folder = None
     try:
@@ -320,16 +346,19 @@ def diagnose_tools() -> list[str]:
         has_exe = directory.is_dir() and any(directory.glob("MicroClient*.exe"))
         lines.append(f"目录：{directory}（MicroClient.exe {'在' if has_exe else '不在'}）")
         status = anti_detect.proxy_status(directory)
-        if status.get("installed"):
+        proxy_installed = bool(status.get("installed"))
+        proxy_present = bool(status.get("present"))
+        proxy_bad = proxy_present and not proxy_installed
+        if proxy_installed:
             size = int(status.get("size") or 0) // 1024
             lines.append(f"代理：已安装 {size} KB · sha {str(status.get('sha256') or '')[:12]}")
-        elif status.get("present"):
+        elif proxy_present:
             lines.append("代理：version.dll 在，但不是本工具装的（导出/架构校验没过）")
         else:
             lines.append("代理：未安装 —— 装好以后聊天框由游戏进程自己隐藏，不依赖本软件")
-        backup = Path(str(status.get("backup") or ""))
-        if backup.is_file():
-            lines.append(f"备份：{backup.name} {backup.stat().st_size // 1024} KB（解除安装会还原它）")
+        backup_path = Path(str(status.get("backup") or ""))
+        if backup_path.is_file():
+            lines.append(f"备份：{backup_path.name} {backup_path.stat().st_size // 1024} KB（解除安装会还原它）")
         else:
             lines.append("备份：无原版备份（解除安装只删代理）")
         ini = _guard_ini_values(directory / "guard.ini")
@@ -363,9 +392,9 @@ def diagnose_tools() -> list[str]:
         lines.append(f"窗口：主窗口 0x{main_window.hwnd:08x} 客户区 {width}×{height}")
     chat_windows = [window for window in windows
                     if window.process_name == "airalonechat.exe"]
+    visible_chat = sum(1 for window in chat_windows if window.visible)
     if chat_windows:
-        visible = sum(1 for window in chat_windows if window.visible)
-        lines.append(f"聊天框进程窗口：{len(chat_windows)} 个，其中可见 {visible} 个")
+        lines.append(f"聊天框进程窗口：{len(chat_windows)} 个，其中可见 {visible_chat} 个")
     lines.append("应隐藏窗口：" + (f"{len(targets)} 个（" + "、".join(
         f"{window.title or window.class_name}" for window in targets[:3]) + "）" if targets else "0 个"))
 
@@ -377,23 +406,130 @@ def diagnose_tools() -> list[str]:
         "防 6 秒关闭 " + ("开" if flags["block_exit"] else "关"),
     ]
     lines.append("开关：" + " · ".join(switch_parts))
-    try:
-        state = guard.state.snapshot()
-    except (AttributeError, RuntimeError):
-        state = {}
     lines.append(
-        f"守护：{'运行中' if state.get('running') else '未运行'} · 轮次 {state.get('ticks', 0)}"
+        f"守护：{'运行中' if running else '未运行'} · 轮次 {state.get('ticks', 0)}"
         f" · 隐藏 {state.get('hidden_total', 0)} 次 · 拦提示 {state.get('closed_total', 0)} 个"
-        + (f" · 上次错误 {state.get('last_error')}" if state.get("last_error") else ""))
+        + (f" · 上次错误 {last_error}" if last_error else ""))
 
     try:
         data = probe()
     except (OSError, RuntimeError):
         data = {"candidates": 0, "rows": []}
-    lines.append(f"缩放提示探测：候选 {data.get('candidates', 0)} 个")
-    for row in list(data.get("rows") or [])[:3]:
+    candidates = int(data.get("candidates", 0) or 0)
+    rows = list(data.get("rows") or [])[:3]
+    lines.append(f"缩放提示探测：候选 {candidates} 个")
+    for row in rows:
         lines.append(f"  hwnd={row['hwnd']} title={row['title']!r} class={row['class']!r}")
-    return lines
+
+    sections: list[dict] = []
+
+    install_items = []
+    if directory is None:
+        install_items.append(_status_card("微端目录", "未找到", "warn", "游戏未运行或尚未填写微端目录"))
+    else:
+        install_items.append(_status_card(
+            "微端目录", "有效" if has_exe else "缺少 EXE", "on" if has_exe else "warn",
+            "MicroClient.exe 在 · 完整路径见上方" if has_exe else "未发现 MicroClient*.exe"))
+    if proxy_installed:
+        size = int(status.get("size") or 0) // 1024
+        install_items.append(_status_card("代理 DLL", "已安装", "on",
+                                          f"{size} KB · SHA {str(status.get('sha256') or '')[:12]}"))
+    elif proxy_bad:
+        install_items.append(_status_card("代理 DLL", "校验异常", "danger",
+                                          "version.dll 存在但不是本工具安装的代理"))
+    else:
+        install_items.append(_status_card("代理 DLL", "未安装", "off",
+                                          "安装后随游戏进程自动加载，不依赖本软件常驻"))
+    if backup_path is not None and backup_path.is_file():
+        install_items.append(_status_card("原版备份", "已保留", "on",
+                                          f"{backup_path.name} · {backup_path.stat().st_size // 1024} KB · 解除安装时还原"))
+    else:
+        install_items.append(_status_card("原版备份", "无备份", "off", "解除安装时只移除代理"))
+    if ini:
+        ini_detail = (f"隐藏聊天 {_ini_switch(ini, 'hide_chat')} · 缩放屏蔽 {_ini_switch(ini, 'hide_scaling')}"
+                      f" · 保活 {_ini_switch(ini, 'keepalive')} · 防退出 {_ini_switch(ini, 'block_exit')}"
+                      f" · DPI {ini.get('dpi', '?')}")
+        install_items.append(_status_card("守卫配置 guard.ini", "已就绪", "on", ini_detail))
+    else:
+        install_items.append(_status_card("守卫配置 guard.ini", "缺失", "warn",
+                                          "代理会退回内置默认值，可能不符合面板开关"))
+    sections.append({"title": "安装与代理", "layout": "cards", "items": install_items})
+
+    toggles = [
+        ("缩放屏蔽", flags["scaling"], "进程内固定缩放值并关闭提示框"),
+        ("隐藏外置聊天框", flags["window_ops"], "隐藏独立 AirAloneChat 窗口"),
+        ("锁定分辨率", flags["lock_size"], "客户区固定为目标尺寸"),
+        ("后台保活", flags["keepalive"], "周期补发激活消息，防止失活"),
+        ("防 6 秒关闭", flags["block_exit"], "拦截退出并丢弃 6000ms 看门狗定时器"),
+        ("自动修复补丁", flags["auto_repair"], "启动器还原 version.dll 时自动重装"),
+    ]
+    toggle_items = [
+        _status_card(label, "开" if enabled else "关", "on" if enabled else "off", detail)
+        for label, enabled, detail in toggles
+    ]
+    sections.append({"title": "功能开关", "layout": "toggles", "items": toggle_items})
+
+    window_items = []
+    if counts:
+        total = sum(counts.values())
+        window_items.append(_status_card("微端进程", f"运行中 ×{total}", "on",
+                                         " · ".join(f"{name} ×{count}" for name, count in sorted(counts.items()))))
+    else:
+        window_items.append(_status_card("微端进程", "未运行", "off", "看不到窗口属正常"))
+    if main_window is None:
+        window_items.append(_status_card("主窗口", "未找到", "off", "启动微端后可重新刷新"))
+    else:
+        width, height = main_window.client_size
+        window_items.append(_status_card("主窗口", "已识别", "on",
+                                         f"客户区 {width}×{height} · HWND 0x{main_window.hwnd:08x}"))
+    window_items.append(_status_card(
+        "应隐藏窗口", f"{len(targets)} 个", "warn" if targets else "off",
+        "、".join(f"{window.title or window.class_name}" for window in targets[:3]) if targets else "当前没有需要隐藏的附属窗口"))
+    window_items.append(_status_card(
+        "聊天框窗口", f"{len(chat_windows)} 个", "info" if chat_windows else "off",
+        f"其中可见 {visible_chat} 个" if chat_windows else "未发现外置聊天窗"))
+    if rows:
+        probe_detail = "、".join(str(row.get("title") or row.get("class") or "未命名") for row in rows[:3])
+    else:
+        probe_detail = "未检测到缩放提示窗口"
+    window_items.append(_status_card("缩放提示探测", f"候选 {candidates} 个", "warn" if candidates else "off", probe_detail))
+    sections.append({"title": "进程与窗口", "layout": "cards", "items": window_items})
+
+    guard_items = [
+        _status_card("守护线程", "运行中" if running else "未运行", "on" if running else "off",
+                     "后台常驻守护，每 2 秒检查一次" if running else "安装后自动启动"),
+        _status_card("运行统计", f"轮次 {state.get('ticks', 0)}", "info",
+                     f"隐藏窗口 {state.get('hidden_total', 0)} 次 · 拦截提示 {state.get('closed_total', 0)} 个"
+                     f" · 锁定尺寸 {state.get('locked_total', 0)} 次"),
+    ]
+    if last_error:
+        guard_items.append(_status_card("最近错误", "需要处理", "danger", last_error[:160]))
+    else:
+        guard_items.append(_status_card("最近错误", "无异常", "on", "最近运行未记录错误"))
+    sections.append({"title": "守护状态", "layout": "cards", "items": guard_items})
+
+    if proxy_bad:
+        summary_value, summary_tone = "代理校验异常", "danger"
+    elif proxy_installed and running:
+        summary_value, summary_tone = "已安装 · 守护中", "on"
+    elif proxy_installed:
+        summary_value, summary_tone = "已安装 · 守护未运行", "warn"
+    elif running:
+        summary_value, summary_tone = "守护中 · 代理未生效", "warn"
+    else:
+        summary_value, summary_tone = "未安装", "off"
+    summary_detail = str(directory) if directory is not None else "未找到微端目录 · 游戏未运行或尚未填写"
+    return {
+        "title": "微端窗口助手诊断",
+        "summary": {"value": summary_value, "tone": summary_tone, "detail": summary_detail},
+        "sections": sections,
+        "lines": lines,
+    }
+
+
+def diagnose_tools() -> list[str]:
+    """装没装上、窗口长什么样、守卫在干什么——一次说清，日志里直接能看。"""
+    return diagnose_tools_report()["lines"]
 
 
 SERVICES: dict[str, dict[str, Callable | dict]] = {
@@ -414,6 +550,7 @@ SERVICES: dict[str, dict[str, Callable | dict]] = {
         "ensure": ensure_tools_started,
         "status": tools_status,
         "diagnose": diagnose_tools,
+        "diagnose_report": diagnose_tools_report,
         "close_client": close_client,
         "restore_window": restore_client_window,
     },

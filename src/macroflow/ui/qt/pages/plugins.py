@@ -1359,6 +1359,20 @@ class PluginsPage(QWidget):
         self._refresh_resident_services()
 
     def _diagnose_resident(self, service, plugin=None) -> None:
+        title = f"{plugin.name} 诊断" if plugin is not None else "诊断"
+        report_provider = service.get("diagnose_report")
+        if report_provider is not None:
+            try:
+                report = report_provider()
+            except (OSError, RuntimeError) as exc:
+                self.banner.show_message(f"诊断失败：{exc}", "error", 6000)
+                return
+            for line in report.get("lines") or []:
+                self.context.log(f"诊断：{line}")
+            from ..diagnose_dialog import show_tools_diagnosis
+
+            show_tools_diagnosis(self, title, report, provider=report_provider)
+            return
         try:
             lines = service["diagnose"]()
         except (OSError, RuntimeError) as exc:
@@ -1366,7 +1380,6 @@ class PluginsPage(QWidget):
             return
         for line in lines:
             self.context.log(f"诊断：{line}")
-        title = f"{plugin.name} 诊断" if plugin is not None else "诊断"
         from ..diagnose_dialog import show_diagnosis
 
         show_diagnosis(self, title, lines, provider=service["diagnose"])
