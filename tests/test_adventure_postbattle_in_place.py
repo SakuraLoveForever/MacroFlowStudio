@@ -564,7 +564,7 @@ class AdventurePostbattleInPlaceTests(unittest.TestCase):
         self.assertFalse(self.bridge.channel_entry_sent)
 
     def test_reattached_account_reply_without_identity_has_its_own_reason(self):
-        self.observe_account()
+        self.observe_account(uid=None)
         self.session.identity = self.session.report_shard = None
         self.plugin._postbattle_resync_until = 120
         self.plugin._postbattle_expected_account = (7, (1, 2), 111)

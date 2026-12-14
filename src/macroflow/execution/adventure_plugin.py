@@ -2731,15 +2731,27 @@ class AdventureRoomPlugin:
         character, shard, uid = self._postbattle_expected_account or (None, None, None)
         fresh_uid = _account_number((session.raw_player or {}).get('uid'))
         _, profile_character = session._rift_identity_profile or (None, None)
+        fresh_character = session.identity if session.identity is not None else profile_character
         fresh_shard = session.report_shard
-        if (character is not None and (session.identity not in (None, character) or profile_character not in (None, character))
+        if ((character is not None and fresh_character not in (None, character))
+                or (character is not None and profile_character not in (None, character))
                 or uid is not None and fresh_uid not in (None, uid)
                 or shard is not None and fresh_shard not in (None, shard)):
             session.stop()
             raise RuntimeError('重新同步原大厅时检测到账号已变化，已停止接续')
+        if uid is not None and fresh_uid == uid:
+            # getClientRpgUserInfo 在延迟重挂后可能不再带 kingScuffleBean/charId。
+            # 服务器 uid 与返厅前一致、且没有矛盾的身份/区服字段时，即为同一账号；
+            # 恢复返厅前的角色与区服，供后续战报匹配和入房校验继续使用。
+            if character is not None and session.identity is None:
+                session.identity = character
+            # 原生桌面下恢复旧区服用于后续战报匹配；私有桌面必须用返厅后的新回包确认区服。
+            if shard is not None and fresh_shard is None and not self.private_desktop:
+                session.report_shard = shard
+            return True
         if character is None:
-            return uid is not None and fresh_uid == uid
-        matched_character = session.identity == character and (
+            return False
+        matched_character = fresh_character == character and (
             profile_character == character or bridge.natural_login_seen is True)
         return matched_character and (shard is None or fresh_shard == shard or uid is not None and fresh_uid == uid)
 

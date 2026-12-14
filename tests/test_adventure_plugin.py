@@ -349,7 +349,7 @@ class AdventurePluginTests(unittest.TestCase):
         session.receive({'functionName': 'callbackGetRpgRoomList', 'parameters': [[room()]]})
         plugin.tick(130)
         self.assertFalse(session.join_sync_pending)
-        self.assertIsNone(session.report_shard)  # The old shard never authorizes a new private join.
+        self.assertEqual(session.report_shard, (1, 2))  # Native desktop keeps report matching after reattach.
         self.assertEqual(session.next_request(131), ('rpg', 'createMultipleRpgTeam', [16, 2]))
         session.receive({'functionName': 'callbackCreateRpgTeam', 'parameters': [-2, None]})
         self.assertEqual(session.next_request(132), ('rpg', 'changeMultipleRpgTeam', [16, 2]))
@@ -651,8 +651,9 @@ class AdventurePluginTests(unittest.TestCase):
         plugin._postbattle_resync_until = 130
         plugin._postbattle_expected_account = (7, (1, 2), 111)
         plugin.bridge.rpg_authenticated = True
+        # No uid and no character fields: identity cannot be proven yet.
         session.receive({'functionName': 'callbackGetClientRpgUserInfo',
-                         'parameters': [{'rpgBean': dict(player(), uid=111)}]})
+                         'parameters': [{'rpgBean': player()}]})
         session.receive({'functionName': 'callbackGetRpgRoomList', 'parameters': [[room()]]})
         plugin.tick(129)
         self.assertEqual(plugin._postbattle_resync_until, 130)
@@ -662,6 +663,27 @@ class AdventurePluginTests(unittest.TestCase):
             plugin.tick(130)
         self.assertNotIsInstance(error.exception, GameRuntimeFailure)
         self.assertIsNone(session.next_request(131))
+
+    def test_postbattle_resync_accepts_matching_uid_when_profile_omits_character_fields(self):
+        # Real late-reattach getClientRpgUserInfo can return rpgBean.uid without
+        # kingScuffleBean.charId. The matching uid is sufficient when there is
+        # no contradictory identity or shard, and restores the old character.
+        plugin = self.postbattle_quota_plugin()
+        session = plugin.session
+        plugin._postbattle_resync_until = 130
+        plugin._postbattle_expected_account = (7, (1, 2), 111)
+        plugin.bridge.rpg_authenticated = True
+        session.receive({'functionName': 'callbackGetClientRpgUserInfo',
+                         'parameters': [{'rpgBean': dict(player(), uid=111)}]})
+        session.receive({'functionName': 'onGetTeamInfo', 'parameters': [None]})
+        session.receive({'functionName': 'callbackGetRpgRoomList', 'parameters': [[room()]]})
+        with patch.object(plugin.battle_exit, 'find_battle', return_value=None):
+            plugin.tick(129)
+        self.assertIsNone(plugin._postbattle_resync_until)
+        self.assertEqual(session.identity, 7)
+        self.assertEqual(session.report_shard, (1, 2))
+        self.assertEqual(session.raw_player['uid'], 111)
+        self.assertEqual(session.next_request(129), ('rpg', 'createMultipleRpgTeam', [16, 2]))
 
     def test_postbattle_resync_accepts_fresh_login_for_original_character_and_shard(self):
         plugin = self.postbattle_quota_plugin()
