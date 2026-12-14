@@ -26,10 +26,12 @@ class SharedPluginSettingsTests(unittest.TestCase):
                 config = {'wait_timeout_seconds': 37, 'block_until_success': blocking,
                           'entry_wait_enabled': False, 'entry_wait_seconds': 3}
                 plugin_settings.save_plugin_settings('lobby_popup_cleanup', config)
-                self.assertEqual(plugin_settings.get_plugin_settings('lobby_popup_cleanup'), config)
+                expected = dict(config, wait_timeout_seconds=120, block_until_success=True)
+                self.assertEqual(plugin_settings.get_plugin_settings('lobby_popup_cleanup'), expected)
                 with patch('macroflow.services.workflow.run_background_game_action') as run:
                     _run_plugin_step(PlaybackService(), {'plugin': 'lobby_popup_cleanup'}, None, 0)
-                self.assertIs(run.call_args.kwargs['block_until_success'], blocking)
+                self.assertIs(run.call_args.kwargs['block_until_success'], True)
+                self.assertEqual(run.call_args.kwargs['wait_timeout_seconds'], 120)
 
     def test_blocking_workflow_summary_does_not_claim_timeout_skip(self):
         dialog = SimpleNamespace(plugin_combo=Mock(), plugin_hint=Mock())
@@ -38,20 +40,21 @@ class SharedPluginSettingsTests(unittest.TestCase):
             'wait_timeout_seconds': 37, 'block_until_success': True})
         WorkflowStepDialog._plugin_changed(dialog)
         text = dialog.plugin_hint.setText.call_args.args[0]
-        self.assertIn('阻塞直到执行成功', text)
+        self.assertIn('最多 120 秒', text)
+        self.assertIn('超时报告失败', text)
         self.assertNotIn('超时未检测到则跳过', text)
 
     def test_existing_steps_read_updated_plugin_settings_and_ignore_snapshots(self):
         step = {'kind': 'plugin', 'plugin': 'lobby_popup_cleanup',
                 'config': {'wait_until_success': False, 'wait_timeout_seconds': 1}}
         playback = PlaybackService()
-        for seconds in (35, 60):
+        for seconds in (35, 120):
             plugin_settings.save_plugin_settings('lobby_popup_cleanup', {
                 'wait_until_success': True, 'wait_timeout_seconds': seconds,
             })
             with patch('macroflow.services.workflow.run_background_game_action') as run:
                 _run_plugin_step(playback, step, None, 0)
-            self.assertEqual(run.call_args.kwargs['wait_timeout_seconds'], seconds)
+            self.assertEqual(run.call_args.kwargs['wait_timeout_seconds'], 120)
 
     def test_plugin_starts_without_the_obsolete_shared_or_workflow_delay(self):
         plugin_settings.save_plugin_settings('lobby_popup_cleanup', {'before_ms': 5000})
@@ -65,7 +68,7 @@ class SharedPluginSettingsTests(unittest.TestCase):
     def test_saving_one_plugin_does_not_replace_another(self):
         plugin_settings.save_plugin_settings('lobby_popup_cleanup', {'wait_timeout_seconds': 45})
         plugin_settings.save_plugin_settings('game_server', {'server_id': 12})
-        self.assertEqual(plugin_settings.get_plugin_settings('lobby_popup_cleanup')['wait_timeout_seconds'], 45)
+        self.assertEqual(plugin_settings.get_plugin_settings('lobby_popup_cleanup')['wait_timeout_seconds'], 120)
         self.assertEqual(plugin_settings.get_plugin_settings('game_server')['server_id'], 12)
 
     def test_server_selection_does_not_save_login_wait_parameters(self):
@@ -100,7 +103,7 @@ class SharedPluginSettingsTests(unittest.TestCase):
             _run_plugin_step(PlaybackService(), {
                 'plugin': 'lobby_popup_cleanup', 'config': {'wait_timeout_seconds': 1},
             }, None, 0)
-        self.assertEqual(run.call_args.kwargs['wait_timeout_seconds'], 45)
+        self.assertEqual(run.call_args.kwargs['wait_timeout_seconds'], 120)
 
     def test_workflow_reads_latest_settings_at_each_plugin_step(self):
         plugin_settings.save_plugin_settings('lobby_popup_cleanup', {
@@ -116,7 +119,7 @@ class SharedPluginSettingsTests(unittest.TestCase):
 
         with patch('macroflow.services.workflow.run_background_game_action', side_effect=update_settings) as run:
             run_workflow(PlaybackService(), workflow, include_global_modules=False)
-        self.assertEqual([call.kwargs['wait_timeout_seconds'] for call in run.call_args_list], [20, 45])
+        self.assertEqual([call.kwargs['wait_timeout_seconds'] for call in run.call_args_list], [120, 120])
 
     def test_process_monitor_reads_latest_shared_parameters(self):
         step = {'kind': 'plugin', 'plugin': 'process_absence_restart', 'step_id': 'monitor'}

@@ -1,7 +1,7 @@
 """Built-in workflow plugins expressed through the existing guard engine."""
 
 PROCESS_ABSENCE_RESTART = "process_absence_restart"
-PLUGIN_WAIT_DEFAULT_SECONDS = 20
+PLUGIN_WAIT_DEFAULT_SECONDS = 120
 PLUGIN_WAIT_MAX_SECONDS = 3600
 PLUGIN_ENTRY_WAIT_DEFAULT_SECONDS = 3
 
@@ -9,7 +9,7 @@ BACKGROUND_GAME_PLUGINS = {
     'king_scuffle_afk': ('王者乱斗托管', '对应王者乱斗的“开启托管”；登录冒险大厅后后台开启一次，等待服务器确认'),
     'lobby_popup_cleanup': ('后台弹窗清理', '先关闭可选资讯，必须关闭一次精彩活动并确认消失后完成；不切前台'),
     'lobby_chat_collapse': ('后台收起聊天', '后台点击聊天入口收起右侧聊天面板；已收起时直接完成，不切前台'),
-    'lobby_adventure_open': ('后台打开冒险模式', '按大厅内容窗口比例后台点击右侧冒险模式入口，发送点击后完成'),
+    'lobby_adventure_open': ('后台打开冒险模式', '后台点击冒险入口并持续确认首页；最多等待 2 分钟，不切前台'),
 }
 
 def visible_background_plugins():

@@ -29,7 +29,7 @@ class SinglePluginWaitTests(unittest.TestCase):
         for patcher in (
             patch.object(actions.time, 'monotonic', side_effect=lambda: self.clock),
             patch('psutil.process_iter', self.processes),
-            patch.object(actions, 'AdventureRecovery', return_value=Mock(platform_supported=True)),
+            patch.object(actions, 'AdventureRecovery', return_value=Mock(platform_supported=True, desktop=None)),
             patch.object(actions, 'AdventureEntry', return_value=self.controller),
             patch.object(actions, 'NewsPopupCloser', return_value=Mock(step=Mock(return_value=False))),
         ):
@@ -53,7 +53,7 @@ class SinglePluginWaitTests(unittest.TestCase):
         self.controller._match.side_effect = lambda name, _frame: (
             {'center_x': 1, 'center_y': 2}
             if name == '精彩活动叉叉' and not self.controller._click.called else None)
-        self.assertIs(self.run_action('lobby_popup_cleanup', block_until_success=True), True)
+        self.assertIs(self.run_action('lobby_popup_cleanup', seconds=60, block_until_success=True), True)
         self.assertGreater(self.clock, 3)
         self.controller._click.assert_called_once()
         self.assertFalse(any('已跳过' in message for message in self.messages))
@@ -69,7 +69,7 @@ class SinglePluginWaitTests(unittest.TestCase):
                     if name == '主线关卡' or (
                         name == '精彩活动叉叉' and not self.controller._click.called) else None)
                 with patch.object(actions, '_chat_panel_expanded', return_value=False):
-                    self.assertIs(self.run_action(kind, block_until_success=True), True)
+                    self.assertIs(self.run_action(kind, seconds=60, block_until_success=True), True)
                 self.assertGreater(self.clock, 3)
 
     def test_blocking_waits_for_confirmation_without_repeating_click(self):
@@ -77,19 +77,20 @@ class SinglePluginWaitTests(unittest.TestCase):
         self.controller._match.side_effect = lambda name, _frame: (
             {'center_x': 1, 'center_y': 2}
             if name == '精彩活动叉叉' and self.clock < 6 else None)
-        self.assertIs(self.run_action('lobby_popup_cleanup', block_until_success=True), True)
+        self.assertIs(self.run_action('lobby_popup_cleanup', seconds=60, block_until_success=True), True)
         self.assertEqual(self.clock, 6)
         self.controller._click.assert_called_once()
 
-    def test_standalone_popup_cleanup_can_confirm_after_ninety_seconds(self):
+    def test_standalone_popup_cleanup_times_out_before_a_target_later_than_one_minute(self):
         self.controller._capture.return_value = 'game'
         self.controller._match.side_effect = lambda name, _frame: (
             {'center_x': 1, 'center_y': 2}
             if name == '精彩活动叉叉' and self.clock >= 91 and not self.controller._click.called
             else None)
-        self.assertIs(self.run_action('lobby_popup_cleanup', block_until_success=True), True)
-        self.assertGreater(self.clock, 90)
-        self.controller._click.assert_called_once()
+        with self.assertRaisesRegex(actions.GameRuntimeFailure, '60 秒'):
+            self.run_action('lobby_popup_cleanup', seconds=60, block_until_success=True)
+        self.assertEqual(self.clock, 60)
+        self.controller._click.assert_not_called()
 
     def test_blocking_scuffle_waits_for_late_reply_without_resending(self):
         reply = SimpleNamespace(error='', code=None, running=False)
@@ -105,7 +106,7 @@ class SinglePluginWaitTests(unittest.TestCase):
         with patch.object(actions, 'ScuffleReply', return_value=reply), \
                 patch.object(actions, 'AdventureBridge', return_value=bridge), \
                 patch.object(self, 'wait', side_effect=reply_after_budget):
-            self.assertIs(self.run_action('king_scuffle_afk', block_until_success=True), True)
+            self.assertIs(self.run_action('king_scuffle_afk', seconds=60, block_until_success=True), True)
         self.assertEqual(self.clock, 6)
         bridge.send.assert_called_once()
         bridge.close.assert_called_once()
@@ -121,7 +122,7 @@ class SinglePluginWaitTests(unittest.TestCase):
             return result
 
         with patch.object(self, 'wait', side_effect=stop_later):
-            self.assertIsNone(self.run_action('lobby_popup_cleanup', block_until_success=True))
+            self.assertIsNone(self.run_action('lobby_popup_cleanup', seconds=60, block_until_success=True))
         self.assertEqual(self.clock, 6)
         self.assertFalse(any('已跳过' in message for message in self.messages))
 
@@ -129,8 +130,8 @@ class SinglePluginWaitTests(unittest.TestCase):
         self.controller._capture.return_value = 'activity'
         self.controller._match.return_value = {'center_x': 1, 'center_y': 2}
         self.controller._click.return_value = False
-        with self.assertRaisesRegex(RuntimeError, '后台操作未发送'):
-            self.run_action('lobby_popup_cleanup', block_until_success=True)
+        with self.assertRaisesRegex(RuntimeError, '结果未确认'):
+            self.run_action('lobby_popup_cleanup', seconds=60, block_until_success=True)
 
     def test_no_lobby_waits_for_the_whole_budget_then_skips(self):
         self.processes.return_value = []
@@ -309,12 +310,12 @@ class SinglePluginIntegrationTests(unittest.TestCase):
     def test_saved_settings_expose_timeout_and_blocking_mode(self):
         saved = plugin_settings.save_plugin_settings('lobby_popup_cleanup', {
             'before_ms': 20000, 'wait_until_success': False, 'wait_timeout_seconds': 60})
-        self.assertEqual(saved, {'wait_timeout_seconds': 60, 'block_until_success': False,
+        self.assertEqual(saved, {'wait_timeout_seconds': 120, 'block_until_success': True,
                                  'entry_wait_enabled': False, 'entry_wait_seconds': 3})
         self.assertEqual(plugin_settings.get_plugin_settings('game_server'), {'server_id': 1})
         self.assertEqual(plugin_settings.get_plugin_settings('adventure_rooms'), {})
 
-    def test_skipped_detection_advances_to_the_next_workflow_step(self):
+    def test_unconfirmed_detection_routes_failure_instead_of_advancing_as_success(self):
         from macroflow.execution import background_game_actions
 
         clock = [0.0]
@@ -331,11 +332,12 @@ class SinglePluginIntegrationTests(unittest.TestCase):
         with patch('macroflow.services.workflow._wait_active', side_effect=wait), \
                 patch.object(background_game_actions.time, 'monotonic', side_effect=lambda: clock[0]), \
                 patch('psutil.process_iter', return_value=[]), \
-                patch('macroflow.services.workflow._run_module_step', return_value=True) as next_step:
+                patch('macroflow.services.workflow._run_module_step', return_value=True) as next_step, \
+                patch('macroflow.services.workflow._wait_before_replay', side_effect=lambda *_args: playback.player.stop_event.set()):
             result = run_workflow(playback, workflow, include_global_modules=False)
-        self.assertTrue(result['ok'])
-        self.assertEqual(clock[0], 3)
-        next_step.assert_called_once()
+        self.assertFalse(result['ok'])
+        self.assertEqual(clock[0], 120)
+        next_step.assert_not_called()
 
     def test_zero_duration_checkpoint_honours_global_restart_before_detection(self):
         playback = PlaybackService()
@@ -365,7 +367,7 @@ class SinglePluginIntegrationTests(unittest.TestCase):
             {'kind': 'module'},
         ])
         with patch('macroflow.services.workflow.GuardService', return_value=guard_service), \
-                patch('psutil.process_iter') as processes, \
+                patch.object(actions, 'game_processes') as processes, \
                 patch('macroflow.services.workflow._run_module_step', return_value=True) as next_step:
             result = run_workflow(playback, workflow)
         self.assertTrue(result['ok'])
@@ -391,9 +393,10 @@ class SinglePluginIntegrationTests(unittest.TestCase):
                 patch.object(actions.time, 'sleep', side_effect=lambda seconds: clock.__setitem__(0, clock[0] + seconds)), \
                 patch('psutil.process_iter', return_value=[]):
             plugins.PluginsPage.run_background_game(page, 'lobby_popup_cleanup')
-            start.call_args.args[0]()
-        self.assertEqual(page._background_status['lobby_popup_cleanup'], '未检测到，已跳过')
-        self.assertEqual(clock[0], 120)
+            with self.assertRaisesRegex(actions.GameRuntimeFailure, '120 秒'):
+                start.call_args.args[0]()
+        self.assertTrue(page._background_status['lobby_popup_cleanup'].startswith('失败：'))
+        self.assertEqual(clock[0], 220)
 
     def test_immediate_run_displays_skipped_instead_of_completed(self):
         page = make_page()
@@ -410,7 +413,7 @@ class WorkflowPopupCleanupDeadlineTests(unittest.TestCase):
         self.enterContext(patch('macroflow.execution.player.apps.close_targets', return_value=[]))
         self.enterContext(patch('macroflow.services.workflow.close_targets', return_value=[]))
         self.clock = 0.0
-        self.stop_at = 95.0  # Bound the test when running against the old indefinite wait.
+        self.stop_at = 190.0  # Bound the test when running against the old indefinite wait.
         self.pause_for = 0.0
         self.events = []
         self.rows = []
@@ -418,7 +421,7 @@ class WorkflowPopupCleanupDeadlineTests(unittest.TestCase):
         self.controller = Mock(status='等待后台画面')
         self.controller._capture.return_value = 'game'
         self.controller._match.return_value = None
-        self.config = {'block_until_success': True, 'wait_timeout_seconds': 20}
+        self.config = {'block_until_success': True, 'wait_timeout_seconds': 120}
         self.plan = Workflow(steps=[
             {'kind': 'module', 'label': 'first', 'repeats': 0, 'original_repeats': 1},
             {'kind': 'plugin', 'plugin': 'lobby_popup_cleanup', 'repeats': 1},
@@ -455,35 +458,35 @@ class WorkflowPopupCleanupDeadlineTests(unittest.TestCase):
     def execute(self):
         return run_workflow(self.playback, self.plan, start_index=1, include_global_modules=False)
 
-    def test_unseen_activity_replays_consumed_first_row_after_ninety_seconds(self):
+    def test_unseen_activity_replays_consumed_first_row_after_two_minutes(self):
         self.execute()
-        self.assertEqual(self.rows, [('first', 90.0, 1)])
+        self.assertEqual(self.rows, [('first', 120.0, 1)])
         self.controller._click.assert_not_called()
         self.assertEqual(self.entry_factory.call_args.kwargs.get('capture_timeout'), 2)
         logs = [event['text'] for event in self.events if event['kind'] == 'log']
-        self.assertTrue(any('后台弹窗清理' in line and '90 秒' in line and '从第 1 行开始' in line
+        self.assertTrue(any('后台弹窗清理' in line and '120 秒' in line and '从第 1 行开始' in line
                             for line in logs))
 
-    def test_long_finite_setting_still_replays_after_ninety_seconds(self):
-        self.config.update(block_until_success=False, wait_timeout_seconds=120)
+    def test_long_finite_setting_is_capped_at_two_minutes(self):
+        self.config.update(block_until_success=False, wait_timeout_seconds=300)
         self.execute()
-        self.assertEqual(self.rows, [('first', 90.0, 1)])
+        self.assertEqual(self.rows, [('first', 120.0, 1)])
 
-    def test_short_finite_setting_preserves_skip_behavior(self):
+    def test_short_internal_workflow_budget_reports_failure_instead_of_skipping(self):
         self.config.update(block_until_success=False, wait_timeout_seconds=20)
-        self.assertTrue(self.execute()['ok'])
-        self.assertEqual(self.rows, [('next', 20.0, 1)])
+        self.assertFalse(self.execute()['ok'])
+        self.assertEqual(self.rows, [('first', 20.0, 1)])
         self.controller._click.assert_not_called()
 
-    def test_pause_does_not_count_toward_ninety_seconds(self):
+    def test_pause_does_not_count_toward_two_minutes(self):
         self.pause_for = 90.0
         self.execute()
-        self.assertEqual(self.rows, [('first', 180.0, 1)])
+        self.assertEqual(self.rows, [('first', 210.0, 1)])
 
     def test_stop_at_deadline_prevents_replay(self):
-        self.stop_at = 90.0
+        self.stop_at = 60.0
         self.assertFalse(self.execute()['ok'])
-        self.assertEqual(self.clock, 90.0)
+        self.assertEqual(self.clock, 60.0)
         self.assertEqual(self.rows, [])
         logs = [event['text'] for event in self.events if event['kind'] == 'log']
         self.assertFalse(any('重新执行工作流' in line for line in logs))
@@ -491,9 +494,9 @@ class WorkflowPopupCleanupDeadlineTests(unittest.TestCase):
     def test_activity_confirmed_before_deadline_advances_without_replay(self):
         self.controller._match.side_effect = lambda name, _frame: (
             {'center_x': 1, 'center_y': 2}
-            if name == '精彩活动叉叉' and 85 <= self.clock < 88 else None)
+            if name == '精彩活动叉叉' and 55 <= self.clock < 58 else None)
         self.assertTrue(self.execute()['ok'])
-        self.assertEqual(self.rows, [('next', 88.5, 1)])
+        self.assertEqual(self.rows, [('next', 58.5, 1)])
         self.controller._click.assert_called_once()
 
 

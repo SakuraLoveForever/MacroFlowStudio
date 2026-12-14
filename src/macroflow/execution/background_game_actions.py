@@ -13,7 +13,7 @@ from macroflow.core.workflow_plugins import (
 )
 
 from .adventure_bridge import AdventureBridge, GameRuntimeFailure, SendContextChanged
-from .adventure_entry import AdventureEntry, BackgroundClickTimeout
+from .adventure_entry import AdventureEntry, BackgroundClickTimeout, BackgroundClickUnconfirmed
 from .adventure_login_cache import AdventureLoginCache
 from .adventure_protocol import arguments
 from .adventure_recovery import game_processes, AdventureRecovery
@@ -28,10 +28,7 @@ from .lobby_popup_windows import (
 PROBE_ANSWER_SECONDS = 1.5
 CHAT_RECHECK_REPORT_SECONDS = 10
 _CHAT_RECHECK_SECONDS = 3
-# Allow two background captures (2 seconds each) and the 1.5-second poll interval.
-_CHAT_CONFIRMATION_WINDOW_SECONDS = 6
 _CHAT_MAX_ATTEMPTS = 3
-_POPUP_CLEANUP_REPLAY_SECONDS = 90
 
 
 class GameConnectionLost(GameRuntimeFailure):
@@ -157,7 +154,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                                entry_wait_enabled=False,
                                entry_wait_seconds=PLUGIN_ENTRY_WAIT_DEFAULT_SECONDS,
                                paused_seconds=lambda: 0.0, runtime_options=None,
-                               workflow_context=False, background=False):
+                               workflow_context=False, guard_context=None, background=False):
     if kind not in ('king_scuffle_afk', 'lobby_popup_cleanup', 'lobby_chat_collapse',
                     'lobby_adventure_open'):
         raise ValueError('未知后台游戏插件')
@@ -178,13 +175,11 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         return time.monotonic() - paused_seconds()
 
     started_at = active_now()
-    deadline = float('inf') if options["block_until_success"] else started_at + wait_timeout_seconds
+    deadline = started_at + min(PLUGIN_WAIT_DEFAULT_SECONDS, wait_timeout_seconds)
     retry_chat = workflow_context and kind == 'lobby_chat_collapse'
     chat_attempts = 0
-    chat_confirmation_deadline = started_at
     popup_cleanup_replay = workflow_context and kind == 'lobby_popup_cleanup'
-    replay_deadline = (started_at + _POPUP_CLEANUP_REPLAY_SECONDS
-                       if popup_cleanup_replay else float('inf'))
+    progress(f'开始持续检测及结果确认，时限 {min(PLUGIN_WAIT_DEFAULT_SECONDS, wait_timeout_seconds)} 秒；成功提前结束')
 
     def refresh_options():
         nonlocal deadline, wait_timeout_seconds
@@ -195,18 +190,13 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         except (OSError, ValueError, TypeError):
             return  # Retain the last valid settings during an incomplete external save.
         wait_timeout_seconds = latest['wait_timeout_seconds']
-        deadline = float('inf') if latest['block_until_success'] else started_at + wait_timeout_seconds
+        deadline = started_at + min(PLUGIN_WAIT_DEFAULT_SECONDS, wait_timeout_seconds)
 
     recovery = None
+    click_attempted = False
 
     def operation_deadline():
-        if retry_chat:
-            # A sent toggle gets a full recheck even if the detection timeout is short.
-            # After the last toggle, confirmation must finish even in blocking mode.
-            if chat_attempts == _CHAT_MAX_ATTEMPTS:
-                return chat_confirmation_deadline
-            return max(deadline, chat_confirmation_deadline)
-        return min(deadline, replay_deadline)
+        return deadline
 
     def wait_active(seconds):
         refresh_options()
@@ -228,11 +218,9 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         return active_now() >= operation_deadline()
 
     def finish_timeout(reason, *, sent=False):
-        if replay_deadline <= deadline:
-            raise GameRuntimeFailure(f'检测等待超时（{_POPUP_CLEANUP_REPLAY_SECONDS} 秒）：{reason}')
-        if sent:
+        if sent or click_attempted or options['block_until_success'] or popup_cleanup_replay:
             raise GameRuntimeFailure(
-                f'检测等待超时（{wait_timeout_seconds} 秒）：结果未确认；{reason}；已发送 {int(sent)} 次'
+                f'检测等待超时（{min(PLUGIN_WAIT_DEFAULT_SECONDS, wait_timeout_seconds)} 秒）：结果未确认；{reason}；已发送 {int(sent)} 次'
             )
         progress(f'检测等待超时（{wait_timeout_seconds} 秒）：未检测到，已跳过；{reason}')
         return False
@@ -241,7 +229,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
     starting_warning_paths = None
 
     def warning_interrupted():
-        return stopped() or game_launch_interrupted() or active_now() >= min(deadline, replay_deadline)
+        return stopped() or game_launch_interrupted() or active_now() >= deadline
 
     def dismiss_warning(owners, desktop):
         already_pending = warning.pending is not None
@@ -295,15 +283,21 @@ def run_background_game_action(kind, *, stopped, wait, progress,
 
         def release_wait(seconds):
             # Mouse-up must be sent before observing pause or executing global guards.
-            if not stopped():
-                time.sleep(seconds)
+            remaining = max(0., seconds)
+            while remaining > 0 and not stopped():
+                delay = min(.05, remaining)
+                time.sleep(delay)
+                remaining -= delay
             return stopped()
 
         token = SimpleNamespace(is_set=stopped, wait=release_wait)
+        if guard_context is not None:
+            guard_context.bind(recovery, token)
 
         def click(entry, name, hit, frame):
             import pywintypes
-
+            nonlocal click_attempted
+            click_attempted = True
             try:
                 return entry._click(name, hit, frame, token)
             except InterruptedError:
@@ -366,8 +360,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
             return
 
         if kind == 'lobby_chat_collapse':
-            capture_options = {'capture_timeout': 2} if retry_chat else {}
-            entry = AdventureEntry(template_reference_width=1024, **capture_options)
+            entry = AdventureEntry(template_reference_width=1024, capture_timeout=2)
             if recovery.desktop is not None:
                 entry.capture_desktop = recovery.desktop.name
             collapsed_frames = 0
@@ -408,7 +401,10 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     else:
                         collapsed_frames = 0
                         if chat_attempts == _CHAT_MAX_ATTEMPTS:
-                            raise GameRuntimeFailure(f'聊天后台收起已尝试 {chat_attempts} 次，面板仍展开')
+                            entry.status = f'聊天后台收起已尝试 {chat_attempts} 次，持续确认结果；未重发'
+                            if not wait_active(1.5):
+                                return
+                            continue
                         hit = entry._match('聊天', frame)
                         if stopped():
                             return
@@ -422,8 +418,6 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                             chat_attempts += 1
                             click_sent_at = active_now()
                             if retry_chat:
-                                chat_confirmation_deadline = (
-                                    click_sent_at + _CHAT_RECHECK_SECONDS + _CHAT_CONFIRMATION_WINDOW_SECONDS)
                                 progress(f'已发送第 {chat_attempts}/{_CHAT_MAX_ATTEMPTS} 次聊天后台收起消息，'
                                          f'{_CHAT_RECHECK_SECONDS} 秒后复查')
                                 if not wait_active(max(0, click_sent_at + _CHAT_RECHECK_SECONDS - active_now())):
@@ -457,13 +451,12 @@ def run_background_game_action(kind, *, stopped, wait, progress,
             while wait_active(0):
                 if timed_out():
                     return finish_timeout(str(entry.status), sent=confirmation_deadline is not None)
-                if confirmation_deadline is not None:
-                    if active_now() >= confirmation_deadline:
-                        raise GameRuntimeFailure('冒险入口后台点击结果未确认，等待冒险首页超时；未重复点击')
                 surface = entry.find_surface(recovery) if confirmation_deadline is None else None
                 if confirmation_deadline is None and surface is None:
                     if not wait_active(1.5):
                         return
+                    continue
+                if timed_out():
                     continue
                 frame = entry._capture(recovery, token)
                 if not wait_active(0):
@@ -494,21 +487,27 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     except BackgroundClickTimeout as exc:
                         if not exc.press_attempted:
                             move_timeouts += 1
-                            if move_timeouts >= 3:
-                                raise GameRuntimeFailure('冒险入口后台移动消息连续超时 3 次，尚未发送按下') from exc
-                            progress(f'冒险入口后台移动消息超时，重新查找窗口后重试（{move_timeouts}/3）')
+                            if move_timeouts == 1 or move_timeouts % 10 == 0:
+                                progress(f'冒险入口后台移动消息超时，未发送按下；重新查找窗口后重试（{move_timeouts} 次）')
                         else:
-                            confirmation_deadline = active_now() + 12
+                            confirmation_deadline = deadline
                             phase = '按下' if exc.phase == 'down' else '松开'
                             entry.status = f'冒险入口后台{phase}响应超时，正在确认冒险首页'
                             progress(entry.status)
                         if not wait_active(1.5):
                             return
                         continue
+                    except BackgroundClickUnconfirmed as exc:
+                        confirmation_deadline = deadline
+                        entry.status = f'冒险入口按下已尝试，结果未确认；持续确认首页，未重复点击。{exc}'
+                        progress(entry.status)
+                        if not wait_active(1.5):
+                            return
+                        continue
                     except (OSError, pywintypes.error) as exc:
                         raise GameRuntimeFailure(f'冒险模式入口后台操作失败：{exc}') from exc
                     if sent:
-                        confirmation_deadline = active_now() + 12
+                        confirmation_deadline = deadline
                         entry.status = '已发送一次冒险模式入口后台点击，等待冒险首页确认'
                         progress(entry.status)
                 if not wait_active(1.5):
@@ -518,8 +517,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         # These crops are native AIR sprites recorded inside a 1920px desktop,
         # not a 1920px game viewport. AIR's logical stage is 1024px wide.
         # Bound native painting so a stalled renderer cannot block the replay deadline.
-        entry = AdventureEntry(template_reference_width=1024,
-                               capture_timeout=2 if popup_cleanup_replay or recovery.desktop is not None else None)
+        entry = AdventureEntry(template_reference_width=1024, capture_timeout=2)
         private_lobby = recovery.desktop is not None
         if private_lobby:
             entry.capture_desktop = recovery.desktop.name
@@ -581,7 +579,8 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                         # Closing is idempotent, unlike chat/entry toggles. Only
                         # retry against a newly captured and matched close button.
                         if attempts[name] >= 3:
-                            raise GameRuntimeFailure('精彩活动后台关闭已尝试 3 次仍未关闭')
+                            entry.status = '精彩活动后台关闭已尝试 3 次仍未关闭，持续确认消失；未继续发送'
+                            break
                     if click(entry, name, hit, frame):
                         attempts[name] = attempts.get(name, 0) + 1
                         if name == '精彩活动叉叉':
@@ -592,7 +591,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     else:
                         if stopped():
                             return
-                        raise GameRuntimeFailure(f'{name}后台操作未发送：{entry.status}')
+                        entry.status = f'{name}后台操作尚未发送，等待重新识别：{entry.status}'
                     break
                 else:
                     if attempts.get('精彩活动叉叉'):

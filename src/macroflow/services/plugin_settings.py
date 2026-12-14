@@ -2,7 +2,10 @@
 import json
 
 from macroflow.core import storage
-from macroflow.core.workflow_plugins import BACKGROUND_GAME_PLUGINS, PROCESS_ABSENCE_RESTART, plugin_wait_options, process_absence_config
+from macroflow.core.workflow_plugins import (
+    BACKGROUND_GAME_PLUGINS, PLUGIN_WAIT_DEFAULT_SECONDS, PROCESS_ABSENCE_RESTART,
+    plugin_wait_options, process_absence_config,
+)
 
 PLUGIN_SETTINGS_PATH = storage.BASE_DIR / 'plugin_settings.json'
 PLUGIN_KEYS = ('game_server', *BACKGROUND_GAME_PLUGINS, PROCESS_ABSENCE_RESTART, 'adventure_rooms', 'ssjj_rift')
@@ -26,6 +29,7 @@ def _normalized(plugin, config):
     result = {}
     if plugin in BACKGROUND_GAME_PLUGINS:
         result.update(plugin_wait_options(config))
+        result.update(wait_timeout_seconds=PLUGIN_WAIT_DEFAULT_SECONDS, block_until_success=True)
     if plugin == 'game_server':
         from macroflow.execution.adventure_recovery import server_id_value
         result['server_id'] = server_id_value(config.get('server_id', 1))

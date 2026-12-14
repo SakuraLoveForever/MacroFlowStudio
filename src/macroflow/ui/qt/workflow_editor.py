@@ -35,6 +35,7 @@ from macroflow.core import storage
 from macroflow.core.models import DEFAULT_WORKFLOW_REPEAT_INTERVAL_MS, ensure_action_ids
 from macroflow.core.workflow_plugins import (
     BACKGROUND_GAME_PLUGINS,
+    PLUGIN_WAIT_DEFAULT_SECONDS,
     PROCESS_ABSENCE_RESTART,
 )
 from macroflow.services.actions import action_defaults, action_row_index, action_summary, validate_action
@@ -612,10 +613,7 @@ class WorkflowStepDialog(QDialog):
         if plugin in BACKGROUND_GAME_PLUGINS:
             if config['entry_wait_enabled']:
                 text += f"\n进入插件时等待：{config['entry_wait_seconds']} 秒；之后开始检测"
-            if config['block_until_success']:
-                text += "\n检测等待：阻塞直到执行成功；不受秒数限制，可随时停止"
-            else:
-                text += f"\n检测等待：{config['wait_timeout_seconds']} 秒；超时未检测到则跳过，继续下一项"
+            text += f"\n检测等待：持续检测并确认，最多 {PLUGIN_WAIT_DEFAULT_SECONDS} 秒；成功提前结束，超时报告失败，可随时停止"
         if plugin == "game_server":
             text += f"\n服务器编号：{config['server_id']}；确认进入所选区服后继续下一步"
         elif plugin == PROCESS_ABSENCE_RESTART:

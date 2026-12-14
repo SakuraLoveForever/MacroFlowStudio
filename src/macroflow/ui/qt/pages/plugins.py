@@ -305,11 +305,12 @@ class PluginSettingsPanel(QWidget):
         _option_row(before, self.entry_wait_check, entry, unit="秒")
 
         self.wait_timeout = QSpinBox()
-        self.wait_timeout.setRange(1, 3600)
+        self.wait_timeout.setRange(PLUGIN_WAIT_DEFAULT_SECONDS, PLUGIN_WAIT_DEFAULT_SECONDS)
         self.wait_timeout.setValue(config.get("wait_timeout_seconds", PLUGIN_WAIT_DEFAULT_SECONDS))
         timeout = _number_control(self.wait_timeout, "检测时限（秒）")
-        self.block_until_success = QCheckBox("阻塞直到执行成功")
+        self.block_until_success = QCheckBox(f"持续检测并确认（最多 {PLUGIN_WAIT_DEFAULT_SECONDS // 60} 分钟）")
         self.block_until_success.setChecked(config["block_until_success"])
+        self.block_until_success.setEnabled(False)
         timeout.setDisabled(self.block_until_success.isChecked())
         self.block_until_success.toggled.connect(timeout.setDisabled)
         detection.add(self.block_until_success)
@@ -335,8 +336,7 @@ class PluginSettingsPanel(QWidget):
     def _update_wait_hint(self, *_args) -> None:
         start = (f"等待 {self.entry_wait_spin.value()} 秒后检测" if self.entry_wait_check.isChecked()
                  else "立即检测")
-        outcome = ("持续等待执行成功" if self.block_until_success.isChecked()
-                   else f"超过 {self.wait_timeout.value()} 秒跳过")
+        outcome = f"持续检测并确认，成功提前结束，{PLUGIN_WAIT_DEFAULT_SECONDS} 秒未成功则报告超时"
         self.wait_hint.setText(f"{start}，{outcome}。")
 
     def config(self) -> dict:
