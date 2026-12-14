@@ -72,7 +72,6 @@ class _PrivateLauncherArmFailure(SendContextChanged):
 class _PostbattleDetach:
     lobby: psutil.Process
     identity: tuple[int, float]
-    account: tuple
     started_at: float
     deadline: float
     detached: bool = False
@@ -87,7 +86,6 @@ class _PostbattleInPlace:
     master: tuple
     rpg_generation: int
     rpg: tuple
-    account: tuple
     next_poll: float
 
 
@@ -371,7 +369,6 @@ class AdventureRoomPlugin:
         self._postbattle_detach = None
         self._postbattle_resync_started_at = None
         self._postbattle_resync_until = None
-        self._postbattle_expected_account = None
         self._postbattle_in_place = None
         self.last_exit_probe = -1000.0
         self.last_roster_probe = -1000.0
@@ -1054,7 +1051,6 @@ class AdventureRoomPlugin:
             self._postbattle_detach = None
             self._postbattle_resync_started_at = None
             self._postbattle_resync_until = None
-            self._postbattle_expected_account = None
             self._postbattle_in_place = None
             self.last_page_probe = self.last_roster_probe = -1000.0
             self._last_stay_clock_probe = -float('inf')
@@ -2280,7 +2276,6 @@ class AdventureRoomPlugin:
             returned_at = session.quota_wait_started
             if session.phase != 'idle' or session.pending is not None or session.battle_return_pending:
                 return
-            account = session._returned_account or session._known_account()
             postbattle = session.battle_returned_at is not None and not session.postbattle_refresh_complete
         if postbattle and self._begin_postbattle_in_place(bridge, now):
             self._resync_postbattle(now)
@@ -2300,7 +2295,7 @@ class AdventureRoomPlugin:
         except NativeReadReceiptTimeout:
             elapsed = time.monotonic() - returned_at
             self._cleanup_message(f'返厅后大厅只读查询缺少本地发送回执（返厅后 {elapsed:.1f} 秒），发送结果未确认。')
-            if self._reattach_postbattle_bridge(bridge, session, generation, account):
+            if self._reattach_postbattle_bridge(bridge, session, generation):
                 return True
             raise
         self.last_master_socket = master
@@ -2334,12 +2329,9 @@ class AdventureRoomPlugin:
                   or bridge.after_restart and not bridge.natural_login_seen):
                 return False
             else:
-                account = session._returned_account or session._known_account()
-                if account[0] is None and account[2] is None:
-                    return False
                 started = now if session.postbattle_refresh_complete else session.battle_returned_at
                 self._postbattle_in_place = _PostbattleInPlace(
-                    bridge, lobby, master, bridge.rpg_generation, bridge._send_target(bridge.rpg_socket), account, now)
+                    bridge, lobby, master, bridge.rpg_generation, bridge._send_target(bridge.rpg_socket), now)
                 self._postbattle_resync_started_at = started
                 self._postbattle_resync_until = started + self.stall_seconds
                 if session.postbattle_refresh_complete:
@@ -2380,10 +2372,6 @@ class AdventureRoomPlugin:
             battle_active = self.battle_exit.find_battle(lobby.pid) is not None
             if not allowed(check_deadline=False):
                 return
-            if any(expected is not None and actual not in (None, expected)
-                   for expected, actual in zip(recovery.account, session._known_account())):
-                session.stop()
-                raise RuntimeError('返厅原地恢复检测到账号已变化，已停止接续')
             player_ready, guild_ready = session.player is not None, session.guild is not None
             rpg = bridge._send_target(bridge.rpg_socket)
             rooms_ready = session.rooms_ready and not session.join_sync_pending
@@ -2440,7 +2428,7 @@ class AdventureRoomPlugin:
                 if not allowed(check_deadline=False):
                     return
             if recoverable and self._reattach_postbattle_bridge(
-                    bridge, session, self.generation, recovery.account,
+                    bridge, session, self.generation,
                     in_place=recovery, reason=f'返厅原地恢复超时：{reason}'):
                 return
             self._sync_pause()
@@ -2506,10 +2494,9 @@ class AdventureRoomPlugin:
                 and launch.background.status()['state'] == 'exited'
                 and self.battle_exit.close() is not False and launch.reset_terminal())
 
-    def _reattach_postbattle_bridge(self, bridge, session, generation, account, *, in_place=None,
+    def _reattach_postbattle_bridge(self, bridge, session, generation, *, in_place=None,
                                     reason='返厅后未收到大厅只读查询回执'):
-        character, _, uid = account
-        if not self.room_only or self.current_lobby_only or (character is None and uid is None):
+        if not self.room_only or self.current_lobby_only:
             return False
         if self.activity_stop.is_set():
             return True
@@ -2548,15 +2535,11 @@ class AdventureRoomPlugin:
                             or bridge._normal_account() != in_place.master
                             or not bridge.transport_usable and bridge._deferred_read is None):
                         return False
-                    if any(expected is not None and actual not in (None, expected)
-                           for expected, actual in zip(account, session._known_account())):
-                        session.stop()
-                        raise RuntimeError('返厅原地恢复检测到账号已变化，已停止接续')
                 if (session.phase != 'idle' or session.pending is not None or session.battle_return_pending
                         or session.joined_room is not None):
                     return False
                 now = time.monotonic()
-                self._postbattle_detach = _PostbattleDetach(lobby, identity, account, now,
+                self._postbattle_detach = _PostbattleDetach(lobby, identity, now,
                                                            now + max(_POSTBATTLE_DETACH_SECONDS, self.stall_seconds),
                                                            reason=reason,
                                                            recover_read=in_place is not None)
@@ -2623,7 +2606,6 @@ class AdventureRoomPlugin:
                     returned_at, report = session.battle_returned_at, session._returned_report
                     if returned_at is None:
                         raise GameRuntimeFailure(f'{reason}，原大厅连接已变化')
-                    self._postbattle_expected_account = recovery.account
                     session.invalidate('旧大厅会话已分离，正在重新挂接原大厅')
                     session.battle_returned_at, session._returned_report = returned_at, report
                     session.join_sync_pending = True
@@ -2668,18 +2650,12 @@ class AdventureRoomPlugin:
         with session.lock:
             if not session.running or session.phase != 'idle' or session.pending is not None:
                 raise RuntimeError('重新同步原大厅时发现账号或战斗状态变化，已停止接续')
-            same_account = self._confirm_postbattle_account(session, bridge)
-            shard_ready = not self.private_desktop or session.report_shard is not None
             account_ready = session.player is not None and session.guild is not None
             rooms_ready = session.rooms_ready and not session.join_sync_pending
-            if not same_account:
-                session.status = '已重新挂接原大厅，等待确认原账号'
-            elif not shard_ready:
-                session.status = '已重新挂接原大厅，等待确认当前角色的区服信息'
-            else:
+            if not account_ready or not rooms_ready:
                 session.status = '已重新挂接原大厅，等待新的挑战次数、战队和完整房间列表'
         if (bridge.master_socket is not None and bridge.rpg_socket is not None and bridge.rpg_authenticated
-                and same_account and shard_ready and account_ready and rooms_ready):
+                and account_ready and rooms_ready):
             if self.battle_exit.find_battle(bridge.pid) is not None:
                 raise RuntimeError('重新同步原大厅时发现已有战斗，已停止接续')
             with bridge.lock, session.lock:
@@ -2687,15 +2663,13 @@ class AdventureRoomPlugin:
                     return
                 if not session.running or session.phase != 'idle' or session.pending is not None:
                     raise RuntimeError('重新同步原大厅时发现账号或战斗状态变化，已停止接续')
-                if (self._confirm_postbattle_account(session, bridge) and not bridge.connection_lost
-                        and (not self.private_desktop or session.report_shard is not None)
-                        and bridge.session is not None and bridge.master_socket is not None
-                        and bridge.rpg_socket is not None and bridge.rpg_authenticated
+                if (not bridge.connection_lost and bridge.session is not None
+                        and bridge.master_socket is not None and bridge.rpg_socket is not None
+                        and bridge.rpg_authenticated
                         and session.player is not None and session.guild is not None
                         and session.rooms_ready and not session.join_sync_pending):
                     self._postbattle_resync_until = None
                     self._postbattle_resync_started_at = None
-                    self._postbattle_expected_account = None
                     session.postbattle_refresh_complete = True
                     self.disconnected_since = self.channel_waiting_since = None
                     session.status = '已重新同步原大厅的挑战次数、战队和房间列表，继续挂机'
@@ -2704,13 +2678,6 @@ class AdventureRoomPlugin:
             self._cleanup_message(f'返厅恢复：原大厅服务器状态已重新同步{elapsed}。')
             return
         if now >= self._postbattle_resync_until:
-            if not same_account:
-                reason = ('账号资料已回但缺少可核验的角色身份字段'
-                          if session.account_reply_seen else '账号资料未回')
-                session.stop()
-                raise RuntimeError(f'重新同步原大厅时未能确认是原账号{elapsed}：{reason}，已停止接续')
-            if not shard_ready:
-                raise GameRuntimeFailure(f'原大厅重新挂接后未能确认当前角色的区服信息{elapsed}')
             raise GameRuntimeFailure(f'原大厅重新挂接后未能同步挑战次数、战队和房间列表{elapsed}')
         if bridge.master_socket is None:
             bridge.probe_master(self.activity_stop)
@@ -2718,42 +2685,11 @@ class AdventureRoomPlugin:
         if not account_ready and now - self.last_master >= 1:
             self._query_lobby_account()
             self.last_master = now
-        if ((not same_account or not shard_ready)
-                and session.rift_identity_profile is not None and session.report_shard is None):
-            bridge.recover_rift_identity(self.activity_stop)
         if bridge.rpg_socket is None:
             bridge.probe_rpg(self.activity_stop)
         elif not rooms_ready and now - self.last_rooms >= self._refresh_interval(now):
             self._send('rpg', 'getRpgRoomList', [])
             self.last_rooms = now
-
-    def _confirm_postbattle_account(self, session, bridge):
-        character, shard, uid = self._postbattle_expected_account or (None, None, None)
-        fresh_uid = _account_number((session.raw_player or {}).get('uid'))
-        _, profile_character = session._rift_identity_profile or (None, None)
-        fresh_character = session.identity if session.identity is not None else profile_character
-        fresh_shard = session.report_shard
-        if ((character is not None and fresh_character not in (None, character))
-                or (character is not None and profile_character not in (None, character))
-                or uid is not None and fresh_uid not in (None, uid)
-                or shard is not None and fresh_shard not in (None, shard)):
-            session.stop()
-            raise RuntimeError('重新同步原大厅时检测到账号已变化，已停止接续')
-        if uid is not None and fresh_uid == uid:
-            # getClientRpgUserInfo 在延迟重挂后可能不再带 kingScuffleBean/charId。
-            # 服务器 uid 与返厅前一致、且没有矛盾的身份/区服字段时，即为同一账号；
-            # 恢复返厅前的角色与区服，供后续战报匹配和入房校验继续使用。
-            if character is not None and session.identity is None:
-                session.identity = character
-            # 原生桌面下恢复旧区服用于后续战报匹配；私有桌面必须用返厅后的新回包确认区服。
-            if shard is not None and fresh_shard is None and not self.private_desktop:
-                session.report_shard = shard
-            return True
-        if character is None:
-            return False
-        matched_character = fresh_character == character and (
-            profile_character == character or bridge.natural_login_seen is True)
-        return matched_character and (shard is None or fresh_shard == shard or uid is not None and fresh_uid == uid)
 
     def _reconcile_pending_join(self, now):
         session = self.session

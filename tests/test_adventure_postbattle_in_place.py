@@ -309,15 +309,6 @@ class AdventurePostbattleInPlaceTests(unittest.TestCase):
                 factory.assert_not_called()
                 self.bridge.close.assert_not_called()
 
-    def test_account_change_during_expired_battle_probe_stops_before_detach(self):
-        self.tick(100)
-        self.plugin.battle_exit.find_battle.side_effect = lambda _pid: self.observe_account(uid=222)
-        with patch.object(self.plugin, '_make_bridge') as factory, \
-                self.assertRaisesRegex(RuntimeError, '账号已变化'):
-            self.tick(120)
-        factory.assert_not_called()
-        self.bridge.close.assert_not_called()
-
     def test_reattached_complete_refresh_at_deadline_continues_without_second_attach(self):
         self.tick(100)
         replacement = self.replacement_bridge()
@@ -563,10 +554,3 @@ class AdventurePostbattleInPlaceTests(unittest.TestCase):
         self.assertEqual(self.requests, [])
         self.assertFalse(self.bridge.channel_entry_sent)
 
-    def test_reattached_account_reply_without_identity_has_its_own_reason(self):
-        self.observe_account(uid=None)
-        self.session.identity = self.session.report_shard = None
-        self.plugin._postbattle_resync_until = 120
-        self.plugin._postbattle_expected_account = (7, (1, 2), 111)
-        with self.assertRaisesRegex(RuntimeError, '账号资料已回.*缺少.*身份'):
-            self.plugin._resync_postbattle(120)
