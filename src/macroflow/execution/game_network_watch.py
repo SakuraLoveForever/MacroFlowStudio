@@ -186,6 +186,7 @@ class GameNetworkWatch:
         self.surface_epoch = None
         self.surface_pause_total = None
         self.desktop = None
+        self._desktop_borrowed = False
         self.previous_check = player.on_execution_check
         from .adventure_entry import AdventureEntry
         self.entry = AdventureEntry(capture_surface=self._capture_lobby_surface)
@@ -429,8 +430,11 @@ class GameNetworkWatch:
 
     def _release_surface(self):
         if self.desktop is not None:
-            self.desktop.close()
+            if not self._desktop_borrowed:
+                self.desktop.close()
             self.desktop = None
+        self._desktop_borrowed = False
+        self.entry.capture_desktop = None
         self.surface_epoch = None
 
     def _capture_lobby_surface(self, surface):
@@ -458,7 +462,12 @@ class GameNetworkWatch:
                 return None
             target = hwnd, info.client_size
             key = self.surface_epoch, self.surface_pause_total, target
-            image = self.client_capture.read(key, background_frame, hwnd, *info.client_size)
+            if self.entry.capture_desktop is not None:
+                from .adventure_entry import _private_background_frame
+                image = self.client_capture.read(key, _private_background_frame,
+                                                 self.entry.capture_desktop, hwnd, *info.client_size)
+            else:
+                image = self.client_capture.read(key, background_frame, hwnd, *info.client_size)
             return (image, hwnd) if image is not None else None
         return None
 
@@ -550,8 +559,20 @@ class GameNetworkWatch:
             if self.surface_epoch != epoch:
                 self._release_surface()
                 if binding.desktop_name is not None:
-                    from .adventure_desktop import BackgroundDesktop
-                    self.desktop = BackgroundDesktop(name=binding.desktop_name)
+                    from .workspace_instance import current_workspace
+                    workspace = current_workspace()
+                    if workspace is not None and getattr(workspace.desktop, 'name', None) == binding.desktop_name:
+                        self.desktop = workspace.desktop
+                        self._desktop_borrowed = True
+                    else:
+                        from .adventure_desktop import BackgroundDesktop
+                        self.desktop = BackgroundDesktop(name=binding.desktop_name)
+                        self._desktop_borrowed = False
+                    self.entry.capture_desktop = binding.desktop_name
+                else:
+                    self.desktop = None
+                    self._desktop_borrowed = False
+                    self.entry.capture_desktop = None
                 self.surface_epoch = epoch
             self.surface_pause_total = pause_total
             captures = (('client', self.client_capture), ('lobby', self.lobby_capture))

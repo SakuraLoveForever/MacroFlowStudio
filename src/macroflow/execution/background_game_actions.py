@@ -365,6 +365,8 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         if kind == 'lobby_chat_collapse':
             capture_options = {'capture_timeout': 2} if retry_chat else {}
             entry = AdventureEntry(template_reference_width=1024, **capture_options)
+            if recovery.desktop is not None:
+                entry.capture_desktop = recovery.desktop.name
             collapsed_frames = 0
             click_sent_at = None
             last_status = None

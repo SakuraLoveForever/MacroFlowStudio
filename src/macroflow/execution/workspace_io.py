@@ -4,6 +4,7 @@ from concurrent.futures import CancelledError, Future
 from contextlib import ExitStack, contextmanager
 from ctypes import wintypes
 from threading import Lock, Thread
+import time
 
 import win32gui
 
@@ -15,6 +16,8 @@ from .workspace_instance import current_workspace
 _user32 = ctypes.WinDLL('user32', use_last_error=True)
 _capture_lock = Lock()
 _capture_pending = None
+_CAPTURE_ATTEMPTS = 4
+_CAPTURE_RETRY_DELAY = 0.08
 
 
 def _desktop_windows(session):
@@ -193,10 +196,24 @@ def capture_workspace(region=None, *, cancel=None):
             result = Future()
 
             def capture():
+                last_error = None
                 try:
-                    with _desktop_thread(session):
-                        frame = _capture_desktop(session, region, cancel)
-                    result.set_result(frame)
+                    for attempt in range(_CAPTURE_ATTEMPTS):
+                        try:
+                            with _desktop_thread(session):
+                                frame = _capture_desktop(session, region, cancel)
+                        except CancelledError:
+                            raise
+                        except OSError as exc:
+                            last_error = exc
+                            if cancel is not None and cancel.is_set():
+                                raise CancelledError from exc
+                            if attempt + 1 < _CAPTURE_ATTEMPTS:
+                                time.sleep(_CAPTURE_RETRY_DELAY)
+                            continue
+                        result.set_result(frame)
+                        return
+                    result.set_exception(last_error or OSError('私有桌面截图失败'))
                 except Exception as exc:
                     result.set_exception(exc)
 

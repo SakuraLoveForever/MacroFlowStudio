@@ -1,5 +1,6 @@
 """Private workspace recognition reads only the selected desktop's windows."""
 from concurrent.futures import CancelledError
+from contextlib import nullcontext
 from threading import Event
 from types import SimpleNamespace
 from unittest import TestCase
@@ -122,6 +123,18 @@ class WorkspaceCaptureTests(TestCase):
         with patch.object(io.win32gui, 'ScreenToClient', return_value=(3, 3)), patch.object(
                 io.win32gui, 'ChildWindowFromPointEx', return_value=20):
             self.assertEqual(io.workspace_window_at_point(20, 15), 20)
+
+    def test_capture_workspace_retries_while_a_window_has_not_painted(self):
+        expected = np.zeros((4, 5, 3), np.uint8)
+        with patch.object(io, '_desktop_thread', lambda _session: nullcontext()), \
+                patch.object(io, '_capture_desktop', side_effect=[OSError('私有桌面窗口尚未返回有效内容帧'),
+                                                                 (expected, (0, 0), 'snapshot')]) as capture, \
+                patch.object(io, '_snapshot_is_current', return_value=True), \
+                patch.object(io, '_CAPTURE_RETRY_DELAY', 0):
+            frame, origin = io.capture_workspace((0, 0, 5, 4))
+        self.assertIs(frame, expected)
+        self.assertEqual(origin, (0, 0))
+        self.assertEqual(capture.call_count, 2)
 
     def test_capture_bgr_routes_workspace_before_using_mss(self):
         expected = np.zeros((3, 4, 3), np.uint8), (2, 1)

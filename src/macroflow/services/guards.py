@@ -147,6 +147,7 @@ class GuardService:
         self._last_hit_at = -1000.0
         self._observations: dict[str, str] = {}
         self._workspace_skipped: set[str] = set()
+        self._workspace_capture_failed_at: float | None = None
         self._module_stamp = self._module_file_stamp()
 
     @property
@@ -571,12 +572,40 @@ class GuardService:
                     area = self.screen_provider()
                     screen, origin = capture_bgr(tuple(area[key] for key in ('left', 'top', 'width', 'height')))
             except Exception as exc:
-                if only_present_keys is not None or any(guard.obj.get('action_module') is not None for guard in visual):
+                pending_visual = (only_present_keys is not None
+                                  or any(guard.obj.get('action_module') is not None for guard in visual))
+                if pending_visual and workspace is not None:
+                    # 登录/切页时私有桌面窗口可能还没产出第一帧；这是瞬时状态，
+                    # 不能立刻把整条工作流从第 1 行重启。超过容忍时间仍失败才上报。
+                    if self._workspace_capture_failed_at is None:
+                        self._workspace_capture_failed_at = now
+                        status = f'私有桌面全局检测：等待私有桌面窗口有效内容帧（{exc}）；暂不重启工作流。'
+                        if self._observations.get('_workspace_capture') != status:
+                            self._observations['_workspace_capture'] = status
+                            self._log(status)
+                        for visual_guard in self.guards:
+                            if (visual_guard.obj.get('recognize') or 'image') in {'none', 'process'}:
+                                continue
+                            visual_guard.hold_state.clear()
+                            visual_guard.match_since = visual_guard.match_data = None
+                            visual_guard.missing_since = visual_guard.recheck_started_at = None
+                            visual_guard.rechecked = False
+                    if now - self._workspace_capture_failed_at < 60:
+                        capture_failed = True
+                        for guard in visual:
+                            guard.last_error = str(exc)
+                    else:
+                        raise RuntimeError(f'全局模块截图异常：{exc}') from exc
+                elif pending_visual:
                     raise RuntimeError(f'全局模块截图异常：{exc}') from exc
-                capture_failed = True
-                for guard in visual:
-                    guard.last_error = str(exc)
-                self._log(f"全局检测截图失败：{exc}")
+                else:
+                    capture_failed = True
+                    for guard in visual:
+                        guard.last_error = str(exc)
+                    self._log(f"全局检测截图失败：{exc}")
+        if workspace is not None and not capture_failed:
+            self._workspace_capture_failed_at = None
+            self._observations.pop('_workspace_capture', None)
         if current_workspace() is not workspace:
             self._log('全局检测本轮已取消：截图期间执行桌面发生变化。')
             return None

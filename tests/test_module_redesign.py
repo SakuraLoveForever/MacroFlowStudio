@@ -379,6 +379,33 @@ class ModuleRedesignTests(unittest.TestCase):
         self.assertEqual(hit['guard_key'], 'ready')
         self.assertEqual(hit['kind'], 'success')
 
+    def test_workspace_global_guard_waits_through_transient_frame_unreadiness(self):
+        clock = [0.0]
+        service = GuardService(clock=lambda: clock[0])
+        module = schema.resolve_bound_module(self.module, {'r': self.recognition})
+        service.register_module('a', module)
+        service._recognition = Mock(return_value=(False, None, ''))
+        screen = (np.zeros((60, 100, 3), np.uint8), (10, 20))
+        workspace = object()
+        with patch('macroflow.execution.workspace_instance.current_workspace', return_value=workspace), \
+                patch('macroflow.services.guards.capture_bgr', side_effect=[OSError('尚未返回有效内容帧'), screen]) as capture:
+            self.assertIsNone(service.poll())
+            clock[0] = 0.2
+            self.assertIsNone(service.poll())
+        self.assertEqual(capture.call_count, 2)
+
+    def test_workspace_global_guard_still_fails_after_persistent_unreadiness(self):
+        clock = [0.0]
+        service = GuardService(clock=lambda: clock[0])
+        module = schema.resolve_bound_module(self.module, {'r': self.recognition})
+        service.register_module('a', module)
+        with patch('macroflow.execution.workspace_instance.current_workspace', return_value=object()), \
+                patch('macroflow.services.guards.capture_bgr', side_effect=OSError('尚未返回有效内容帧')):
+            self.assertIsNone(service.poll())
+            clock[0] = 60.1
+            with self.assertRaisesRegex(RuntimeError, '截图异常'):
+                service.poll()
+
     def test_global_exception_aborts_without_failure_actions(self):
         service = GuardService(clock=lambda: 0)
         module = schema.resolve_bound_module(self.module, {'r': self.recognition})

@@ -322,6 +322,11 @@ class AdventureRoomPlugin:
         self.login_cache = AdventureLoginCache()
         self.entry = AdventureEntry(template_reference_width=1024)
         self.network_entry = AdventureEntry(capture_timeout=2)
+        if self.recovery.desktop is not None:
+            # 工作区私有桌面：入口/断线检测帧必须从同一私有桌面读取，
+            # 不能在默认桌面调用 PrintWindow 导致读取空白或失败。
+            self.entry.capture_desktop = self.recovery.desktop.name
+            self.network_entry.capture_desktop = self.recovery.desktop.name
         self.auto_restart, self.stall_seconds = True, 20
         self.private_desktop = False
         self._private_battle = None
@@ -1034,6 +1039,8 @@ class AdventureRoomPlugin:
             self.session = candidate
             self.bridge = self._make_bridge(candidate, after_restart=fresh)
             self.entry = AdventureEntry(template_reference_width=1024)
+            if self.recovery.desktop is not None:
+                self.entry.capture_desktop = self.recovery.desktop.name
             self.entry_after_restart = False
             self.last_master = self.last_rooms = self.last_attach = -1000.0
             self.last_master_socket = self.last_rpg_socket = None
