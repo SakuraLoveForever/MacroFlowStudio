@@ -2177,7 +2177,7 @@ class AdventureRoomPlugin:
                     bridge.probe_rpg(self.activity_stop, before_post=allowed)
                     with bridge.lock, session.lock:
                         can_enter = allowed(need_account=True) and bridge.rpg_socket is None
-                    if can_enter and self.entry.step(self.recovery, self.activity_stop, now):
+                    if can_enter and self._step_entry(now):
                         bridge.enter_adventure(self.activity_stop,
                                                before_post=lambda: allowed(need_account=True))
                 except (SendContextChanged, InterruptedError, GameRuntimeFailure):
@@ -2260,7 +2260,7 @@ class AdventureRoomPlugin:
                 bridge.probe_rpg(self.activity_stop, before_post=allowed)
                 with bridge.lock:
                     can_enter = account_ready and same_account and allowed(need_account=True)
-                if can_enter and self.entry.step(self.recovery, self.activity_stop, now):
+                if can_enter and self._step_entry(now):
                     bridge.enter_adventure(self.activity_stop, before_post=lambda: allowed(need_account=True))
             elif channel[2] is not None and not rooms_ready and now - self.last_rooms >= self._refresh_interval(now):
                 self.last_rooms = now
@@ -2305,6 +2305,17 @@ class AdventureRoomPlugin:
         send = self._send if send is None else send
         send('master', 'getClientRpgUserInfo', [])
         send('master', 'getTeamInfo', [])
+
+    def _step_entry(self, now):
+        try:
+            return self.entry.step(self.recovery, self.activity_stop, now)
+        except RuntimeError as exc:
+            # move 消息超时说明按钮尚未按下，是瞬时窗口忙/超时；下一轮重新识别，
+            # 不把一次后台点击超时升级成整个工作流重启。
+            if getattr(exc, 'press_attempted', None) is False:
+                self.entry.status = f'冒险入口后台点击尚未发送（{exc}），稍后重试'
+                return False
+            raise
 
     def _begin_postbattle_in_place(self, bridge, now, *, channel_closed=False):
         session, lobby = self.session, self.recovery.lobby
@@ -2471,7 +2482,7 @@ class AdventureRoomPlugin:
                 with bridge.lock:
                     if not channel_allowed():
                         return
-                if self.entry.step(self.recovery, self.activity_stop, now):
+                if self._step_entry(now):
                     self._sync_pause()
                     bridge.enter_adventure(self.stop_event, before_post=channel_allowed, deadline=deadline)
             elif not rooms_ready and now - self.last_rooms >= self._refresh_interval(now):
@@ -3787,7 +3798,7 @@ class AdventureRoomPlugin:
             return
         if not self.current_lobby_only and (not self.room_only or self.entry_after_restart):
             self.failure_stage = '关闭登录资讯、活动和聊天遮挡并进入冒险板块'
-            ready = self.entry.step(self.recovery, self.activity_stop, now)
+            ready = self._step_entry(now)
             if not ordinary_poll_allowed():
                 return
             if not ready:
@@ -3825,7 +3836,7 @@ class AdventureRoomPlugin:
                 return
             # A raw channel request does not switch the client's local game mode.
             if (not self.current_lobby_only and self.session.player is not None and self.session.guild is not None
-                    and self.entry.step(self.recovery, self.activity_stop, now)):
+                    and self._step_entry(now)):
                 bridge.enter_adventure(self.activity_stop, **post_options)
             if not ordinary_poll_allowed():
                 return

@@ -580,6 +580,19 @@ class AdventurePluginTests(unittest.TestCase):
         self.assertEqual(session.raw_player['uid'], 222)
         self.assertEqual(session.next_request(129), ('rpg', 'createMultipleRpgTeam', [16, 2]))
 
+    def test_entry_move_timeout_without_press_retries_instead_of_restarting(self):
+        from macroflow.execution.adventure_entry import BackgroundClickTimeout
+        plugin = self.postbattle_quota_plugin()
+        plugin.entry.step = Mock(side_effect=BackgroundClickTimeout('move'))
+        self.assertFalse(plugin._step_entry(0))
+        self.assertIn('稍后重试', plugin.entry.status)
+        plugin.entry.step.assert_called_once()
+
+        pressed = self.postbattle_quota_plugin()
+        pressed.entry.step = Mock(side_effect=BackgroundClickTimeout('down'))
+        with self.assertRaises(BackgroundClickTimeout):
+            pressed._step_entry(0)
+
     def test_workflow_native_send_receipt_failure_requests_restart_without_return(self):
         plugin = self.loading_plugin()
         plugin.room_only = True
