@@ -392,6 +392,7 @@ class AdventureRoomPlugin:
         self.last_network_probe = -1000.0
         self._idle_rpg_recovery = None
         self._rpg_channel_grace = None
+        self._rpg_grace_probe_at = -1000.0
         self.network_popup_since = None
         self._network_popup_ticket = None
         self.loading_shell_since = None
@@ -1042,6 +1043,7 @@ class AdventureRoomPlugin:
             self._private_rpg_handoff = None
             self._idle_rpg_recovery = None
             self._rpg_channel_grace = None
+            self._rpg_grace_probe_at = -1000.0
             self._postbattle_detach = None
             self._postbattle_resync_started_at = None
             self._postbattle_resync_until = None
@@ -1338,7 +1340,8 @@ class AdventureRoomPlugin:
                                   rpg=self.bridge.rpg_socket is not None, now=now)
             if battle_exists and self.session.phase == 'idle' and self.recovery.waiting_until is not None:
                 self.recovery.waiting_until = now + 180
-        if self.recovery.waiting_until is not None and now >= self.recovery.waiting_until:
+        if (self.recovery.waiting_until is not None and now >= self.recovery.waiting_until
+                and self._rpg_channel_grace is None):
             with self.bridge.lock:
                 if self._idle_rpg_recovery is not None:
                     return True
@@ -1810,7 +1813,8 @@ class AdventureRoomPlugin:
                 # 战斗端刚退出：下一拍就去要最新房间列表，不等 15 秒轮询。
                 self.last_rooms = -1000.0
         if session.phase == 'exiting':
-            if not self.paused and self.bridge.connection_lost is True:
+            if (not self.paused and self.bridge.connection_lost is True
+                    and self._rpg_channel_grace is None):
                 self._recover_network('大厅或冒险连接已断开')
                 return True
             if not self.paused and self.recovery.lobby is not None and not self.recovery.lobby.is_running():
@@ -1893,7 +1897,7 @@ class AdventureRoomPlugin:
             return True
         if self.bridge.connection_lost is True and self._idle_rpg_recovery is None:
             if self._rpg_channel_grace is not None:
-                return True
+                return False  # 保留状态继续观察战斗/返厅，不把频道短暂切换当成致命断线
             self._recover_network('大厅或冒险连接已断开')
             return True
         returned_at = self.session.battle_returned_at
@@ -2052,14 +2056,17 @@ class AdventureRoomPlugin:
         if master[1] is None or channel[1] is None or channel[2] is None:
             return False
         with session.lock:
-            if not session.running or session.battle_returned_at is not None:
+            if not session.running:
                 return False
             if session.phase == 'joining':
                 eligible = session.pending is not None and session.pending[0] in JOIN_REQUESTS
+            elif session.phase == 'occupied':
+                eligible = (session.entered_at is not None and session.pending is None
+                            and not session.join_ack_missing)
+            elif session.phase == 'idle':
+                eligible = session.battle_returned_at is not None and session.pending is None
             else:
-                eligible = (session.phase == 'occupied' and session.entered_at is not None
-                            and not session.battle_loaded and not session.ended
-                            and session.pending is None and not session.join_ack_missing)
+                eligible = session.phase in ('leaving_team', 'exiting')
             if not eligible:
                 return False
             grace = self._rpg_channel_grace
@@ -2090,29 +2097,89 @@ class AdventureRoomPlugin:
         if restored:
             self._rpg_channel_grace = None
             self.last_rooms = -1000.0
+            self.disconnected_since = None
             with session.lock:
                 if session.status == grace.status:
-                    session.status = '冒险频道已恢复，继续当前进房与加载流程'
+                    session.status = '冒险频道已恢复，继续当前冒险流程'
+                if session.phase == 'idle' and session.battle_returned_at is not None:
+                    # 从恢复时刻重新计算返厅同步预算，避免拿旧的返厅时间立刻超时。
+                    session.battle_returned_at = now
+                    if session.quota_wait_started is not None:
+                        session.quota_wait_started = now
             return False
+        expired = False
+        phase = session.phase
         with session.lock:
-            current = (same_master and missing and session.running
-                       and session.phase in ('joining', 'occupied')
-                       and session.battle_returned_at is None)
-            if session.phase == 'occupied':
-                current = (current and session.entered_at is not None and session.pending is None
-                           and not session.join_ack_missing and not session.battle_loaded
-                           and not session.ended)
-            elif session.phase == 'joining':
-                current = (current and session.pending is not None
-                           and session.pending[0] in JOIN_REQUESTS)
-        if not current:
-            self._rpg_channel_grace = None
-            return False
-        if now < grace.deadline:
-            return False
-        self._rpg_channel_grace = None
-        self._recover_network(f'冒险频道断开后 {self.stall_seconds} 秒未恢复')
-        return True
+            if not same_master or not missing or not session.running:
+                self._rpg_channel_grace = None
+                return False
+            phase = session.phase
+            if phase == 'occupied':
+                active = True
+            elif phase == 'joining':
+                active = session.pending is not None and session.pending[0] in JOIN_REQUESTS
+            elif phase in ('leaving_team', 'exiting'):
+                active = True
+            elif phase == 'idle':
+                active = session.battle_returned_at is not None and session.pending is None
+            else:
+                active = False
+            if not active:
+                self._rpg_channel_grace = None
+                return False
+            previous_phase = grace.phase
+            if phase != previous_phase:
+                grace.phase = phase
+                if previous_phase == 'occupied' and phase == 'idle' and session.battle_returned_at is not None:
+                    grace.deadline = now + self.stall_seconds
+            if phase in ('occupied', 'exiting'):
+                try:
+                    battle_running = self.battle_exit.find_battle(bridge.pid) is not None
+                except BattleProcessPending:
+                    battle_running = True
+                except (psutil.Error, OSError):
+                    battle_running = False
+                if battle_running:
+                    # 已进入战斗后频道晚恢复不应把正在进行的对局重启掉；战斗退出后重新计时。
+                    grace.deadline = max(grace.deadline, now + self.stall_seconds)
+            if now >= grace.deadline:
+                self._rpg_channel_grace = None
+                expired = True
+        if expired:
+            self._recover_network(f'冒险频道断开后 {self.stall_seconds} 秒未恢复')
+            return True
+        if phase == 'idle':
+            with session.lock:
+                if session.quota_wait_started is not None:
+                    session.quota_wait_started = now
+            if now - self._rpg_grace_probe_at >= 1:
+                self._rpg_grace_probe_at = now
+                def allowed(*, need_account=False):
+                    with session.lock:
+                        return (self._rpg_channel_grace is grace and self.bridge is bridge
+                                and self.session is session and not self.paused
+                                and not self.stop_event.is_set() and not self.closed.is_set()
+                                and self.restart_requested is None and self.workflow_restart_reason is None
+                                and session.running and session.phase == 'idle'
+                                and session.battle_returned_at is not None and session.pending is None
+                                and (not need_account or session.player is not None and session.guild is not None))
+                try:
+                    with bridge.lock, session.lock:
+                        account_ready = session.player is not None and session.guild is not None
+                        master_target = bridge._send_target(bridge.master_socket)
+                    if not account_ready and master_target[1] is not None and allowed():
+                        for name in ('getClientRpgUserInfo', 'getTeamInfo'):
+                            bridge.send('master', name, [], self.activity_stop,
+                                        expected_target=master_target, before_post=allowed)
+                    bridge.probe_rpg(self.activity_stop, before_post=allowed)
+                    with bridge.lock, session.lock:
+                        can_enter = allowed(need_account=True) and bridge.rpg_socket is None
+                    if can_enter and self.entry.step(self.recovery, self.activity_stop, now):
+                        bridge.enter_adventure(self.activity_stop,
+                                               before_post=lambda: allowed(need_account=True))
+                except (SendContextChanged, InterruptedError, GameRuntimeFailure):
+                    pass
+        return False
 
     def _advance_idle_rpg_recovery(self, now):
         recovery = self._idle_rpg_recovery
@@ -3618,7 +3685,7 @@ class AdventureRoomPlugin:
             return
         if self._advance_without_room_list():
             return
-        if self.room_only:
+        if self.room_only and self._rpg_channel_grace is None:
             with self.bridge.lock:
                 if self._idle_rpg_recovery is not None:
                     return
@@ -3638,7 +3705,8 @@ class AdventureRoomPlugin:
             return
         with self.session.lock:
             quota_wait = self.session.quota_wait_started if self.session.phase == 'idle' else None
-        if quota_wait is not None and now - quota_wait >= self.stall_seconds:
+        if (quota_wait is not None and self._rpg_channel_grace is None
+                and now - quota_wait >= self.stall_seconds):
             reason = f'返回大厅后 {self.stall_seconds} 秒未收到最新战力和挑战次数'
             if self._can_restart_workflow or (self.recovery.root is not None and self.auto_restart):
                 self._restart_game(reason)
@@ -3678,7 +3746,8 @@ class AdventureRoomPlugin:
             awaiting_join = pending is not None and pending[0] in JOIN_REQUESTS
             reuse_during_loading = (self.recovery.page in ('client_loading', 'returning')
                                     and self.session.reusing_battle_team)
-            if not awaiting_join and not reuse_during_loading:
+            if (not awaiting_join and not reuse_during_loading
+                    and self._rpg_channel_grace is None):
                 if (self.auto_restart or self._can_restart_workflow) and self.recovery.stalled(now, self.stall_seconds):
                     self._restart_game('客户端持续停在加载、返回大厅或未响应状态')
                     return
@@ -3717,6 +3786,8 @@ class AdventureRoomPlugin:
                         self._send(*request)
         elif self.session.phase not in ('occupied', 'exiting') and self.battle_exit.process is not None:
             self.battle_exit.close()
+        if self._rpg_channel_grace is not None:
+            return  # 频道尚未恢复：继续观察战斗，但本轮不发送任何冒险频道请求
         def ordinary_poll_allowed():
             return (self.bridge is bridge and self._idle_rpg_recovery is None
                     and self.workflow_restart_reason is None)

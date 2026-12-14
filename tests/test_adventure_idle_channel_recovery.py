@@ -192,6 +192,56 @@ class AdventureIdleChannelRecoveryTests(unittest.TestCase):
         self.assertEqual(self.session.phase, 'occupied')
         self.assertTrue(self.session.running)
 
+    def test_channel_grace_keeps_observing_battle_loading_and_extends_during_battle(self):
+        self.session.phase = 'occupied'
+        self.session.pending = None
+        self.session.entered_at = 105
+        self.session.battle_loaded = False
+        self.session.joined_room = self.session.target = room('11')
+        self.bridge.socket_closed('rpg')
+        self.plugin.battle_exit.find_battle.return_value = 42
+        self.plugin.battle_exit.roster.return_value = [60]
+        self.plugin.battle_exit.roster_activity = None
+        self.plugin.battle_exit.vip_roster.return_value = None
+        self.plugin.battle_exit.leader.return_value = None
+        self.tick(119)
+        self.assertTrue(self.session.battle_loaded)
+        self.assertIsNone(self.plugin.workflow_restart_reason)
+        self.assertIsNotNone(self.plugin._rpg_channel_grace)
+        self.tick(130)
+        self.assertIsNone(self.plugin.workflow_restart_reason)
+        self.assertIsNotNone(self.plugin._rpg_channel_grace)
+        self.assertGreater(self.plugin._rpg_channel_grace.deadline, 130)
+        self.assertEqual(self.mutations(), [])
+
+    def test_channel_grace_handoff_after_battle_uses_fresh_resync_budget(self):
+        self.session.phase = 'occupied'
+        self.session.pending = None
+        self.session.entered_at = 105
+        self.session.battle_loaded = True
+        self.session.joined_room = self.session.target = room('11')
+        self.bridge.socket_closed('rpg')
+        self.clock.return_value = 130
+        self.session.confirm_battle_process_end()
+        self.assertEqual(self.session.phase, 'idle')
+        self.plugin.battle_exit.find_battle.return_value = None
+        self.tick(131)
+        grace = self.plugin._rpg_channel_grace
+        self.assertIsNotNone(grace)
+        self.assertEqual(grace.phase, 'idle')
+        self.assertEqual(grace.deadline, 151)
+        self.assertEqual(self.session.quota_wait_started, 131)
+        self.assertIsNone(self.plugin.workflow_restart_reason)
+        self.assertEqual(self.mutations(), [])
+        self.bridge.socket_tokens['rpg2'] = 5
+        self.bridge.observe('rpg2', 'in', {'functionName': 'callbackGetRpgRoomList',
+                                          'parameters': [[room('22')]]}, 2400)
+        self.tick(140)
+        self.assertIsNone(self.plugin._rpg_channel_grace)
+        self.assertEqual(self.session.battle_returned_at, 140)
+        self.assertEqual(self.session.quota_wait_started, 140)
+        self.assertIsNone(self.plugin.workflow_restart_reason)
+
     def test_pause_freezes_channel_grace_deadline(self):
         self.session.phase = 'joining'
         self.session.pending = ('joinRpgRoom', 105)
