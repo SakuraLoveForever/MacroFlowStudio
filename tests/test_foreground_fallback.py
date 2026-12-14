@@ -27,6 +27,23 @@ class ForegroundFallbackTests(unittest.TestCase):
         move.assert_called_once_with(150, 160)
         self.assertEqual(button.call_args_list, [call('left', True), call('left', False)])
 
+    def test_entry_foreground_mode_uses_real_click_without_background_post(self):
+        from macroflow.execution.adventure_entry import AdventureEntry
+        from macroflow.input import wininput
+        stopped = threading.Event()
+        rect = (100, 100, 1024, 650)
+        hit = {'center_x': 150, 'center_y': 160}
+        entry = AdventureEntry()
+        entry.foreground_mode = True
+        with patch.object(wininput, 'get_window_info', return_value=SimpleNamespace(window_rect=rect)), \
+                patch('win32gui.ScreenToClient', return_value=(50, 60)), \
+                patch('macroflow.execution.foreground_fallback.foreground_click_surface', return_value=True) as foreground, \
+                patch('win32gui.PostMessage') as post:
+            self.assertTrue(entry._click('聊天', hit, (None, (100, 100), 11, rect), stopped))
+        foreground.assert_called_once()
+        self.assertEqual(foreground.call_args.args[0:2], (11, (50, 60)))
+        post.assert_not_called()
+
     def test_fallback_stays_in_background_when_window_cannot_be_activated(self):
         from macroflow.input import wininput
         stopped = threading.Event()

@@ -154,7 +154,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                                entry_wait_enabled=False,
                                entry_wait_seconds=PLUGIN_ENTRY_WAIT_DEFAULT_SECONDS,
                                paused_seconds=lambda: 0.0, runtime_options=None,
-                               workflow_context=False, guard_context=None, background=False):
+                               workflow_context=False, guard_context=None, background=True):
     if kind not in ('king_scuffle_afk', 'lobby_popup_cleanup', 'lobby_chat_collapse',
                     'lobby_adventure_open'):
         raise ValueError('未知后台游戏插件')
@@ -292,15 +292,25 @@ def run_background_game_action(kind, *, stopped, wait, progress,
 
         token = SimpleNamespace(is_set=stopped, wait=release_wait)
         if guard_context is not None:
-            guard_context.bind(recovery, token)
+            guard_context.bind(recovery, token, foreground=not background)
 
         def click(entry, name, hit, frame):
             import pywintypes
             nonlocal click_attempted
             click_attempted = True
             try:
-                sent = entry._click(name, hit, frame, token)
-                if not sent and background and (recovery is None or recovery.desktop is None):
+                if background:
+                    sent = entry._click(name, hit, frame, token)
+                    if not sent and (recovery is None or recovery.desktop is None):
+                        try:
+                            import win32gui
+                            from .foreground_fallback import foreground_click_surface
+                            hwnd = frame[2]
+                            local = win32gui.ScreenToClient(hwnd, (int(hit['center_x']), int(hit['center_y'])))
+                            sent = foreground_click_surface(hwnd, local, token, hold_ms=50)
+                        except (OSError, TypeError):
+                            sent = False
+                else:
                     import win32gui
                     from .foreground_fallback import foreground_click_surface
                     hwnd = frame[2]
@@ -488,7 +498,13 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     if timed_out():
                         return finish_timeout(str(entry.status))
                     try:
-                        sent = entry.click_surface(surface, local, token)
+                        if background:
+                            sent = entry.click_surface(surface, local, token)
+                        else:
+                            from .foreground_fallback import foreground_click_surface
+                            sent = foreground_click_surface(surface.hwnd, local, token, hold_ms=50)
+                    except InterruptedError:
+                        raise
                     except InterruptedError:
                         raise
                     except BackgroundClickTimeout as exc:

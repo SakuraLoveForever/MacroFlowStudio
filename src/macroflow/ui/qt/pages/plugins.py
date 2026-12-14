@@ -26,6 +26,7 @@ from macroflow.core.workflow_plugins import (
     PROCESS_ABSENCE_RESTART, plugin_wait_options, process_absence_config,
     visible_background_plugins,
 )
+from macroflow.execution.background_policy import no_focus_enabled
 from macroflow.services import resident_services
 from macroflow.services.plugin_settings import get_plugin_settings, save_plugin_settings, validate_plugin_settings
 from macroflow.services.workflow import PLUGIN_LABELS
@@ -1173,6 +1174,7 @@ class PluginsPage(QWidget):
                 completed = run_background_game_action(
                     kind, stopped=stopped, wait=wait, progress=progress,
                     paused_seconds=lambda: self.context.playback.player._total_pause_seconds,
+                    background=no_focus_enabled(self.context.settings),
                     **plugin_wait_options(config),
                 )
                 self._background_status[kind] = (

@@ -83,9 +83,12 @@ def minimize_native_game_windows():
     folded = 0
     for process in processes:
         try:
-            directory = Path(process.exe()).resolve().parent
+            exe = process.exe()
+            if not isinstance(exe, str) or not exe:
+                continue  # 进程身份尚未就绪，下一轮再收起。
+            directory = Path(exe).resolve().parent
             minimize_game_windows(process, directory)
             folded += 1
-        except (ProcessError, OSError, RuntimeError):
+        except (ProcessError, OSError, RuntimeError, TypeError):
             continue
     return folded

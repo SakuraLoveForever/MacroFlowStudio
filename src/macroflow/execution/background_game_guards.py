@@ -27,10 +27,12 @@ class GuardFrame:
 class BackgroundGameGuard:
     def __init__(self):
         self.recovery = self.token = None
+        self.foreground_mode = False
         self.entry = AdventureEntry(template_reference_width=1024, capture_timeout=2)
 
-    def bind(self, recovery, token):
+    def bind(self, recovery, token, *, foreground=False):
         self.recovery, self.token = recovery, token
+        self.foreground_mode = bool(foreground)
         self.entry.capture_desktop = (recovery.desktop.name
                                      if recovery is not None and recovery.desktop is not None else None)
 
@@ -98,10 +100,18 @@ class BackgroundGameGuard:
                 left, top, width, height = current.window_rect
                 if not (left <= x < left + width and top <= y < top + height):
                     raise RuntimeError('后台游戏全局模块点击区域不在绑定窗口内，未发送输入')
-                sent = self.entry.click_surface(current, win32gui.ScreenToClient(current.hwnd, (x, y)), token,
-                    valid_source=lambda: self._source_current(frame),
-                    valid_release=lambda: frame.lobby.is_running(), expected_identity=frame.identity,
-                    hold_ms=hold_ms)
+                if self.foreground_mode and self.entry.capture_desktop is None:
+                    from .foreground_fallback import foreground_click_surface
+                    sent = foreground_click_surface(
+                        current.hwnd, win32gui.ScreenToClient(current.hwnd, (x, y)), token,
+                        hold_ms=hold_ms, expected_identity=frame.identity,
+                        valid_source=lambda: self._source_current(frame),
+                        valid_release=lambda: frame.lobby.is_running())
+                else:
+                    sent = self.entry.click_surface(current, win32gui.ScreenToClient(current.hwnd, (x, y)), token,
+                        valid_source=lambda: self._source_current(frame),
+                        valid_release=lambda: frame.lobby.is_running(), expected_identity=frame.identity,
+                        hold_ms=hold_ms)
             except (BackgroundClickTimeout, BackgroundClickUnconfirmed) as exc:
                 if token.is_set():
                     raise PlaybackStopped() from None

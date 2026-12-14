@@ -1042,7 +1042,8 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
         progress("已登记进程缺失重启守卫。")
         return
     if plugin == "adventure_rooms":
-        _run_adventure_rooms(playback, config, progress, recover_terminal=recover_terminal)
+        _run_adventure_rooms(playback, config, progress, recover_terminal=recover_terminal,
+                            background=native_background)
         return
     if plugin == 'ssjj_rift':
         _run_rift_rooms(playback, progress, recover_terminal=recover_terminal)
@@ -1050,7 +1051,8 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
     raise RuntimeError(f"未知工作流插件：{plugin or '未设置'}")
 
 
-def _run_adventure_rooms(playback, config: dict, progress, *, recover_terminal: bool = False) -> None:
+def _run_adventure_rooms(playback, config: dict, progress, *, recover_terminal: bool = False,
+                         background: bool = True) -> None:
     """Run the adventure room plugin until the workflow stops or it fails."""
     from types import SimpleNamespace
 
@@ -1085,7 +1087,7 @@ def _run_adventure_rooms(playback, config: dict, progress, *, recover_terminal: 
         room_only=True, auto_restart=False,
         stall_seconds=config['stall_seconds'], server_id=config['server_id'],
         private_desktop=private_desktop,
-        hide_after_battle=True,
+        hide_after_battle=background, background_execution=background,
     )
     _run_room_plugin(playback, plugin, progress, label=PLUGIN_LABELS['adventure_rooms'], activity='冒险挂机',
                      recover_terminal=recover_terminal)

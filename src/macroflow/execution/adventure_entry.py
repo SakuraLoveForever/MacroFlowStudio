@@ -195,6 +195,7 @@ class AdventureEntry:
         self.template_reference_width = template_reference_width
         self.capture_timeout = capture_timeout
         self.capture_desktop = capture_desktop
+        self.foreground_mode = False
         self.capture_surface = capture_surface or self._capture_surface
         self._paint_thread = None
         self._paint_future = None
@@ -437,6 +438,9 @@ class AdventureEntry:
         self._check(stopped)
         import win32gui
         local = win32gui.ScreenToClient(hwnd, (x, y))
+        if self.foreground_mode:
+            from .foreground_fallback import foreground_click_surface
+            return foreground_click_surface(hwnd, local, stopped, hold_ms=50)
         return self._click_client(hwnd, local, stopped, wait_for_dispatch=wait_for_dispatch)
 
     def click_surface(self, surface, local, stopped):

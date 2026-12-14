@@ -333,6 +333,7 @@ class AdventureRoomPlugin:
         self._startup_battles = None
         self._leftover_close = None
         self.hide_after_battle = False
+        self.background_execution = True
         self.paused = False
         self.pause_started = None
         self.pause_generation = 0
@@ -408,7 +409,8 @@ class AdventureRoomPlugin:
               stall_seconds=20, server_id=1, private_desktop=False,
               hide_after_battle=False, room_only=False, peer_level_enabled=True,
               peer_vip_enabled=True, min_peer_vip=7, difficulty_ids=None, chapter_sort='desc',
-              chapter_minutes=None, prefer_current_server=False, _session_factory=RoomSession):
+              chapter_minutes=None, prefer_current_server=False, background_execution=True,
+              _session_factory=RoomSession):
         if not self.lifecycle_lock.acquire(blocking=False):
             raise RuntimeError('冒险自动进房正在初始化或收尾，请稍后再启动；F12 可取消')
         try:
@@ -449,7 +451,9 @@ class AdventureRoomPlugin:
                             difficulty_ids=difficulty_ids)
             candidate.notify = self._notify
             self.private_desktop = private_desktop
-            self.hide_after_battle = hide_after_battle or room_only
+            self.background_execution = bool(background_execution)
+            self.hide_after_battle = (hide_after_battle or room_only) and self.background_execution
+            self.entry.foreground_mode = (not self.background_execution and not private_desktop)
             self.room_only = room_only
             self.prefer_current_server = prefer_current_server
             self.workflow_restart_reason = None
@@ -892,7 +896,7 @@ class AdventureRoomPlugin:
         self.stall_seconds = config['stall_seconds']
         if not self.private_desktop and not self.prefer_current_server:
             self.recovery.target_server_id = config['server_id']
-        self.hide_after_battle = config['hide_after_battle'] or self.room_only
+        self.hide_after_battle = (config['hide_after_battle'] or self.room_only) and self.background_execution
         # The current desktop cannot be moved while its process is running.
         self._selection_stamp = stamp
 
@@ -1036,6 +1040,7 @@ class AdventureRoomPlugin:
             self.session = candidate
             self.bridge = self._make_bridge(candidate, after_restart=fresh)
             self.entry = AdventureEntry(template_reference_width=1024)
+            self.entry.foreground_mode = (not self.background_execution and not self.private_desktop)
             if self.recovery.desktop is not None:
                 self.entry.capture_desktop = self.recovery.desktop.name
             self.entry_after_restart = False
@@ -1617,6 +1622,8 @@ class AdventureRoomPlugin:
 
     def _keep_game_minimized(self, now):
         """执行期间把游戏窗口收进任务栏，用户前台照常干活。"""
+        if not self.background_execution:
+            return  # 后台执行未勾选时保持正常前景界面，不隐藏窗口。
         if self.private_desktop or self.recovery.desktop is not None:
             return  # Private windows must keep rendering for background entry capture.
         battle_page = self.recovery.page in ('joining', 'battle_loading', 'battle')
