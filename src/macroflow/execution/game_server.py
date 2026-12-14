@@ -19,7 +19,7 @@ from .adventure_recovery import (
     AdventureRecovery, GAME_NAMES, SERVERS, game_processes, microclient_launch_env, resume_url, server_id_value,
 )
 from .background_game_actions import GameConnectionLost
-from .background_policy import NoFocusError
+from .background_policy import NoFocusError, minimize_native_game_windows
 from .game_network_watch import (
     LOBBY_STARTUP_SECONDS, game_launch_interrupted, publish_game_binding,
 )
@@ -237,7 +237,7 @@ class _LobbyAccountConfirmation:
 
 
 def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_seconds,
-                     existing_client_only, confirmation, game_dir=None):
+                     existing_client_only, confirmation, game_dir=None, background=False):
     workspace = current_workspace()
     workspace_desktop = workspace.desktop if workspace is not None else None
     last_error = None
@@ -289,6 +289,8 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
 
     progress(f'等待确认{SERVERS[server_id]}大厅')
     while wait(0) and not stopped():
+        if background and workspace_desktop is None:
+            minimize_native_game_windows()
         active = game_processes(GAME_NAMES) if not attempted else ()
         if stopped():
             return
@@ -380,11 +382,11 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
 
 
 def enter_game_server(server_id, *, stopped, wait, progress, existing_client_only=False,
-                      paused_seconds=lambda: 0, game_dir=None):
+                      paused_seconds=lambda: 0, game_dir=None, background=False):
     server_id = server_id_value(server_id)
     if stopped() or not wait(0) or stopped():
         return
     with closing(AdventureRecovery()) as recovery, closing(_LobbyAccountConfirmation(stopped, wait, paused_seconds)) as confirmation:
         _wait_for_server(recovery, server_id, stopped=stopped, wait=wait, progress=progress,
                          paused_seconds=paused_seconds, existing_client_only=existing_client_only,
-                         confirmation=confirmation, game_dir=game_dir)
+                         confirmation=confirmation, game_dir=game_dir, background=background)

@@ -1,7 +1,7 @@
 """UI-independent workflow execution using the shared playback service."""
 from __future__ import annotations
 
-from macroflow.execution.background_policy import NoFocusError, player_no_focus
+from macroflow.execution.background_policy import NoFocusError, player_no_focus, player_private_desktop
 from macroflow.execution.private_execution import is_private_execution
 
 import copy
@@ -992,6 +992,7 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
                           recover_terminal: bool = False) -> bool | None:
     plugin = str(step.get("plugin") or "")
     config = get_plugin_settings(plugin)
+    native_background = player_no_focus(playback.player) and not player_private_desktop(playback.player)
     stopped = lambda: playback.player.stop_event.is_set()
 
     def wait(seconds: float) -> bool:
@@ -1020,14 +1021,14 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
         from macroflow.execution.game_server import enter_game_server
         enter_game_server(config.get("server_id", 1), stopped=stopped, wait=wait,
                           progress=progress, existing_client_only=step.get("existing_client_only") is True,
-                          paused_seconds=lambda: playback.player._total_pause_seconds)
+                          paused_seconds=lambda: playback.player._total_pause_seconds, background=native_background)
         return
     if plugin in BACKGROUND_GAME_PLUGINS:
         return run_background_game_action(
             plugin, stopped=stopped, wait=wait, progress=progress,
             paused_seconds=lambda: playback.player._total_pause_seconds,
             runtime_options=lambda: get_plugin_settings(plugin),
-            workflow_context=True,
+            workflow_context=True, background=native_background,
             **plugin_wait_options(config),
         )
     if plugin == PROCESS_ABSENCE_RESTART:

@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from macroflow.execution import background_policy as policy
 from macroflow.execution import ssjj_navigation as navigation
@@ -31,6 +31,19 @@ class BackgroundPolicyTests(unittest.TestCase):
         self.assertFalse(navigation._background_input_ready(SimpleNamespace(_background_no_focus=False)))
         self.assertFalse(navigation._background_input_ready(SimpleNamespace()))
         self.assertFalse(navigation._background_input_ready(Mock(spec=[])))
+
+    def test_native_background_folds_each_game_process_with_its_directory(self):
+        client, lobby = Mock(), Mock()
+        client.exe.return_value = 'C:/Game/MicroClient64/MicroClient.exe'
+        lobby.exe.return_value = 'C:/Game/Lobby/AirLobbyPreloader.exe'
+        with patch('macroflow.execution.adventure_recovery.game_processes',
+                   return_value=[client, lobby]), \
+                patch('macroflow.execution.adventure_recovery.minimize_game_windows') as minimize:
+            self.assertEqual(policy.minimize_native_game_windows(), 2)
+        self.assertEqual(minimize.call_count, 2)
+        self.assertEqual([call.args[0] for call in minimize.call_args_list], [client, lobby])
+        self.assertEqual([call.args[1].name for call in minimize.call_args_list],
+                         ['MicroClient64', 'Lobby'])
 
 
 if __name__ == '__main__':

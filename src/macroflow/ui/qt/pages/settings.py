@@ -897,7 +897,7 @@ class SettingsPage(QWidget):
             ('focus_mode_enabled', '执行时锁定键鼠', 'F8 暂停，F12 紧急停止。', False),
             ('switch_english_input_enabled', '切换英语输入法', '执行时切换到英语输入状态', False),
             (PRIVATE_DESKTOP_KEY, '私有桌面', '在独立桌面执行；F7 切换查看或返回', DEFAULT_PRIVATE_DESKTOP),
-            (NO_FOCUS_KEY, '后台优先', '能后台就后台，必要动作才切到前台', DEFAULT_NO_FOCUS),
+            (NO_FOCUS_KEY, '后台执行', '在原生桌面后台运行并自动收起游戏窗口；与私有桌面独立', DEFAULT_NO_FOCUS),
         ):
             toggle = self._check(key, title, default)
             toggle.setToolTip(description)

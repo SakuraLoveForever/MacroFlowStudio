@@ -157,7 +157,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                                entry_wait_enabled=False,
                                entry_wait_seconds=PLUGIN_ENTRY_WAIT_DEFAULT_SECONDS,
                                paused_seconds=lambda: 0.0, runtime_options=None,
-                               workflow_context=False):
+                               workflow_context=False, background=False):
     if kind not in ('king_scuffle_afk', 'lobby_popup_cleanup', 'lobby_chat_collapse',
                     'lobby_adventure_open'):
         raise ValueError('未知后台游戏插件')
@@ -214,6 +214,9 @@ def run_background_game_action(kind, *, stopped, wait, progress,
         result = wait(seconds)
         if not result or stopped():
             return False
+        if background and (recovery is None or recovery.desktop is None):
+            from .background_policy import minimize_native_game_windows
+            minimize_native_game_windows()
         if recovery is not None and recovery.lobby is not None and not recovery.lobby.is_running():
             raise GameConnectionLost('本次游戏大厅进程已关闭')
         if recovery is not None and recovery.client is not None and not recovery.client.is_running():

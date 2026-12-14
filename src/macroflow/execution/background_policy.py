@@ -1,5 +1,6 @@
 """Background execution policy shared by settings, execution start and navigation."""
 from contextlib import contextmanager
+from pathlib import Path
 
 from psutil import Error as ProcessError
 from pywintypes import error as WindowsError
@@ -69,3 +70,22 @@ def game_input_requires_background(player, hwnd):
     return vars(player).get('_game_windows_no_focus') is True and (
         hwnd is None or is_game_window(hwnd)
     )
+
+
+def minimize_native_game_windows():
+    """Fold native-desktop game windows into the background without touching focus."""
+    from .adventure_recovery import GAME_NAMES, game_processes, minimize_game_windows
+
+    try:
+        processes = game_processes(GAME_NAMES)
+    except (ProcessError, OSError):
+        return 0
+    folded = 0
+    for process in processes:
+        try:
+            directory = Path(process.exe()).resolve().parent
+            minimize_game_windows(process, directory)
+            folded += 1
+        except (ProcessError, OSError, RuntimeError):
+            continue
+    return folded

@@ -6,7 +6,8 @@ editor windows, and forwards worker-thread service events through Qt signals.
 from __future__ import annotations
 
 from macroflow.execution.background_policy import (
-    apply_policy as apply_background_policy, player_no_focus, player_private_desktop, private_desktop_enabled,
+    apply_policy as apply_background_policy, no_focus_enabled, player_no_focus, player_private_desktop,
+    private_desktop_enabled,
 )
 from macroflow.execution.private_execution import is_private_execution
 
@@ -818,8 +819,9 @@ class AppContext(QObject):
         """执行前切到设置页配置的「执行前分辨率」样式；没配置就什么都不做。"""
         from macroflow.execution.workspace_instance import current_workspace
 
-        if current_workspace() is not None or private_desktop_enabled(self.settings):
-            return
+        if (current_workspace() is not None or private_desktop_enabled(self.settings)
+                or no_focus_enabled(self.settings)):
+            return  # 后台执行/私有桌面不改前台显示分辨率
 
         from macroflow.services.workflow import _apply_resolution
 
@@ -889,7 +891,7 @@ class AppContext(QObject):
         elif player_private_desktop(self.playback.player):
             mode = '私有桌面（全部操作在私有桌面执行，按 F7 可切换查看）'
         elif player_no_focus(self.playback.player):
-            mode = '后台优先（支持后台的动作继续后台；需要前台的动作才切前台）'
+            mode = '后台执行（原生桌面后台运行并自动隐藏游戏窗口）'
         else:
             mode = '允许前台（必要时会激活游戏窗口）'
         self._append_log(f'本次执行输入方式：{mode}')
