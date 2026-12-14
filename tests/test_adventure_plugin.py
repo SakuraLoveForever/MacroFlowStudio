@@ -517,9 +517,13 @@ class AdventurePluginTests(unittest.TestCase):
     def test_postbattle_pending_native_detach_is_bounded_and_keeps_old_owner(self):
         plugin, old, _, factory, clock, detach, _ = self.postbattle_pending_native_detach()
         self.assertTrue(plugin._refresh_postbattle_quota(100))
-        clock.return_value = 137
+        old_limit = clock.return_value
+        clock.return_value = old_limit + 20 - 1
+        plugin.tick(old_limit + 20 - 1)
+        factory.assert_not_called()
+        clock.return_value = old_limit + 20
         with self.assertRaisesRegex(GameRuntimeFailure, '旧大厅.*分离.*超时'):
-            plugin.tick(137)
+            plugin.tick(old_limit + 20)
 
         detach.assert_called_once()
         self.assertIs(plugin.bridge, old)

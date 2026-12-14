@@ -116,6 +116,17 @@ class _IdleRpgRecovery:
 
 
 @dataclass
+class _RpgChannelGrace:
+    bridge: AdventureBridge
+    session: RoomSession
+    master: tuple
+    generation: int
+    phase: str
+    deadline: float
+    status: str
+
+
+@dataclass
 class _AdventureBattleProbe:
     session: RoomSession
     bridge: AdventureBridge
@@ -380,6 +391,7 @@ class AdventureRoomPlugin:
         self.battle_tcp_identity, self.battle_tcp_seen = None, False
         self.last_network_probe = -1000.0
         self._idle_rpg_recovery = None
+        self._rpg_channel_grace = None
         self.network_popup_since = None
         self._network_popup_ticket = None
         self.loading_shell_since = None
@@ -584,6 +596,8 @@ class AdventureRoomPlugin:
                     handoff.loading_tcp_absences = 0
                 if self._idle_rpg_recovery is not None:
                     self._idle_rpg_recovery.deadline += elapsed
+                if self._rpg_channel_grace is not None:
+                    self._rpg_channel_grace.deadline += elapsed
                 if self.session.pending is not None:
                     name, deadline = self.session.pending
                     self.session.pending = (name, deadline + elapsed)
@@ -1027,6 +1041,7 @@ class AdventureRoomPlugin:
             self._private_shard_wait = None
             self._private_rpg_handoff = None
             self._idle_rpg_recovery = None
+            self._rpg_channel_grace = None
             self._postbattle_detach = None
             self._postbattle_resync_started_at = None
             self._postbattle_resync_until = None
@@ -1877,6 +1892,8 @@ class AdventureRoomPlugin:
             self._recover_network('本次游戏大厅进程已关闭')
             return True
         if self.bridge.connection_lost is True and self._idle_rpg_recovery is None:
+            if self._rpg_channel_grace is not None:
+                return True
             self._recover_network('大厅或冒险连接已断开')
             return True
         returned_at = self.session.battle_returned_at
@@ -2013,6 +2030,89 @@ class AdventureRoomPlugin:
             session.status = '冒险频道已断开，正在原大厅恢复频道与房间列表'
             self.last_master = self.last_rooms = -1000.0
             return True
+
+    def _begin_rpg_channel_grace(self, bridge, now):
+        """Give an in-room rpg channel replacement a bounded recovery window.
+
+        Called under the bridge lock before the old socket identity is removed.
+        Join/loading state, target and pending request stay untouched; the old
+        channel is never reused and the unanswered request is never resent.
+        """
+        session = self.session
+        if (not self.room_only or self.current_lobby_only or bridge is not self.bridge
+                or bridge.receiver is not session or bridge.session is None
+                or bridge.script is None or bridge.process_identity is None
+                or self.stop_event.is_set() or self.closed.is_set()
+                or self.restart_requested is not None or self.workflow_restart_reason is not None
+                or self._postbattle_detach is not None or self._postbattle_resync_until is not None
+                or self._postbattle_in_place is not None):
+            return False
+        master = bridge._send_target(bridge.master_socket)
+        channel = bridge._send_target(bridge.rpg_socket)
+        if master[1] is None or channel[1] is None or channel[2] is None:
+            return False
+        with session.lock:
+            if not session.running or session.battle_returned_at is not None:
+                return False
+            if session.phase == 'joining':
+                eligible = session.pending is not None and session.pending[0] in JOIN_REQUESTS
+            else:
+                eligible = (session.phase == 'occupied' and session.entered_at is not None
+                            and not session.battle_loaded and not session.ended
+                            and session.pending is None and not session.join_ack_missing)
+            if not eligible:
+                return False
+            grace = self._rpg_channel_grace
+            if grace is not None:
+                return (grace.bridge is bridge and grace.session is session and grace.master == master)
+            self._rpg_channel_grace = _RpgChannelGrace(
+                bridge, session, master, bridge.rpg_generation, session.phase,
+                now + self.stall_seconds,
+                '冒险频道正在重连，已保留当前进房与加载进度，等待频道恢复')
+            session.status = self._rpg_channel_grace.status
+            return True
+
+    def _advance_rpg_channel_grace(self, now):
+        grace = self._rpg_channel_grace
+        if grace is None:
+            return False
+        bridge, session = self.bridge, self.session
+        if (bridge is not grace.bridge or session is not grace.session
+                or self.closed.is_set() or self.stop_event.is_set()
+                or self.restart_requested is not None):
+            self._rpg_channel_grace = None
+            return False
+        with bridge.lock:
+            restored = (bridge.rpg_socket is not None and bridge.rpg_authenticated
+                        and bridge.rpg_generation > grace.generation and not bridge.connection_lost)
+            same_master = bridge._send_target(bridge.master_socket) == grace.master
+            missing = bridge.rpg_socket is None
+        if restored:
+            self._rpg_channel_grace = None
+            self.last_rooms = -1000.0
+            with session.lock:
+                if session.status == grace.status:
+                    session.status = '冒险频道已恢复，继续当前进房与加载流程'
+            return False
+        with session.lock:
+            current = (same_master and missing and session.running
+                       and session.phase in ('joining', 'occupied')
+                       and session.battle_returned_at is None)
+            if session.phase == 'occupied':
+                current = (current and session.entered_at is not None and session.pending is None
+                           and not session.join_ack_missing and not session.battle_loaded
+                           and not session.ended)
+            elif session.phase == 'joining':
+                current = (current and session.pending is not None
+                           and session.pending[0] in JOIN_REQUESTS)
+        if not current:
+            self._rpg_channel_grace = None
+            return False
+        if now < grace.deadline:
+            return False
+        self._rpg_channel_grace = None
+        self._recover_network(f'冒险频道断开后 {self.stall_seconds} 秒未恢复')
+        return True
 
     def _advance_idle_rpg_recovery(self, now):
         recovery = self._idle_rpg_recovery
@@ -2383,7 +2483,8 @@ class AdventureRoomPlugin:
                     return False
                 now = time.monotonic()
                 self._postbattle_detach = _PostbattleDetach(lobby, identity, account, now,
-                                                           now + _POSTBATTLE_DETACH_SECONDS, reason=reason,
+                                                           now + max(_POSTBATTLE_DETACH_SECONDS, self.stall_seconds),
+                                                           reason=reason,
                                                            recover_read=in_place is not None)
                 self._postbattle_in_place = None
                 self._postbattle_resync_until = self._postbattle_resync_started_at = None
@@ -3131,6 +3232,8 @@ class AdventureRoomPlugin:
         now = self.pause_started if self.pause_started is not None else time.monotonic()
         if self._begin_postbattle_in_place(bridge, now, channel_closed=True):
             return True
+        if not self.private_desktop and self._begin_rpg_channel_grace(bridge, now):
+            return True
         if (not self.room_only or self.current_lobby_only or not self.private_desktop
                 or self.stop_event.is_set() or self.closed.is_set() or self.restart_requested is not None):
             return False
@@ -3432,10 +3535,12 @@ class AdventureRoomPlugin:
         if self.stop_event.is_set():
             self.battle_exit.cancel()
             return
+        if self._advance_rpg_channel_grace(now):
+            return
         if self.room_only:
             # The launcher can show the battle updater before Unity or page classification is ready.
             self._keep_game_minimized(now)
-        if self._recover_timed_out_join(now):
+        if self._rpg_channel_grace is None and self._recover_timed_out_join(now):
             self._replay_stalled_join(now)
             return
         self._join_recovery_since = None

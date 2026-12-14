@@ -335,6 +335,21 @@ class AdventurePostbattleInPlaceTests(unittest.TestCase):
         self.assertIsNone(self.plugin._postbattle_resync_until)
         factory.assert_called_once_with(self.session)
 
+    def test_postbattle_detach_uses_session_stall_budget(self):
+        self.drop_next_receipt = True
+        self.tick(100)
+        del self.bridge.close
+        self.bridge._detach_retired_session = Mock(side_effect=LobbyDetachPending('仍在分离'))
+        self.tick(120)
+        detach = self.plugin._postbattle_detach
+        self.assertIsNotNone(detach)
+        self.assertEqual(detach.deadline - detach.started_at, 20)
+        self.tick(128)
+        self.assertIsNotNone(self.plugin._postbattle_detach)
+        self.assertIsNone(self.plugin.workflow_restart_reason)
+        with self.assertRaisesRegex(GameRuntimeFailure, '旧大厅会话分离超时'):
+            self.tick(140)
+
     def test_pause_after_expired_receipt_lookup_prevents_detach_and_replay(self):
         self.drop_next_receipt = True
         self.tick(100)
