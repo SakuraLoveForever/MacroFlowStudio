@@ -28,6 +28,7 @@ class ServerLoginProofTests(unittest.TestCase):
                 owner.bridges.append(self)
                 self.receiver = receiver
                 self.master_socket = 'master'
+                self.master_probe_status = '已确认账号连接'
                 self.master_probed_sockets = set()
                 self.closed = False
                 self.transport_usable = True

@@ -13,7 +13,7 @@ import pywintypes
 from macroflow.input.game_window_focus import game_focus_protection_enabled
 
 from .adventure_desktop import launch_on_user_desktop
-from .adventure_bridge import LobbyDetachPending
+from .adventure_bridge import LobbyAttachTransportError, LobbyDetachPending
 from .adventure_login_cache import AdventureLoginCache
 from .adventure_recovery import (
     AdventureRecovery, GAME_NAMES, SERVERS, game_processes, microclient_launch_env, resume_url, server_id_value,
@@ -171,6 +171,8 @@ class _LobbyAccountConfirmation:
         self.bridge = self.identity = None
         self.failed = self.confirmed = self.query_posted = False
         self.account_verified = False
+        self.attach_retried = False
+        self.status = '等待匹配的区服大厅'
 
     def wall_deadline(self):
         return self.deadline + self.paused_seconds()
@@ -181,9 +183,13 @@ class _LobbyAccountConfirmation:
 
     def close(self):
         self.cancelled.set()
+        self._close_bridge()
+
+    def _close_bridge(self):
         if self.bridge is not None:
             # closed cancels transport; only close() returning confirms native retirement.
             self.bridge.close(detach_timeout=0.)
+            self.bridge = None
 
     def ready(self, lobby):
         if (self.failed or not self.wait(0) or self.stopped() or game_launch_interrupted()
@@ -196,12 +202,14 @@ class _LobbyAccountConfirmation:
             return True
         try:
             if self.account_verified:
+                self.status = '等待大厅通信解绑完成'
                 self.close()
                 self.confirmed = True
                 return not self.stopped() and not game_launch_interrupted() and time.monotonic() < self.wall_deadline()
             if not self.can_query():
                 return False
             if self.bridge is None:
+                self.status = '挂接大厅通信'
                 self.identity = identity
                 receiver = SeasonWeeklyClient()
                 receiver.stopped = self.stop
@@ -210,7 +218,9 @@ class _LobbyAccountConfirmation:
                                     deadline=self.wall_deadline(), stopped=self.stop)
             bridge = self.bridge
             if not self.can_query() or not bridge.transport_usable:
+                self.status = '大厅通信不可用，尚未确认账号'
                 return False
+            self.status = bridge.master_probe_status
             if bridge.adventure_user_id is None:
                 if bridge.master_socket is None:
                     bridge.probe_master(self.stop, before_post=self.can_query, read_deadline=self.wall_deadline())
@@ -225,13 +235,27 @@ class _LobbyAccountConfirmation:
                                 before_post=mark_posted, read_deadline=self.wall_deadline())
             if bridge.adventure_user_id is not None and bridge.transport_usable and self.can_query():
                 self.account_verified = True
+                self.status = '等待大厅通信解绑完成'
                 self.close()
                 self.confirmed = True
                 return not self.stopped() and not game_launch_interrupted() and time.monotonic() < self.wall_deadline()
+        except LobbyAttachTransportError:
+            # connect's typed transport failure precedes ownership of a native session.
+            # Retire this bridge before allowing one later poll to attach again. Never
+            # retry queries or uncertain sends, or cancel the shared confirmation stop.
+            self._close_bridge()
+            self.status = '本地大厅挂接连接异常（LobbyAttachTransportError）'
+            if not self.attach_retried:
+                self.attach_retried = True
+                self.status += '，下一轮重试一次'
+            else:
+                self.failed = True
+                self.status += '；重试仍失败，请停止工作流后重启 MacroFlow'
         except LobbyDetachPending:
             # Keep polling this exact native detach instead of poisoning confirmed account evidence.
             return False
-        except (RuntimeError, OSError, ValueError, psutil.Error):
+        except (RuntimeError, OSError, ValueError, psutil.Error) as exc:
+            self.status = f'{self.status}失败（{type(exc).__name__}）'
             self.failed = True
         return False
 
@@ -270,6 +294,16 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
     milestone = time.monotonic() - paused_seconds() + LOBBY_STARTUP_SECONDS
     started_at = confirmation.started_at
     reported_wait = False
+    reported_confirmation = None
+
+    def account_ready(lobby):
+        nonlocal reported_confirmation
+        ready = confirmation.ready(lobby)
+        phase = re.sub(r'\d+', '#', str(confirmation.status))
+        if not ready and phase != reported_confirmation:
+            reported_confirmation = phase
+            progress(f'大厅账号确认：{confirmation.status}')
+        return ready
 
     def interrupted():
         return stopped() or game_launch_interrupted()
@@ -320,7 +354,7 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
                         and _same_running_process(client, recovery.client)
                         and _same_running_process(client, _starting_client(executable))
                         and (not attempted or _launch_alive(launched))
-                        and confirmation.ready(lobby)
+                        and account_ready(lobby)
                         and _lobby_unchanged(lobby)
                         and _same_running_process(client, recovery.client)
                         and not interrupted()):
@@ -371,7 +405,8 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
         waited = time.monotonic() - paused_seconds() - started_at
         if waited >= LOBBY_WAIT_LIMIT_SECONDS and not stopped():
             raise GameConnectionLost(
-                f'{SERVERS[server_id]}大厅等待超时（{int(waited)} 秒未确认登录），按断线处理重跑工作流')
+                f'{SERVERS[server_id]}大厅等待超时（{int(waited)} 秒未确认登录），'
+                f'确认状态：{confirmation.status}；按断线处理重跑工作流')
         if not reported_wait and time.monotonic() - paused_seconds() >= milestone and not stopped():
             progress(f'等待 {LOBBY_STARTUP_SECONDS} 秒后仍未确认{SERVERS[server_id]}大厅，继续等待；'
                      f'超过 {LOBBY_WAIT_LIMIT_SECONDS} 秒按断线处理，F12 停止')

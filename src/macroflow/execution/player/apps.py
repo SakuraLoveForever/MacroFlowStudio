@@ -118,6 +118,7 @@ class AppsMixin:
     def _execute_ssjj_account_login(self, action: dict) -> None:
         """Close existing client if requested, switch 4399 session, launch direct, and wait for lobby."""
         from macroflow.execution.game_server import _startup_log_end, _startup_page_errors, enter_game_server
+        from macroflow.execution.background_game_actions import GameConnectionLost
         from macroflow.services.ssjj_accounts import SSJJAccountVault
 
         self.wait_while_paused()
@@ -238,8 +239,11 @@ class AppsMixin:
                 paused_seconds=lambda: self._total_pause_seconds,
                 game_dir=game_dir,
             )
-        except Exception:
-            report_unconfirmed('等待发生异常')
+        except GameConnectionLost:
+            report_unconfirmed('大厅确认未完成，按断线处理')
+            raise
+        except Exception as exc:
+            report_unconfirmed(f'等待发生异常：{type(exc).__name__}')
             raise
         if self.stop_event.is_set():
             report_unconfirmed('等待已停止')

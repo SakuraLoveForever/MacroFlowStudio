@@ -820,6 +820,143 @@ class ServerScalingWarningTests(unittest.TestCase):
         self.recovery.bind.assert_not_called()
 
 
+class ServerAccountTransportTests(unittest.TestCase):
+    def setUp(self):
+        self.now = 0.
+        self.stopped = False
+        self.paused = False
+        self.enterContext(patch.object(game_server, 'time', monotonic=lambda: self.now))
+        self.enterContext(patch.object(game_server, 'game_launch_interrupted', return_value=False))
+        self.first = Mock(transport_usable=True, adventure_user_id=None,
+                          master_socket=None, master_probe_status='等待大厅通信')
+        self.second = Mock(transport_usable=True, adventure_user_id=501,
+                           master_probe_status='已确认账号连接')
+        self.first.connect.side_effect = game_server.LobbyAttachTransportError('secret transport detail')
+        self.factory = self.enterContext(patch.object(
+            game_server, 'RoomCreationBridge', side_effect=[self.first, self.second]))
+        self.confirmation = game_server._LobbyAccountConfirmation(
+            lambda: self.stopped, lambda _: not self.paused, lambda: 0.)
+        self.lobby = Mock(pid=73, **{'create_time.return_value': 1001.})
+
+    def test_transport_failure_allows_one_later_attach_without_cancelling_confirmation(self):
+        self.assertFalse(self.confirmation.ready(self.lobby))
+        self.assertFalse(self.confirmation.failed)
+        self.assertFalse(self.confirmation.stop.is_set())
+        self.first.close.assert_called_once_with(detach_timeout=0.)
+        self.assertTrue(self.confirmation.ready(self.lobby))
+        self.assertEqual(self.factory.call_count, 2)
+        self.first.send.assert_not_called()
+        self.second.send.assert_not_called()
+        self.assertEqual(self.second.connect.call_args.kwargs['expected_identity'], (73, 1001.))
+
+    def test_second_transport_failure_is_terminal_and_does_not_leak_exception_details(self):
+        self.second.connect.side_effect = game_server.LobbyAttachTransportError('secret again')
+        for _ in range(5):
+            self.assertFalse(self.confirmation.ready(self.lobby))
+        self.assertTrue(self.confirmation.failed)
+        self.assertEqual(self.factory.call_count, 2)
+        self.assertIn('重启 MacroFlow', self.confirmation.status)
+        self.assertIn('LobbyAttachTransportError', self.confirmation.status)
+        self.assertNotIn('secret', self.confirmation.status)
+        self.assertFalse(self.confirmation.stop.is_set())
+
+    def test_retry_cannot_attach_after_stop_pause_deadline_or_identity_change(self):
+        self.assertFalse(self.confirmation.ready(self.lobby))
+        self.stopped = True
+        self.assertFalse(self.confirmation.ready(self.lobby))
+        self.stopped, self.paused = False, True
+        self.assertFalse(self.confirmation.ready(self.lobby))
+        self.paused = False
+        other = Mock(pid=73, **{'create_time.return_value': 1002.})
+        self.assertFalse(self.confirmation.ready(other))
+        self.now = game_server.LOBBY_WAIT_LIMIT_SECONDS
+        self.assertFalse(self.confirmation.ready(self.lobby))
+        self.assertEqual(self.factory.call_count, 1)
+
+    def test_untyped_attach_failure_is_not_retried(self):
+        self.first.connect.side_effect = RuntimeError('sensitive detail')
+        for _ in range(3):
+            self.assertFalse(self.confirmation.ready(self.lobby))
+        self.assertEqual(self.factory.call_count, 1)
+        self.assertIn('挂接大厅通信失败（RuntimeError）', self.confirmation.status)
+        self.assertNotIn('sensitive', self.confirmation.status)
+
+    def test_query_failure_is_not_retried_or_reattached(self):
+        self.first.connect.side_effect = None
+        self.first.probe_master.side_effect = RuntimeError('uncertain request')
+        for _ in range(3):
+            self.assertFalse(self.confirmation.ready(self.lobby))
+        self.assertEqual(self.factory.call_count, 1)
+        self.first.connect.assert_called_once()
+        self.first.probe_master.assert_called_once()
+        self.assertTrue(self.confirmation.failed)
+
+    def test_direct_login_reports_disconnect_separately_and_redacts_other_errors(self):
+        from macroflow.execution.player.apps import AppsMixin
+        from macroflow.execution.background_game_actions import GameConnectionLost
+
+        with TemporaryDirectory() as directory:
+            vault = Mock()
+            vault.resolve_account.return_value = {'id': 'fixture'}
+            vault.detect_game_dir.return_value = directory
+            vault.launch_account.return_value = {
+                'message': 'fixture launch', 'pid': 123, 'mode': 'session', 'server_id': 1,
+            }
+            player = Mock(stop_event=Event(), _guard_handling_seconds=0.)
+            for error, expected in (
+                (GameConnectionLost('private disconnect detail'), '大厅确认未完成，按断线处理'),
+                (RuntimeError('secret detail'), '等待发生异常：RuntimeError'),
+            ):
+                with (
+                    self.subTest(error=type(error).__name__),
+                    patch('macroflow.services.ssjj_accounts.SSJJAccountVault', return_value=vault),
+                    patch('macroflow.execution.workspace_instance.current_workspace', return_value=None),
+                    patch.object(game_server, 'enter_game_server', side_effect=error),
+                ):
+                    player._log_event.reset_mock()
+                    with self.assertRaises(type(error)) as raised:
+                        AppsMixin._execute_ssjj_account_login(player, {'close_existing': False})
+                    self.assertIs(raised.exception, error)
+                    text = player._log_event.call_args.args[0]
+                    self.assertIn(expected, text)
+                    self.assertNotIn('detail', text)
+                    if isinstance(error, GameConnectionLost):
+                        self.assertNotIn('等待发生异常', text)
+
+    def test_exhausted_attach_failure_keeps_configured_timeout_and_reports_reason(self):
+        self.second.connect.side_effect = game_server.LobbyAttachTransportError('private detail')
+        self.confirmation.ready(self.lobby)
+        self.confirmation.ready(self.lobby)
+
+        def wait(seconds):
+            self.now += seconds
+            return True
+
+        with TemporaryDirectory() as directory:
+            recovery = Mock(directory=Path(directory), client_entry=Path(directory) / 'MicroClient.exe')
+            warning = Mock(pending=None, close_unqueued=False)
+            warning.step.return_value = False
+            with (
+                patch.object(game_server, 'AdventureLoginCache'),
+                patch.object(game_server, 'current_workspace', return_value=None),
+                patch.object(game_server, 'game_processes', return_value=[]),
+                patch.object(game_server, '_starting_client', return_value=None),
+                patch.object(game_server, 'scaling_warning_owners', return_value={}),
+                patch.object(game_server, 'ScalingWarningCloser', return_value=warning),
+                patch.object(game_server, 'launch_on_user_desktop') as launch,
+            ):
+                with self.assertRaises(game_server.GameConnectionLost) as raised:
+                    game_server._wait_for_server(
+                        recovery, 1, stopped=lambda: False, wait=wait, progress=Mock(),
+                        paused_seconds=lambda: 0., existing_client_only=True,
+                        confirmation=self.confirmation)
+                self.assertEqual(self.now, game_server.LOBBY_WAIT_LIMIT_SECONDS)
+                self.assertIn('本地大厅挂接连接异常', str(raised.exception))
+                self.assertIn('重启 MacroFlow', str(raised.exception))
+                self.assertNotIn('private detail', str(raised.exception))
+                launch.assert_not_called()
+
+
 class ServerAccountDetachTests(unittest.TestCase):
     def setUp(self):
         from macroflow.execution import adventure_background_guard
