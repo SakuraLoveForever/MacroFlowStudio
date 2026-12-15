@@ -2,6 +2,10 @@
 
 后续会话从这里查“已有哪个函数能直接办这件事、是否会点击、怎么知道办成了”。本文是 MacroFlow 现有 Python 入口索引，不是独立 SDK。核对日期 2026-12-16，基线 `9611e6f` 加当时工作区改动。链接行号用于定位，版本变化时按类名和方法名搜索。
 
+## 免点击不等于免注入
+
+当前周任务同步与领奖仍通过 [ParticipationWeeklyPlugin._attach_account](../../src/macroflow/services/participation_weekly.py) 连接 [AdventureBridge.connect](../../src/macroflow/execution/adventure_bridge.py)，后者使用 Frida 加载进程内脚本。普通房建房也沿用这个桥。本文的“直连”“免点击”只说明不发送鼠标输入，不表示独立于客户端、不注入或使用官方公开 API。需零注入时，不能直接复用上述链路并声称达标。
+
 ## 先选入口
 
 - **在软件里接插件**：从 [`AppContext.__init__`](../../src/macroflow/ui/qt/context.py#L145) 查已有实例，下面的 `ctx` 指这个上下文。优先复用当前账号的服务、监听和停止逻辑，不为同一操作另起一套连接。
