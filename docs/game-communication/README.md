@@ -68,6 +68,8 @@
 
 ## 排查“为什么还有点击”
 
+工作流 `lobby_popup_cleanup` 不要求本模块亲自点过活动叉：未点过时，以连续两帧同窗口、有效非空画面、资讯/活动叉均未命中且“板块_冒险模式”大厅锚点命中确认完成。全局处理段的“完成”日志本身不是弹窗消失证据。回归见 [test_popup_clean_lobby](../../tests/test_popup_clean_lobby.py)。
+
 1. 先看调用方选了哪个分支。[`run_background_game_action`](../../src/macroflow/execution/background_game_actions.py#L151) 同时分发多类动作；聊天收起、弹窗清理、打开冒险等不能因名称含 `background` 就归为直连。[`run_lobby_module_action`](../../src/macroflow/execution/ssjj_lobby_modules.py#L196) 也包含窗口操作。
 2. 匹配和战斗分段看。[`run_mojin_loop`](../../src/macroflow/execution/mojin_loop.py#L15) 的 `protocol_matching` 默认关闭；[`MojinProtocolMatch.wait_for_battle`](../../src/macroflow/execution/mojin_match.py#L544) 只对应匹配阶段，不代表整个循环不用输入。
 3. 在仓库根目录按符号反查调用方，例如 `rg -n "WeeklySession|start_participation_weekly|WeeklyRoutes" src tests`。核对启动、执行、失败、停止和收尾分支，尤其是超时后有没有切回窗口操作。

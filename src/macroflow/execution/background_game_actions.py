@@ -554,6 +554,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
             entry.capture_desktop = recovery.desktop.name
             progress('已绑定私有桌面大厅，在同一桌面后台读取内容帧')
         frame_seen = False
+        clean_lobby_key = None
         news = NewsPopupCloser()
         attempts = {}
         pending_news = False
@@ -572,6 +573,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
             if warning.pending is None and not warning_interrupted():
                 owners = _bound_warning_owners(bound_warning_paths, recovery)
             if dismiss_warning(owners, recovery.desktop) or warning_interrupted():
+                clean_lobby_key = None
                 if not wait_active(.25):
                     return
                 continue
@@ -582,6 +584,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     continue
                 native_news_pending = native_found
             if native_news_pending:
+                clean_lobby_key = None
                 progress('已发送独立资讯窗口后台关闭消息，等待窗口消失')
                 if not wait_active(1.5):
                     return
@@ -604,6 +607,7 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                         if name == '资讯叉叉':
                             pending_news = False
                         continue
+                    clean_lobby_key = None
                     if attempts.get(name):
                         if name != '精彩活动叉叉' or active_now() - activity_sent_at < 5:
                             break
@@ -628,11 +632,32 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                     if attempts.get('精彩活动叉叉'):
                         progress('已确认精彩活动关闭，后台清理完成')
                         return True
-                    entry.status = '等待精彩活动出现并关闭'
+                    # Another global handler may already have closed the popup.
+                    # A missing cross alone is not proof: require two readable
+                    # frames of the same lobby with its existing entry anchor.
+                    image = frame[0] if isinstance(frame, tuple) and len(frame) == 4 else None
+                    lobby_key = None
+                    if image is not None and getattr(image, 'size', 0) and image.std() > 2:
+                        try:
+                            ready = entry._match('板块_冒险模式', frame) is not None
+                        except ValueError:
+                            ready = False  # Optional readiness cue is not configured.
+                        if stopped():
+                            return
+                        if timed_out():
+                            continue
+                        if ready:
+                            lobby_key = (frame[2], frame[3], image.shape)
+                    if lobby_key is not None and lobby_key == clean_lobby_key:
+                        progress('已确认大厅无目标弹窗，后台清理完成')
+                        return True
+                    clean_lobby_key = lobby_key
+                    entry.status = '等待精彩活动关闭或干净大厅确认'
                     if entry.status != last_capture_status:
                         progress(entry.status)
                         last_capture_status = entry.status
             else:
+                clean_lobby_key = None
                 if entry.status != last_capture_status:
                     progress(entry.status)
                     last_capture_status = entry.status
