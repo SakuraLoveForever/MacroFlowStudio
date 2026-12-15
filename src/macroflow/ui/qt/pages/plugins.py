@@ -35,6 +35,7 @@ from macroflow.execution.background_game_actions import run_background_game_acti
 from macroflow.execution.player import PlaybackStopped
 from macroflow.execution.memory_plugin import plugin as memory_plugin
 from ..adventure_dialog import open_adventure_window
+from ..participation_weekly_dialog import open_participation_weekly_window
 from ..rewards_dialog import open_rewards_window, reward_status_text
 from ..homeland_dialog import open_homeland_window
 from ..ssjj_rift_dialog import RIFT_TITLE, open_ssjj_rift_window, rift_status
@@ -856,6 +857,12 @@ class PluginsPage(QWidget):
         entry.title_label.setToolTip("设置关卡筛选与退出条件；F12 停止并返回大厅，F7 显示或隐藏游戏。")
         entry.add_action(standard_button(
             "打开", lambda: open_adventure_window(self.context, self)))
+        rows.addWidget(entry)
+        entry = _PluginRow("周成就挂机", "默认仅同步和领奖", "participation_weekly")
+        entry.title_label.setToolTip(
+            "读取本周三场任务与奖励；默认仅同步和领奖。自动进房须显式启用后台定点路线，F12 停止。")
+        entry.add_action(standard_button(
+            "打开", lambda: open_participation_weekly_window(self.context, self)))
         rows.addWidget(entry)
         return group
 

@@ -40,7 +40,7 @@ class PluginCatalogTests(unittest.TestCase):
                 page = plugins.PluginsPage(context)
                 assert hasattr(page, 'plugin_list'), 'Approved catalog must expose a selectable plugin list'
                 expected = set(visible_background_plugins()) | {
-                    'adventure', 'game_server', 'process_absence_restart', 'disconnect', 'battle_map',
+                    'adventure', 'participation_weekly', 'game_server', 'process_absence_restart', 'disconnect', 'battle_map',
                     'ssjj_rift', 'rift_dispatch', 'forever_land', 'adventure_sweep', 'collection_vouchers',
                     'role_outfit', 'workshop', 'rewards', 'homeland', *(str(p.path) for p in discovered)}
                 assert set(page._catalog_rows) == expected

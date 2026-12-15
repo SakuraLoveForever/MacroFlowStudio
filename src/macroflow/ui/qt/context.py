@@ -259,6 +259,9 @@ class AppContext(QObject):
         self.adventure_plugin = None
         self._adventure_start_lock = threading.Lock()
         self.adventure_window = None
+        self.participation_weekly_window = None
+        from macroflow.services.weekly_session import WeeklySession
+        self.weekly_session = WeeklySession(busy_provider=lambda: AppContext._weekly_other_busy(self))
         self.playback.player.on_background_query = self._background_query
         self.hotkey_playback.player.on_background_query = self._background_query
         # 「重新绑定窗口」动作和焦点回退都靠这个回调重新取当前绑定窗口。快捷键
@@ -1012,6 +1015,8 @@ class AppContext(QObject):
         if not self._adventure_start_lock.acquire(blocking=False):
             raise RuntimeError("另一个任务正在启动，请稍后再试。")
         try:
+            if AppContext._weekly_active(self):
+                raise RuntimeError('请先停止周成就挂机。')
             if (self.playback.running or self._pending_workflow_restart
                     or self.recovery.phase in _RECOVERY_PENDING_PHASES):
                 raise RuntimeError("播放器正在执行或恢复任务，请先停止当前任务。")
@@ -1348,6 +1353,9 @@ class AppContext(QObject):
     def _trigger_hotkey_script(self, binding: dict) -> None:
         if not binding.get("enabled", True):
             return
+        if AppContext._weekly_active(self):
+            self.statusChanged.emit('请先停止周成就挂机。')
+            return
         if AppContext._rift_owns_input(self):
             self._append_log('次元裂隙正在运行，快捷键脚本未启动。')
             return
@@ -1509,7 +1517,36 @@ class AppContext(QObject):
         owners = (self.adventure_plugin, getattr(self.playback, '_adventure_plugin', None))
         return any(plugin is not None and (plugin.running or plugin.owns_game_resources) for plugin in owners)
 
+    def _weekly_other_busy(self) -> bool:
+        """Read execution state only; called by the weekly background worker."""
+        playback = getattr(self, 'playback', None)
+        hotkey = getattr(self, '_hotkey_thread', None)
+        if (AppContext._rift_owns_input(self)
+                or getattr(playback, 'running', False) or getattr(playback, 'paused', False)
+                or getattr(self, '_pending_workflow_restart', False)
+                or getattr(getattr(self, 'recording', None), 'running', False)
+                or getattr(self, '_plugin_round', False)
+                or (getattr(self, '_adventure_start_lock', None) is not None
+                    and self._adventure_start_lock.locked())
+                or hotkey is not None and hotkey.is_alive()
+                or getattr(getattr(self, 'recovery', None), 'phase', None) in _RECOVERY_PENDING_PHASES):
+            return True
+        owners = (getattr(self, 'adventure_plugin', None),
+                  getattr(playback, '_adventure_plugin', None))
+        return any(owner is not None and (owner.running or owner.owns_game_resources)
+                   for owner in owners)
+
+    def _weekly_active(self) -> bool:
+        return bool(getattr(getattr(self, 'weekly_session', None), 'busy', False))
+
+    def close_weekly_session(self) -> None:
+        service = getattr(self, 'weekly_session', None)
+        if service is not None:
+            service.close()
+
     def _plugins_busy(self) -> bool:
+        if AppContext._weekly_active(self):
+            return True
         if self.playback.paused or self.recording.running or AppContext._rift_owns_input(self):
             return True
         # 独立插件轮次同样独占播放器；宿主边界通过 claim_hit 内联认领。
@@ -2523,6 +2560,9 @@ class AppContext(QObject):
         if self.playback.running or self.recording.running:
             self.statusChanged.emit("已有脚本或工作流正在执行。")
             return False
+        if AppContext._weekly_active(self):
+            self.statusChanged.emit('请先停止周成就挂机。')
+            return False
         if AppContext._rift_owns_input(self):
             self.statusChanged.emit('请先停止次元裂隙自动跑图。')
             return False
@@ -2664,6 +2704,9 @@ class AppContext(QObject):
                 return False
             if self.playback.running:
                 self.statusChanged.emit("已有任务正在执行，请先停止")
+                return False
+            if AppContext._weekly_active(self):
+                self.statusChanged.emit('请先停止周成就挂机。')
                 return False
             if AppContext._rift_owns_input(self):
                 self.statusChanged.emit('请先停止次元裂隙自动跑图。')
@@ -3032,6 +3075,9 @@ class AppContext(QObject):
         # 手停就收掉定时插件：这一轮已经没有任何边界回调可以让它们插进来。
         self._plugin_round = False
         steps = [('定时插件', self.interval_plugins.disarm_all)]
+        weekly = getattr(self, 'weekly_session', None)
+        if weekly is not None:
+            steps.append(('周成就挂机', weekly.stop))
         warehouse = getattr(self, "warehouse_service", None)
         if warehouse is not None:
             steps.append(('仓库礼包', warehouse.stop))
@@ -3147,6 +3193,7 @@ class AppContext(QObject):
         close_workshop = getattr(self, 'close_workshop', None)
         if close_workshop is not None:
             self._shutdown_step('关闭改造工坊', close_workshop)
+        self._shutdown_step("关闭周成就挂机", lambda: AppContext.close_weekly_session(self))
         self._shutdown_step("关闭仓库挂接", self.close_warehouse)
         self._shutdown_step("关闭冒险挂机", lambda: self.close_adventure(wait=False))
         self._shutdown_step("关闭奖励一键领取", self.close_reward_service)
