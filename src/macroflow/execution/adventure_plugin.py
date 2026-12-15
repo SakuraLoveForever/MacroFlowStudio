@@ -2670,8 +2670,6 @@ class AdventureRoomPlugin:
                 raise RuntimeError('重新同步原大厅时发现账号或战斗状态变化，已停止接续')
             account_ready = session.player is not None and session.guild is not None
             rooms_ready = session.rooms_ready and not session.join_sync_pending
-            if not account_ready or not rooms_ready:
-                session.status = '已重新挂接原大厅，等待新的挑战次数、战队和完整房间列表'
         if (bridge.master_socket is not None and bridge.rpg_socket is not None and bridge.rpg_authenticated
                 and account_ready and rooms_ready):
             if self.battle_exit.find_battle(bridge.pid) is not None:
@@ -2695,13 +2693,33 @@ class AdventureRoomPlugin:
                     return
             self._cleanup_message(f'返厅恢复：原大厅服务器状态已重新同步{elapsed}。')
             return
+        missing = []
+        if bridge.master_socket is None:
+            missing.append('账号连接')
+        if session.player is None:
+            missing.append('挑战次数')
+        if session.guild is None:
+            missing.append('战队资料')
+        if bridge.rpg_socket is None or not bridge.rpg_authenticated:
+            missing.append('冒险频道')
+        if not rooms_ready:
+            missing.append('完整房间列表')
+        session.status = '原大厅仍在线，继续同步：' + '、'.join(missing)
         if now >= self._postbattle_resync_until:
-            raise GameRuntimeFailure(f'原大厅重新挂接后未能同步挑战次数、战队和房间列表{elapsed}')
+            # Missing snapshots do not establish a lost connection. Keep the
+            # same attachment and the join fence; only report on this cadence.
+            self._postbattle_resync_until = now + self.stall_seconds
+            self._cleanup_message(f'返厅恢复：{session.status}{elapsed}；不重启工作流。')
         if bridge.master_socket is None:
             bridge.probe_master(self.activity_stop)
             return
         if not account_ready and now - self.last_master >= 1:
-            self._query_lobby_account()
+            # Refresh only the missing snapshots, not a fresh account reply on
+            # every poll while the independent team reply is still pending.
+            if session.player is None:
+                self._send('master', 'getClientRpgUserInfo', [])
+            if session.guild is None:
+                self._send('master', 'getTeamInfo', [])
             self.last_master = now
         if bridge.rpg_socket is None:
             bridge.probe_rpg(self.activity_stop)

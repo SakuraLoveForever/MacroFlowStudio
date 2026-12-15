@@ -500,16 +500,67 @@ class AdventurePluginTests(unittest.TestCase):
                     plugin._refresh_postbattle_quota(100)
                 old.close.assert_not_called()
 
-    def test_postbattle_resync_deadline_exits_without_another_reattach(self):
+    def test_postbattle_resync_deadline_keeps_same_lobby_and_only_queries_missing_data(self):
         plugin = self.postbattle_quota_plugin()
         plugin._postbattle_resync_until = 130
         plugin.session.receive({'functionName': 'callbackGetClientRpgUserInfo',
                                 'parameters': [{'rpgBean': dict(player(), uid=111)}]})
-        with patch.object(plugin, '_make_bridge') as factory, \
-                self.assertRaisesRegex(GameRuntimeFailure, '原大厅重新挂接后未能同步'):
+        plugin.session.guild = None
+        plugin.session.rooms_ready = False
+        plugin.last_master = plugin.last_rooms = 0
+        plugin._cleanup_message = Mock()
+        with patch.object(plugin, '_make_bridge') as factory:
             plugin.tick(130)
+            plugin.tick(130.1)
         factory.assert_not_called()
-        plugin.bridge.send.assert_not_called()
+        plugin._restart_game.assert_not_called()
+        self.assertIsNone(plugin.workflow_restart_reason)
+        self.assertTrue(plugin.session.running)
+        self.assertIsNotNone(plugin._postbattle_resync_until)
+        self.assertEqual(plugin.bridge.send.call_count, 2)
+        self.assertEqual(plugin.bridge.send.call_args_list[0].args[:3], ('master', 'getTeamInfo', []))
+        self.assertEqual(plugin.bridge.send.call_args_list[1].args[:3], ('rpg', 'getRpgRoomList', []))
+        plugin._cleanup_message.assert_called_once()
+        self.assertIn('战队资料', plugin.session.status)
+        self.assertIn('完整房间列表', plugin.session.status)
+        self.assertNotIn('挑战次数', plugin.session.status)
+        self.assertIsNone(plugin.session.next_request(131))
+
+    def test_postbattle_resync_can_finish_after_multiple_old_deadlines(self):
+        plugin = self.postbattle_quota_plugin()
+        plugin._postbattle_resync_until = 130
+        plugin.session.guild = None
+        plugin.session.rooms_ready = False
+        plugin.tick(130)
+        plugin.tick(300)
+        plugin.bridge.rpg_authenticated = True
+        plugin.session.receive({'functionName': 'callbackGetClientRpgUserInfo',
+                                'parameters': [{'rpgBean': dict(player(), uid=111)}]})
+        plugin.session.receive({'functionName': 'onGetTeamInfo', 'parameters': [None]})
+        plugin.session.receive({'functionName': 'callbackGetRpgRoomList', 'parameters': [[room()]]})
+        plugin.tick(301)
+        self.assertIsNone(plugin._postbattle_resync_until)
+        self.assertTrue(plugin.session.postbattle_refresh_complete)
+        self.assertEqual(plugin.session.next_request(301), ('rpg', 'createMultipleRpgTeam', [16, 2]))
+        plugin._restart_game.assert_not_called()
+
+    def test_postbattle_resync_keeps_stop_pause_and_actual_disconnect_guards(self):
+        for state in ('stop', 'pause', 'disconnect'):
+            with self.subTest(state=state):
+                plugin = self.postbattle_quota_plugin()
+                plugin._postbattle_resync_until = 130
+                if state == 'stop':
+                    plugin.stop_event.set()
+                elif state == 'pause':
+                    plugin.paused = True
+                else:
+                    plugin.bridge.connection_lost = True
+                if state == 'disconnect':
+                    with self.assertRaisesRegex(GameRuntimeFailure, '通信已断开'):
+                        plugin.tick(300)
+                else:
+                    plugin.tick(300)
+                plugin.bridge.send.assert_not_called()
 
     def test_postbattle_resync_accepts_changed_identity_and_shard_without_gate(self):
         for uid, char_id, shard in ((222, 99, None), (222, 7, None), (111, 7, (2, 2))):

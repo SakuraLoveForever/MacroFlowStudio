@@ -244,8 +244,13 @@ class AdventurePostbattleInPlaceTests(unittest.TestCase):
             replacement.observe('fresh-master', 'in', {'functionName': 'callbackGetClientRpgUserInfo',
                 'parameters': [{'rpgBean': dict(player(), uid=111)}]}, 2000)
             self.clock.return_value = 140
-            with self.assertRaisesRegex(GameRuntimeFailure, '未能同步|账号资料未回'):
-                self.plugin._resync_postbattle(140)
+            self.plugin._resync_postbattle(140)
+            self.assertIs(self.plugin.bridge, replacement)
+            self.assertIsNone(self.plugin.workflow_restart_reason)
+            self.assertTrue(self.session.running)
+            self.assertIsNotNone(self.plugin._postbattle_resync_until)
+            self.assertIn('完整房间列表', self.session.status)
+            self.assertFalse(self.session.postbattle_refresh_complete)
             factory.assert_called_once_with(self.session)
 
     def test_timeout_fallback_identifies_the_missing_complete_room_list(self):
