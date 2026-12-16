@@ -491,7 +491,7 @@ class ServerScalingWarningTests(unittest.TestCase):
         self.client_available = lambda: self.launch.call_count > 0
         self.lobby_available = lambda: self.now >= .75 and self.client_available()
         self.extra_processes = []
-        self.stop_at = 64
+        self.stop_at = 54  # Manual-cancel fixtures stop before the unified 60s readiness deadline.
 
         def launch(*_args, **_kwargs):
             self.order.append('launch')
@@ -750,18 +750,81 @@ class ServerScalingWarningTests(unittest.TestCase):
         self.assertEqual(self.launch.call_count, 0)
         self.recovery.bind.assert_not_called()
 
-    def test_cold_workflow_accepts_delayed_native_evidence_after_status_milestone(self):
+    def test_cold_workflow_accepts_delayed_native_evidence_before_sixty_second_deadline(self):
         def setup():
             self.actual_server = None
+            self.stop_at = 59
 
         def native_evidence_appears():
-            if self.now >= 62:
+            if self.now >= 55:
                 self.actual_server = 12
 
         self.assertTrue(self.run_launch_workflow(on_poll=native_evidence_appears, setup=setup)['ok'])
         self.assertEqual(self.order, ['launch', 'warning', 'cleanup'])
-        self.assertGreaterEqual(self.now, 62)
+        self.assertGreaterEqual(self.now, 55)
+        self.assertLess(self.now, 60)
         self.launch.assert_called_once()
+
+    def test_cold_workflow_does_not_accept_readiness_after_sixty_second_deadline(self):
+        def setup():
+            self.actual_server = None
+            self.stop_at = 70
+        def late_evidence():
+            if self.now >= 62:
+                self.actual_server = 12
+        self.assertFalse(self.run_launch_workflow(on_poll=late_evidence, setup=setup)['ok'])
+        self.assertEqual(self.order, ['launch', 'warning', 'replay'])
+        self.assertEqual(self.now, 60)
+        self.launch.assert_called_once()
+
+    def test_server_global_capture_binds_only_the_verified_native_lobby(self):
+        import numpy as np
+        from macroflow.execution.background_game_guards import BackgroundGameGuard, GuardFrame, current_background_guard
+        from macroflow.services.guards import Guard, GuardService
+        service = GuardService(clock=lambda: 100.)
+        service.guards = [Guard('reward', {'recognize': 'image', 'region': [1372, 55, 68, 48],
+            'action_module': {'module_kind': 'action'}, 'recognition_module': {'recognize': 'image'},
+            'on_success_actions': [{'type': 'delay', 'ms': 1}]})]
+        sources = []
+        def capture(source):
+            self.assertIs(source.recovery, self.recovery)
+            self.assertIs(source.recovery.lobby, self.lobby)
+            self.assertTrue(source.recovery.platform_supported)
+            self.assertEqual(source.recovery.server_id, 12)
+            return GuardFrame(np.zeros((650, 1024, 3)), (416, 0), SimpleNamespace(hwnd=11),
+                              (11, 73, 'game.exe'), self.lobby)
+        def ready(_lobby):
+            source = current_background_guard()
+            self.assertIsNotNone(source)
+            sources.append(source)
+            hit = service.poll()
+            self.assertEqual(hit['hwnd'], 11)
+            self.assertIn('_background_click', hit)
+            return True
+        with patch.object(BackgroundGameGuard, 'capture', capture), \
+                patch.object(game_server._LobbyAccountConfirmation, 'ready', side_effect=ready), \
+                patch.object(service, '_recognition', return_value=(True, {'center_x': 1385, 'center_y': 69}, 'hit')), \
+                patch('macroflow.services.guards.capture_bgr') as desktop:
+            self.assertTrue(self.run_launch_workflow()['ok'])
+        self.assertTrue(sources)
+        self.assertTrue(all(source.recovery is None for source in sources))
+        self.assertIsNone(current_background_guard())
+        desktop.assert_not_called()
+
+    def test_server_guard_source_stays_unbound_for_wrong_server_or_platform(self):
+        from macroflow.execution.background_game_guards import current_background_guard
+        for platform, server in ((False, 12), (True, 1)):
+            with self.subTest(platform=platform, server=server):
+                def setup():
+                    self.actual_platform, self.actual_server = platform, server
+                def observe():
+                    source = current_background_guard()
+                    if source is not None:
+                        self.assertIsNone(source.recovery)
+                with patch.object(game_server._LobbyAccountConfirmation, 'ready') as ready:
+                    self.assertFalse(self.run_launch_workflow(setup=setup, on_poll=observe)['ok'])
+                ready.assert_not_called()
+                self.assertIsNone(current_background_guard())
 
     def test_cold_workflow_does_not_repeat_an_uncertain_launch_or_accept_a_later_lobby(self):
         import pywintypes

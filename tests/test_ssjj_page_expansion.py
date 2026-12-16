@@ -20,6 +20,14 @@ def state(**values):
 
 
 class ExpansionTests(unittest.TestCase):
+    def test_root_store_and_storage_are_actual_root_types_and_return_via_hall(self):
+        for key,cls in (('store','NewShopPanel'),('warehouse','NewStorageSubView')):
+            current=state(mode='competetive_mode',view='not-a-route-name',mediator='RootMediator',scene=None,root_view=cls)
+            self.assertEqual(identify_page(current),key)
+            self.assertEqual(route_step(state(scene='RpgMainLineScene'),key),'top_'+key)
+            self.assertIsNone(route_step(current,key))
+            self.assertEqual(route_step(current,'mainline'),'top_hall')
+
     def test_every_camp_system_has_explicit_entry_arrival_and_return(self):
         self.assertEqual(set(CAMP_PAGES),set(CAMP_TARGETS))
         for key,(item,_label,cls) in CAMP_TARGETS.items():

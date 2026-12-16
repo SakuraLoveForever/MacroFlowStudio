@@ -152,22 +152,22 @@ class AdventurePluginTests(unittest.TestCase):
                 session.receive({'functionName': 'callbackGetClientRpgUserInfo',
                                  'parameters': [{'rpgBean': player()}]})
                 plugin.tick(100)
-                self.assertEqual(session.pending, (operation, 120))
+                self.assertEqual(session.pending, (operation, 160))
                 plugin.bridge.send.reset_mock()
 
                 plugin.tick(120)
                 session.receive({'functionName': 'callbackGetRpgRoomList', 'parameters': [[room()]]})
                 plugin.bridge.rpg_socket = None
                 plugin.disconnected_since = 120
-                plugin.tick(1000)
+                plugin.tick(159)  # Late acknowledgment is still accepted inside the 60s phase.
                 self.assertTrue(plugin.snapshot()['running'])
-                self.assertEqual(session.pending, (operation, 120))
+                self.assertEqual(session.pending, (operation, 160))
                 plugin.bridge.send.assert_not_called()
                 plugin._restart_game.assert_not_called()
 
                 plugin.bridge.rpg_socket = 'rpg'
                 session.receive(callback)
-                plugin.tick(1001)
+                plugin.tick(159.5)
                 self.assertEqual(session.pending[0], 'joinRpgRoom')
                 self.assertEqual([request.args[1] for request in plugin.bridge.send.call_args_list
                                   if request.args[1] not in ('getRpgRoomList', 'getClientRpgUserInfo', 'getTeamInfo')],
@@ -735,7 +735,9 @@ class AdventurePluginTests(unittest.TestCase):
         plugin.tick(120)
         plugin._restart_game.assert_not_called()
         self.assertTrue(session.running)
-        self.assertEqual(session.pending, ('joinRpgRoom', 136))
+        self.assertEqual(session.pending, ('joinRpgRoom', 161))  # 45s initial ACK + three 5s read checks.
+        self.assertIsNone(session.next_request(176))  # First poll after send+60 may not extend the ACK window.
+        self.assertFalse(session.running)
 
         session.clock.return_value = 124
         session.receive({'functionName': 'callbackJoinRpgRoom', 'parameters': [1]})

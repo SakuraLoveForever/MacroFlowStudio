@@ -1,6 +1,7 @@
 """Run calibrated background room routes, track participation, and claim rewards."""
 import argparse
 import json
+import sys
 from pathlib import Path
 import time
 
@@ -12,6 +13,7 @@ def main(argv=None):
     parser.add_argument('--catalog', type=Path, help='Current extracted seasonal catalog JSON')
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument('--check', action='store_true', help='Offline catalog check only; no game connection')
+    actions.add_argument('--native', action='store_true', help='Native protocol room entry, Unity natural rounds and rewards; no input')
     actions.add_argument('--routes', type=Path, help='Calibrated native background room routes')
     actions.add_argument('--calibrate', type=Path, help='Create routes interactively; no automatic game actions')
     args = parser.parse_args(argv)
@@ -35,7 +37,7 @@ def main(argv=None):
                                min_seconds=row['min_seconds'], period=row['period'])
                           for row in rows], ensure_ascii=False, indent=2))
         return 0
-    options = {}
+    options = {"native": True} if args.native else {}
     if args.routes:
         from macroflow.execution.weekly_routes import WeeklyRoutes
         options['routes'] = WeeklyRoutes(args.routes)
@@ -44,6 +46,10 @@ def main(argv=None):
     try:
         plugin.start(listen=False)
         while plugin.running:
+            from macroflow.execution.adventure_desktop import VK_F12, desktop_key_down
+            if desktop_key_down(VK_F12):
+                plugin.stop()
+                break
             plugin.tick()
             status = plugin.snapshot()['status']
             if status != previous:
@@ -55,7 +61,23 @@ def main(argv=None):
     except KeyboardInterrupt:
         return 130
     finally:
-        plugin.close()
+        plugin.stop()
+        from macroflow.services.weekly_native import retire_weekly_resources
+        cleanup_errors = set()
+        previous_cleanup = None
+
+        def pending(error):
+            nonlocal previous_cleanup
+            kind = type(error).__name__ if error is not None else 'pending'
+            if error is not None:
+                cleanup_errors.add(kind)
+            if kind != previous_cleanup:
+                print(f'正在释放后台资源，尚未确认完成（{kind}）；未重发游戏操作', file=sys.stderr, flush=True)
+                previous_cleanup = kind
+
+        retire_weekly_resources(plugin.client, plugin.native_rounds, on_pending=pending)
+        if cleanup_errors:
+            raise RuntimeError('原生资源释放曾失败；本次停止已退休，需核对原失败记录')
 
 
 if __name__ == '__main__':

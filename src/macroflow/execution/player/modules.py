@@ -142,7 +142,8 @@ class ModuleResultMixin:
             region = recognition.get('region') or []
             if len(region) != 4 or region[2] <= 0 or region[3] <= 0:
                 raise RuntimeError('点击区域中心需要有效识别区域')
-            left, top, width, height = self._scale_region(tuple(region))
+            left, top, width, height = (tuple(region) if context.get('_background_click')
+                                        else self._scale_region(tuple(region)))
             match = {'center_x': left + width // 2, 'center_y': top + height // 2}
         if not isinstance(match, dict) or "center_x" not in match or "center_y" not in match:
             raise RuntimeError("点击识别位置需要本次识别命中坐标")
@@ -288,6 +289,16 @@ class ModuleResultMixin:
             return self._click_workspace_point(x, y, button, count, hwnd, source,
                                                 hold_ms, interval_ms)
         context = getattr(self, '_bound_match_context', None) or {}
+        background_click = context.get('_background_click')
+        if background_click is not None:
+            from macroflow.execution.adventure_entry import BackgroundClickReceipt
+            sent = background_click(int(x), int(y), button, count, hold_ms=hold_ms, interval_ms=interval_ms)
+            if isinstance(sent, BackgroundClickReceipt):
+                self._log_event(f'后台游戏全局模块：点击已尝试但结果未确认。{sent.detail}；停止剩余点击，继续识别。')
+                return
+            self._log_event(f'后台游戏全局模块：已发送后台点击 @ ({int(x)}, {int(y)})，等待下一轮识别确认。'
+                            if sent else '后台游戏全局模块：来源窗口已变化，跳过旧识别点击，继续检测；未发送前台输入。')
+            return
         recognition = context.get('recognition') or {}
         template = str(recognition.get('template') or '').replace('\\', '/')
         if (vars(self).get('_game_windows_no_focus') is True

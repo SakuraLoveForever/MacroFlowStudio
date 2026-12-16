@@ -34,7 +34,7 @@ def run_background_game_workflow(app, kind, *, standalone=False):
     states[kind] = {'running': True, 'status': '准备后台操作，F12 停止'}
     try:
         run_background_game_action(kind, stopped=stopped, wait=wait, progress=progress,
-                                   paused_seconds=lambda: app.player._total_pause_seconds,
+                                   paused_seconds=lambda: app.player._pause_clock_snapshot()[1] + app.player._guard_handling_seconds,
                                    **get_plugin_settings(kind))
         if stopped():
             states[kind]['status'] = '已停止'

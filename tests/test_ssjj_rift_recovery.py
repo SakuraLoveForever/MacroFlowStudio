@@ -110,7 +110,9 @@ class RiftRecoveryTests(unittest.TestCase):
 
     def test_unresolved_old_join_stops_after_bounded_recovery_without_sending(self):
         self.timeout()
-        self.plugin.tick(80)
+        self.plugin.tick(94)
+        self.assertFalse(self.plugin.stop_event.is_set())
+        self.plugin.tick(95)
         self.assertTrue(self.plugin.stop_event.is_set())
         self.assertFalse(self.session.skipped_rooms)
         self.plugin._send.assert_not_called()
@@ -513,9 +515,9 @@ class RiftRecoveryTests(unittest.TestCase):
         self.assertFalse(job.won)
         self.assertEqual(job.terminal_at, 41)
         self.assertEqual(job.error, '')
-        self.assertTrue(self.plugin._finish_battle_return(70))
+        self.assertTrue(self.plugin._finish_battle_return(100))
         self.assertFalse(self.plugin.stop_event.is_set())
-        self.assertTrue(self.plugin._finish_battle_return(71))
+        self.assertTrue(self.plugin._finish_battle_return(101))
         self.assertTrue(self.plugin.stop_event.is_set())
         self.assertIn('未自行退出', self.session.status)
         self.plugin._send.assert_not_called()
@@ -535,9 +537,9 @@ class RiftRecoveryTests(unittest.TestCase):
         self.assertFalse(self.plugin.stop_event.is_set())
         with patch('macroflow.execution.ssjj_rift_plugin.time.monotonic', return_value=91):
             self.plugin.set_paused(False)
-        self.assertTrue(self.plugin._finish_battle_return(110))
+        self.assertTrue(self.plugin._finish_battle_return(140))
         self.assertFalse(self.plugin.stop_event.is_set())
-        self.assertTrue(self.plugin._finish_battle_return(111))
+        self.assertTrue(self.plugin._finish_battle_return(141))
         self.assertTrue(self.plugin.stop_event.is_set())
         self.plugin._send.assert_not_called()
 
@@ -777,17 +779,17 @@ class RiftRecoveryTests(unittest.TestCase):
         with patch('psutil.Process', return_value=process), \
                 patch('macroflow.execution.ssjj_rift_plugin.failed_battle_launch', return_value=True), \
                 patch.object(self.plugin, '_advance_battle_navigation'):
-            self.plugin.tick(39)
+            self.plugin.tick(69)
             self.plugin.battle_exit.recover_stuck_return.assert_not_called()
-            self.plugin.tick(40)
+            self.plugin.tick(70)
         self.plugin.battle_exit.recover_stuck_return.assert_called_once_with(
-            42, self.plugin.stop_event, 40, self.plugin.recovery.desktop, expected_process=process)
+            42, self.plugin.stop_event, 70, self.plugin.recovery.desktop, expected_process=process)
         self.plugin._send.assert_not_called()
         self.plugin.battle_exit.find_battle.return_value = None
-        self.plugin.tick(41)
+        self.plugin.tick(71)
         self.assertFalse(self.session.skipped_rooms)
         process.is_running.return_value = False
-        self.plugin.tick(42)
+        self.plugin.tick(72)
         self.assertTrue(self.session.running)
         self.assertTrue(self.session.join_sync_pending)
         self.assertIn(self.session.room_key(self.room), self.session.skipped_rooms)
@@ -871,7 +873,12 @@ class RiftRecoveryTests(unittest.TestCase):
         self.reply('callbackGetClientRpgUserInfo',
                    {'rpgBean': dict(bonus=1, lv=1, challengeNumRecord={})}, socket='master')
         self.reply('onGetTeamInfo', None, socket='master')
-        self.plugin.tick(82)
+        self.plugin.tick(96)
+        self.assertFalse(self.plugin.stop_event.is_set())
+        self.assertEqual([call.args for call in self.plugin._send.call_args_list], [
+            ('rpg', 'getRpgRoomList', []), ('master', 'getClientRpgUserInfo', []), ('master', 'getTeamInfo', [])])
+        self.plugin._send.reset_mock()
+        self.plugin.tick(97)
         self.assertTrue(self.plugin.stop_event.is_set())
         self.assertIn('刷新', self.session.status)
         self.plugin._send.assert_not_called()
@@ -885,8 +892,8 @@ class RiftRecoveryTests(unittest.TestCase):
         self.plugin.battle_exit.recover_stuck_return.return_value = '无法安全关闭本局 Unity 战斗端（AccessDenied）'
         with patch('psutil.Process', return_value=process), \
                 patch('macroflow.execution.ssjj_rift_plugin.failed_battle_launch', return_value=True):
-            self.plugin.tick(40)
-        self.plugin.tick(85)
+            self.plugin.tick(70)
+        self.plugin.tick(130)
         with patch.object(self.plugin, '_release_game_resources'):
             self.plugin.run()
         state = self.plugin.snapshot()
@@ -907,9 +914,9 @@ class RiftRecoveryTests(unittest.TestCase):
         process = SimpleNamespace(pid=17, create_time=lambda: 101, is_running=lambda: True)
         with patch('psutil.Process', return_value=process), \
                 patch('macroflow.execution.ssjj_rift_plugin.failed_battle_launch', return_value=True):
-            self.plugin.tick(40)
+            self.plugin.tick(70)
         self.plugin.battle_exit.recover_stuck_return.assert_called_once_with(
-            42, self.plugin.stop_event, 40, self.plugin.recovery.desktop, expected_process=process)
+            42, self.plugin.stop_event, 70, self.plugin.recovery.desktop, expected_process=process)
 
     def test_exact_failed_launch_can_bind_a_process_started_after_disconnection(self):
         self.session.pending = ('joinRpgRoom', 30)

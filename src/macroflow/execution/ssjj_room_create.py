@@ -343,10 +343,10 @@ class RoomCreationBridge(AdventureBridge):
             elif type(params[1]) is int:
                 self.festival_entry_error = RuntimeError(f'活动频道未确认空闲登录（{params[1]}）')
 
-    def admit_normal(self, channel_id, stopped, *, expected_context=None, timeout=15):
+    def admit_normal(self, channel_id, stopped, *, expected_context=None, timeout=15, allow_switch=True):
         try:
             return super().admit_normal(channel_id, stopped, expected_context=expected_context,
-                                        timeout=timeout, allow_switch=True)
+                                        timeout=timeout, allow_switch=allow_switch)
         except TimeoutError:
             with self.lock:
                 admission = self._normal_admission

@@ -30,7 +30,8 @@ def _rows(catalog, tasks, client=None):
                 reward = '未达成'
         result.append(dict(id=row['mode_id'], label=labels[row['mode_id']],
                            target=row['targetValue'], done=done,
-                           min_seconds=int(row['min_seconds']), reward=reward))
+                           min_seconds=int(row['min_seconds']), reward=reward,
+                           step='待同步' if done is None else '已达成' if done >= row['targetValue'] else '待执行'))
     periods = sorted({row['period'] for row in tasks
                       if row.get('period') and row['type'] == 104 and row['targetValue'] == 3})
     display = []
@@ -78,10 +79,10 @@ class WeeklySession:
     def sync(self):
         self._launch(None, read_only=True)
 
-    def start(self, routes=None):
-        self._launch(routes, read_only=False)
+    def start(self, routes=None, *, native=False):
+        self._launch(routes, read_only=False, native=native)
 
-    def _launch(self, routes, *, read_only):
+    def _launch(self, routes, *, read_only, native=False):
         with self._lock:
             if self._closed:
                 raise RuntimeError('周成就会话已关闭')
@@ -96,7 +97,7 @@ class WeeklySession:
             self._cancel = threading.Event()
             self._state.update(running=not read_only, busy=True,
                                status='正在只读同步' if read_only else '正在启动周成就')
-            self._worker = threading.Thread(target=self._run, args=(routes, read_only),
+            self._worker = threading.Thread(target=self._run, args=(routes, read_only, native),
                                             name='MacroFlowWeeklySession', daemon=True)
             self._worker.start()
 
@@ -124,6 +125,11 @@ class WeeklySession:
         if synced:
             with client.condition:
                 modes, period = _rows(client.catalog, plugin.task_rows, client)
+                rounds = getattr(plugin, "native_rounds", None)
+                if rounds is not None:
+                    for row in modes:
+                        if row["id"] == rounds.mode:
+                            row["step"] = rounds.step
             with self._lock:
                 self._state.update(modes=modes, period=period)
         with self._lock:
@@ -131,13 +137,14 @@ class WeeklySession:
                 self._state.update(status=plugin.status.replace('未指定 --routes，当前仅同步与领奖', '仅同步和领奖'),
                                    running=plugin.running and self._state['running'])
 
-    def _run(self, routes, read_only):
+    def _run(self, routes, read_only, native=False):
         plugin = None
         message = None
         try:
             if not self._current():
                 return
-            plugin = ParticipationWeeklyPlugin(routes=routes, busy_provider=self.busy_provider)
+            options = {"native": True} if native else {}
+            plugin = ParticipationWeeklyPlugin(routes=routes, busy_provider=self.busy_provider, **options)
             with self._lock:
                 self._plugin = plugin
                 if not self._current():
@@ -174,13 +181,26 @@ class WeeklySession:
         finally:
             blocked = cleanup_failed = False
             if plugin is not None:
+                rounds = getattr(plugin, 'native_rounds', None)
                 blocked = (plugin.client.unknown or plugin.route_round is not None
-                           or plugin.route_blocked)
+                           or plugin.route_blocked or rounds is not None and rounds.round is not None)
                 try:
                     # No service.close(): its detached thread would permit a new
                     # worker before native retirement. Retire here, never in UI.
                     plugin.stop()
-                    plugin.client.close()
+                    blocked = blocked or plugin.client.unknown
+
+                    def pending(error):
+                        nonlocal blocked, cleanup_failed, message
+                        if error is not None:
+                            blocked = cleanup_failed = True
+                            message = f'原生资源释放曾失败（{type(error).__name__}），已阻止重新启动'
+                        with self._lock:
+                            self._state.update(busy=True, running=False,
+                                               status='正在释放后台原生资源；尚未确认完成')
+
+                    from .weekly_native import retire_weekly_resources
+                    retire_weekly_resources(plugin.client, rounds, on_pending=pending)
                 except Exception as exc:
                     blocked = cleanup_failed = True
                     message = f'大厅释放未确认（{type(exc).__name__}）'
@@ -192,4 +212,5 @@ class WeeklySession:
                 if message:
                     self._state['status'] = message
                 elif self._cancel.is_set():
-                    self._state['status'] = '已停止；后台资源已释放'
+                    self._state['status'] = ('已停止；本轮进房或结算待核对，后台资源已释放' if blocked
+                                             else '已停止；后台资源已释放')

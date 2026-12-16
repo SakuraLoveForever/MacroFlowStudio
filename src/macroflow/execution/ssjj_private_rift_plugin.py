@@ -353,7 +353,7 @@ class PrivateRiftRoomPlugin(RiftRoomPlugin):
             if not launch.same_connection(self.bridge, self.session, returning=True):
                 self.session.status = '等待原大厅账号和冒险频道确认返厅'
                 if self.restore_deadline is None:
-                    self.restore_deadline = now + 20
+                    self.restore_deadline = now + 60
                 elif now >= self.restore_deadline:
                     self.restore_pending = False  # Release will retain the unresolved launch guard.
                     self.stop_without_return_requested = True
@@ -481,7 +481,7 @@ class PrivateRiftRoomPlugin(RiftRoomPlugin):
                 self._startup_loading = True
                 mode.home_frames = 0
                 if self.recovery.waiting_until is None:
-                    self.recovery.waiting_until = now + 180
+                    self.recovery.waiting_until = now + 60
             elif not still_current():
                 return True
             elif master[0] is not None and (rpg is not None or self._startup_loading):
@@ -507,7 +507,7 @@ class PrivateRiftRoomPlugin(RiftRoomPlugin):
                 if ready:
                     self._startup_loading = False
                 if rpg is not None and mode.entrance_seen and not ready and self.recovery.waiting_until is None:
-                    self.recovery.waiting_until = now + 180
+                    self.recovery.waiting_until = now + 60
             deadline = self.recovery.waiting_until
             current = max(now, time.monotonic())
             if deadline is not None and current >= deadline:

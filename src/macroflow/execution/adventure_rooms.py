@@ -11,7 +11,7 @@ from .adventure_protocol import arguments
 
 MAX_VIP_LEVEL = 18  # 4399 VIP 11–18 release, 2025-08-21 (see research evidence).
 ROOM_DIFFICULTY_RANK = {1: 1, 2: 2, 3: 3, 6: 4, 9: 5}
-ROOM_ACK_SECONDS = 20
+ROOM_ACK_SECONDS = 60
 JOIN_REQUESTS = {'joinRpgRoom', 'joinRpgRestrictionRoom'}
 TEAM_PREPARATION_REQUESTS = {'createRpgTeam', 'createMultipleRpgTeam', 'changeRpgTeam', 'changeMultipleRpgTeam'}
 JOIN_CHECKS = 3
@@ -702,6 +702,8 @@ class RoomSession:
     def _set_pending(self, now, role, name, params):
         self.pending = (name, now + ROOM_ACK_SECONDS)
         if name in JOIN_REQUESTS:
+            # Three read-only channel checks share the same sixty-second budget.
+            self.pending = (name, now + ROOM_ACK_SECONDS - JOIN_CHECKS * JOIN_CHECK_SECONDS)
             self.phase = 'joining'
             self.join_checks = 0
         self.status = ('正在退队并返回冒险大厅' if name == 'leaveRpgTeam' else
@@ -762,10 +764,14 @@ class RoomSession:
             if (not self.running or self.phase not in ('idle', 'restoring_team')
                     or self.battle_returned_at is None or self.battle_return_pending or self.joined_room is not None
                     or self.pending is None
-                    or self.pending[0] not in TEAM_PREPARATION_REQUESTS or now < self.pending[1]):
+                    or self.pending[0] not in TEAM_PREPARATION_REQUESTS):
                 return False
-            # Leave the original request pending so its late server reply still owns it.
-            self.status = '返厅后的冒险队伍尚未确认，继续等待服务器回执；不会重复组队'
+            if now < self.pending[1]:
+                self.status = '返厅后的冒险队伍尚未确认，持续等待服务器回执（最多 60 秒）；不会重复组队'
+                return True
+            # Keep ownership of the in-flight request; never resend it as a retry.
+            self.phase, self.running = 'uncertain', False
+            self.status = '返厅后的冒险队伍确认超时（60 秒），已停止；未重复组队'
             return True
 
     def next_request(self, now, *, allow_join=True):
@@ -776,11 +782,16 @@ class RoomSession:
                 self.status = '战斗端已退出，正在同步冒险频道后继续找房'
                 return None
             if self.pending:
+                if (self.pending[0] in JOIN_REQUESTS
+                        and now >= self.pending[1] + (JOIN_CHECKS - self.join_checks) * JOIN_CHECK_SECONDS):
+                    self.phase, self.running = 'uncertain', False
+                    self.status = f'进房结果仍未确认，已核查 {self.join_checks} 次；60 秒确认时限已到，未重发进房'
+                    return None
                 if now >= self.pending[1]:
                     if self.pending[0] in JOIN_REQUESTS:
                         if self.join_checks < JOIN_CHECKS:
                             self.join_checks += 1
-                            self.pending = (self.pending[0], now + JOIN_CHECK_SECONDS)
+                            self.pending = (self.pending[0], self.pending[1] + JOIN_CHECK_SECONDS)
                             self.status = f'等待进房确认，正在核查冒险频道（{self.join_checks}/{JOIN_CHECKS}）'
                             return 'rpg', 'getRpgRoomList', []
                         self.phase, self.running = 'uncertain', False

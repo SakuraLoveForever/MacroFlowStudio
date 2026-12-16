@@ -658,7 +658,7 @@ class AdventureRoomPlugin:
                 self.session.status = '已停止；本次游戏大厅已关闭，取消返回大厅等待'
                 return
             if self.restore_deadline is None:
-                self.restore_deadline = now + 20
+                self.restore_deadline = now + 60
                 self.battle_exit.set_paused(False)  # Explicit stop must also return safely from a paused battle.
                 # The room enters 'exiting' before Unity is ready to accept the post.
                 if self.restore_stage == 'battle' and not self.battle_exit.return_requested:
@@ -1115,7 +1115,7 @@ class AdventureRoomPlugin:
                 self.restart_requested = None
                 self._activate(candidate, fresh=False)
                 self._connect_lobby(pids[0])
-                self.recovery.waiting_until = time.monotonic() + 180
+                self.recovery.waiting_until = time.monotonic() + 60
             self.session.status = '正在同步当前冒险频道的账号与房间信息'
             return
         if pids:
@@ -1145,7 +1145,7 @@ class AdventureRoomPlugin:
                 self.restart_requested = None
                 self._activate(candidate, fresh=False)
                 self._connect_lobby(pids[0])
-                self.recovery.waiting_until = time.monotonic() + 180
+                self.recovery.waiting_until = time.monotonic() + 60
             self.session.status = self._resume_note()
             return
         self.failure_stage = '读取游戏安装目录'
@@ -1161,7 +1161,7 @@ class AdventureRoomPlugin:
                     raise InterruptedError('启动请求已取消')
                 self.restart_requested = None
                 self._activate(candidate, fresh=False)
-                self.recovery.waiting_until = time.monotonic() + 180
+                self.recovery.waiting_until = time.monotonic() + 60
             self.session.status = '检测到游戏客户端已在运行，等待进入游戏大厅后从当前进度继续（不会重启游戏）'
             return
         if self.room_only:
@@ -1347,7 +1347,7 @@ class AdventureRoomPlugin:
                                   master=self.bridge.master_socket is not None,
                                   rpg=self.bridge.rpg_socket is not None, now=now)
             if battle_exists and self.session.phase == 'idle' and self.recovery.waiting_until is not None:
-                self.recovery.waiting_until = now + 180
+                self.recovery.waiting_until = now + 60
         if (self.recovery.waiting_until is not None and now >= self.recovery.waiting_until
                 and self._rpg_channel_grace is None):
             with self.bridge.lock:
@@ -1505,7 +1505,8 @@ class AdventureRoomPlugin:
             if (self.session is session and session.running and not self.stop_event.is_set()
                     and pending is not None and pending[0] == name):
                 sent_at = self.pause_started if self.pause_started is not None else session.clock()
-                session.pending = (name, max(pending[1], sent_at + ROOM_ACK_SECONDS))
+                ack_seconds = ROOM_ACK_SECONDS - (JOIN_CHECKS * JOIN_CHECK_SECONDS if name in JOIN_REQUESTS else 0)
+                session.pending = (name, max(pending[1], sent_at + ack_seconds))
 
     def _join_guard(self, session, name, params):
         with session.lock:
@@ -3187,7 +3188,7 @@ class AdventureRoomPlugin:
             self._leftover_close = None
             self.disconnected_since = self.channel_waiting_since = self.startup_battle_since = None
             self.last_page_probe = self.last_master = self.last_rooms = -1000.0
-            self.recovery.waiting_until = now + 180
+            self.recovery.waiting_until = now + 60
             self.recovery.record_page('unknown', now)
             with session.lock:
                 if closed is not None and not closed[0].unity.process.is_running():

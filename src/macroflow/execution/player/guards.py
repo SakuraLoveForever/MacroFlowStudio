@@ -89,9 +89,13 @@ class GuardsMixin:
                     handled_keys.add(key)
                 if before_handle is not None:
                     before_handle()
+                handling_started, handling_paused = self._pause_clock_snapshot()
                 try:
                     accepted = (handle_hit or self.handle_guard_hit)(hit)
                 finally:
+                    handling_ended, paused_at_end = self._pause_clock_snapshot()
+                    self._guard_handling_seconds += max(0., handling_ended - handling_started
+                        - (paused_at_end - handling_paused))
                     if after_handle is not None:
                         after_handle()
                 if accepted is False:
@@ -449,6 +453,8 @@ class GuardsMixin:
             }
             if '_guard_workspace' in hit:
                 self._bound_match_context['_guard_workspace'] = hit['_guard_workspace']
+            if '_background_click' in hit:
+                self._bound_match_context['_background_click'] = hit['_background_click']
             self._special_action_context = {
                 'trigger_module': str(hit.get('log_subject') or '全局守卫'),
                 'trigger_reason': ('全局检测超时，执行超时处理段'

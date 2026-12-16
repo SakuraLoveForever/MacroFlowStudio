@@ -23,6 +23,7 @@ from macroflow.core.models import (
 )
 from macroflow.execution.adventure_bridge import GameRuntimeFailure
 from macroflow.execution.background_game_actions import run_background_game_action
+from macroflow.execution.background_game_guards import background_game_guard_scope, current_background_guard
 from macroflow.execution.game_network_watch import (
     GameNetworkReplayRequested, _active as active_game_watch, reset_game_watch, watch_workflow_game,
 )
@@ -994,6 +995,8 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
     config = get_plugin_settings(plugin)
     native_background = player_no_focus(playback.player) and not player_private_desktop(playback.player)
     stopped = lambda: playback.player.stop_event.is_set()
+    def paused_seconds():
+        return playback.player._pause_clock_snapshot()[1] + playback.player._guard_handling_seconds
 
     def wait(seconds: float) -> bool:
         try:
@@ -1021,16 +1024,17 @@ def _dispatch_plugin_step(playback, step: dict, guard_service: GuardService | No
         from macroflow.execution.game_server import enter_game_server
         enter_game_server(config.get("server_id", 1), stopped=stopped, wait=wait,
                           progress=progress, existing_client_only=step.get("existing_client_only") is True,
-                          paused_seconds=lambda: playback.player._total_pause_seconds, background=native_background)
+                          paused_seconds=paused_seconds, background=native_background)
         return
     if plugin in BACKGROUND_GAME_PLUGINS:
-        return run_background_game_action(
-            plugin, stopped=stopped, wait=wait, progress=progress,
-            paused_seconds=lambda: playback.player._total_pause_seconds,
-            runtime_options=lambda: get_plugin_settings(plugin),
-            workflow_context=True, background=native_background,
-            **plugin_wait_options(config),
-        )
+        with background_game_guard_scope() as guard_context:
+            return run_background_game_action(
+                plugin, stopped=stopped, wait=wait, progress=progress,
+                paused_seconds=paused_seconds,
+                runtime_options=lambda: get_plugin_settings(plugin),
+                workflow_context=True, guard_context=guard_context, background=native_background,
+                **plugin_wait_options(config),
+            )
     if plugin == PROCESS_ABSENCE_RESTART:
         if guard_service is None:
             raise RuntimeError("进程缺失重启插件需要启用工作流全局检测")
@@ -1123,8 +1127,12 @@ def _run_rift_rooms(playback, progress, *, recover_terminal: bool = False) -> No
                      recover_terminal=recover_terminal)
 
 
+@background_game_guard_scope()
 def _run_room_plugin(playback, plugin, progress, *, label, activity, recover_terminal: bool = False) -> None:
     player = playback.player
+    current_background_guard().bind(
+        getattr(plugin, 'recovery', None), player.stop_event,
+        foreground=not getattr(plugin, 'background_execution', True))
     playback._adventure_plugin = plugin
     watch = active_game_watch.get()
     room_check = None
@@ -1142,8 +1150,13 @@ def _run_room_plugin(playback, plugin, progress, *, label, activity, recover_ter
     failed = False
     network_replay = False
     reported_guard_failures = set()
+    guard_active = False
+    original_pause_source = getattr(plugin, 'pause_source', None)
+    plugin.pause_source = lambda: guard_active or (bool(original_pause_source())
+                                                  if original_pause_source is not None else playback.paused)
 
     def handle_global(hit):
+        nonlocal guard_active
         # Private startup can begin during recognition. Do not run shared-screen
         # actions against the desktop that the room launcher has just claimed.
         if (label == PLUGIN_LABELS['adventure_rooms']
@@ -1151,6 +1164,9 @@ def _run_room_plugin(playback, plugin, progress, *, label, activity, recover_ter
             if callable(hit.get('_plugin_complete')):
                 hit['_plugin_complete'](False)
             return False
+        was_paused = getattr(plugin, 'paused', False) is True
+        guard_active = True
+        plugin.set_paused(True)
         try:
             player.handle_guard_hit(hit)
         except NoFocusError as exc:
@@ -1160,6 +1176,9 @@ def _run_room_plugin(playback, plugin, progress, *, label, activity, recover_ter
             if failure not in reported_guard_failures:
                 progress(f'全局模块「{failure[0]}」已跳过本次处理，冒险自动进房继续运行。{failure[1]}')
                 reported_guard_failures.add(failure)
+        finally:
+            guard_active = False
+            plugin.set_paused(was_paused or playback.paused)
 
     try:
         while not player.stop_event.is_set():
@@ -1237,6 +1256,7 @@ def _run_room_plugin(playback, plugin, progress, *, label, activity, recover_ter
         failed = True
         raise
     finally:
+        plugin.pause_source = original_pause_source
         if room_check is not None and player.on_execution_check is room_check:
             player.on_execution_check = watch.checkpoint
         replay_before_cleanup = bool(restart_reason) or network_replay and room_check is not None

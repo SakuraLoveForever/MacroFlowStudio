@@ -356,7 +356,7 @@ class PrivateRiftRoomPluginTests(TestCase):
         self.launch.reset_terminal.assert_not_called()
 
     def test_suppressed_unloaded_battle_replays_at_startup_deadline(self):
-        self.assert_suppressed_launch_replays_at(600, 75)
+        self.assert_suppressed_launch_replays_at(600, 60)
 
     def test_suppressed_unloaded_battle_replays_at_shorter_room_deadline(self):
         self.assert_suppressed_launch_replays_at(60, 60)
@@ -754,9 +754,9 @@ class PrivateRiftRoomPluginTests(TestCase):
             self.assertFalse(self.plugin._observe_page(now))
             self.assertIsNone(self.plugin.recovery.waiting_until)
             self.assertTrue(self.plugin._observe_page(now + 2))
-            self.assertEqual(self.plugin.recovery.waiting_until, now + 182)
+            self.assertEqual(self.plugin.recovery.waiting_until, now + 62)
             self.assertTrue(self.plugin._observe_page(now + 4))
-            self.assertEqual(self.plugin.recovery.waiting_until, now + 182)
+            self.assertEqual(self.plugin.recovery.waiting_until, now + 62)
 
     def test_owned_visit_and_active_battle_never_run_the_first_room_probe(self):
         now = self.ready_for_first_room()

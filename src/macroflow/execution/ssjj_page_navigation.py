@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import math
 import time
 
-from .ssjj_pages import CAMP_TARGETS, BATTLE_TARGETS, SceneChanged, identify_page, route_step
+from .ssjj_pages import CAMP_TARGETS, BATTLE_TARGETS, ROOT_TARGETS, SceneChanged, identify_page, route_step
 from .air_lobby_memory import AirMemoryError
 
 
@@ -162,6 +162,21 @@ class PageNavigator:
 
     def _target(self, step):
         p, o = self.pages, self.pages.objects
+        if step.startswith('top_'):
+            key = step.removeprefix('top_')
+            _cls,field,_label,_region = ROOT_TARGETS[key]
+            root = o.object_field(o.main,'viewComponent')
+            top = o.object_field(root,'topButtonPanel')
+            button = o.object_field(top,field)
+            if (o.type_name(root) != 'NewMainView' or o.type_name(top) != 'TopButtonPanel'
+                    or o.type_name(button) != 'UIButton' or not o.field(button,'_enabled')):
+                raise SceneChanged('顶栏导航控件身份或启用状态无效')
+            rpg = o.object_field(o.main,'_rpgMainView')
+            if rpg:
+                room = o.object_field(rpg,'_rpgRoomProxy')
+                if not room or o.object_field(room,'_teamInfo'):
+                    raise SceneChanged('未确认无冒险队伍，不触发顶栏离开冒险')
+            return MenuTarget((0,0),(root,top,button),'native_top_button_without_flash_coordinates')
         if step == 'trial_close':
             stack = o.object_array(o.object_field(o.popup, 'children'))
             if len(stack) != 1 or o.type_name(stack[0]) != 'TrialTowerPanel':
@@ -329,6 +344,8 @@ class PageNavigator:
             expected = {step.removeprefix('camp_entry_')}
         if step.startswith('battle_entry_'):
             expected = {step.removeprefix('battle_entry_')}
+        if step.startswith('top_'):
+            expected = {step.removeprefix('top_')}
         deadline, stable, last = time.monotonic() + timeout, 0, None
         while time.monotonic() < deadline:
             deadline += float(self.checkpoint() or 0)
@@ -381,7 +398,10 @@ class PageNavigator:
                         native_scene=state.scene, native_overlays=state.overlays, camp_page=state.camp_page)
             surface = self.io.surface()
             candidate = self._target(step)
-            if step.startswith('tab_'):
+            if step.startswith('top_'):
+                _cls,_field,label,region = ROOT_TARGETS[step.removeprefix('top_')]
+                target_point = self.io.menu_label(surface,label,region)
+            elif step.startswith('tab_'):
                 label, region = {'tab_camp':('营地大厅',(.28,.06,.49,.105)),
                                  'tab_team_camp':('战队营地',(.49,.06,.69,.105)),
                                  'tab_battle':('战场',(.69,.06,.90,.105))}[step]

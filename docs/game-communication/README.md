@@ -1,6 +1,6 @@
 # 游戏服务器与大厅通信：免点击函数速查
 
-后续会话从这里查“已有哪个函数能直接办这件事、是否会点击、怎么知道办成了”。本文是 MacroFlow 现有 Python 入口索引，不是独立 SDK。核对日期 2026-12-16，基线 `9611e6f` 加当时工作区改动。链接行号用于定位，版本变化时按类名和方法名搜索。
+查已有入口、输入方式和完成判据。本文是 MacroFlow 现有 Python 入口索引，不是独立 SDK。核对日期 2026-12-16，基线 `0fcbaf88` 加本轮工作区改动。链接行号用于定位，版本变化时按类名和方法名搜索。
 
 ## 免点击不等于免注入
 
@@ -18,11 +18,13 @@
 | 目的 | 首选入口与实现 | 判断依据 |
 | --- | --- | --- |
 | 确认登录 | [`enter_game_server`](../../src/macroflow/execution/game_server.py#L428) → [`_LobbyAccountConfirmation.ready`](../../src/macroflow/execution/game_server.py#L195)；页面观察见 [`LobbyPages.observe`](../../src/macroflow/execution/ssjj_pages.py#L226)、[`snapshot`](../../src/macroflow/execution/ssjj_pages.py#L229) | 分别看进程、账号区服和大厅就绪。页面可见不代表登录确认；等待异常也不等于已证实断线。 |
-| 只查周任务 | `ctx.weekly_session` → [`WeeklySession.sync`](../../src/macroflow/services/weekly_session.py#L78)、[`snapshot`](../../src/macroflow/services/weekly_session.py#L74)；[`ParticipationWeeklyClient.tasks`](../../src/macroflow/services/participation_weekly.py#L19) | 单次异步同步，不领取。按任务类型 104、目标 3 场及同周期同模式的单场奖励筛选，不靠“华章共赴”“希尔德”等展示名。 |
-| 持续同步并领取 | [`WeeklySession.start`](../../src/macroflow/services/weekly_session.py#L81)、[`stop`](../../src/macroflow/services/weekly_session.py#L103)、[`close`](../../src/macroflow/services/weekly_session.py#L112)；[`SeasonWeeklyClient.refresh`](../../src/macroflow/execution/season_weekly.py#L258)、[`task_value`](../../src/macroflow/execution/season_weekly.py#L298)、[`claimable_tasks`](../../src/macroflow/execution/season_weekly.py#L301)、[`claim_ready`](../../src/macroflow/execution/season_weekly.py#L305) | `start(routes=None)` 不走坐标进房，但会领取，不是只读。以刷新后进度和领取状态为准。 |
-| 判断一场是否计数 | [`qualified_report`](../../src/macroflow/execution/season_weekly.py#L48)、[`SeasonWeeklyClient.result_qualifies`](../../src/macroflow/execution/season_weekly.py#L449)；[`ParticipationWeeklyPlugin.tick`](../../src/macroflow/services/participation_weekly.py#L214)、[`_route_tick`](../../src/macroflow/services/participation_weekly.py#L94) | 看模式、有效战斗时长和结算后的任务值。不能统一按等待 3 分钟算一场；同模式的 1 场与 3 场任务分别核对。 |
-| 普通房自动进房 | [`SeasonWeeklyClient.join`](../../src/macroflow/execution/season_weekly.py#L411)、[`start_game`](../../src/macroflow/execution/season_weekly.py#L435)、[`leave_room`](../../src/macroflow/execution/season_weekly.py#L438) → [`_packet`](../../src/macroflow/execution/adventure_protocol.py#L189)；另一条路径 [`WeeklyRoutes.play`](../../src/macroflow/execution/weekly_routes.py#L110) | **普通房快速加入、加入、开始、离开请求停用**。显式传入路线会使用窗口输入。当前不能把周任务进房到领奖整链标为免点击。 |
+| 只查周任务 | `ctx.weekly_session` → [`WeeklySession.sync`](../../src/macroflow/services/weekly_session.py#L79)、[`snapshot`](../../src/macroflow/services/weekly_session.py#L75)；[`ParticipationWeeklyClient.tasks`](../../src/macroflow/services/participation_weekly.py#L19) | 单次异步同步，不领取。按任务类型 104、目标 3 场及同周期同模式的单场奖励筛选，不靠“华章共赴”“希尔德”等展示名。 |
+| 持续同步并领取 | [`WeeklySession.start`](../../src/macroflow/services/weekly_session.py#L82)、[`stop`](../../src/macroflow/services/weekly_session.py#L104)、[`close`](../../src/macroflow/services/weekly_session.py#L113)；[`SeasonWeeklyClient.refresh`](../../src/macroflow/execution/season_weekly.py#L258)、[`task_value`](../../src/macroflow/execution/season_weekly.py#L298)、[`claimable_tasks`](../../src/macroflow/execution/season_weekly.py#L301)、[`claim_ready`](../../src/macroflow/execution/season_weekly.py#L305) | `start()` 默认不进房，但会领取，不是只读。以刷新后进度和领取状态为准。 |
+| 判断一场是否计数 | [`qualified_report`](../../src/macroflow/execution/season_weekly.py#L48)、[`SeasonWeeklyClient.result_qualifies`](../../src/macroflow/execution/season_weekly.py#L449)；[`ParticipationWeeklyPlugin.tick`](../../src/macroflow/services/participation_weekly.py#L238)、[`_route_tick`](../../src/macroflow/services/participation_weekly.py#L118) | 看模式、有效战斗时长和结算后的任务值。不能统一按等待 3 分钟算一场；同模式的 1 场与 3 场任务分别核对。 |
+| 普通房自动进房（注入、零输入） | `ctx.weekly_session.start(native=True)`；[`NativeWeeklyRounds.prepare`](../../src/macroflow/services/weekly_native.py#L150)、[`NativeWeeklyRounds.tick`](../../src/macroflow/services/weekly_native.py#L316)；[`NativeWeeklyBridge.send`](../../src/macroflow/services/weekly_native.py#L68) | 查询支持模式的频道并原生接入，确认本账号普通频道 Unity 配置后匹配、开局、核对初始化与自然结算、返厅离房、刷新进度与领奖。公共 codec 仍禁用独立房间写请求；仅这个会话绑定路径开放，不识图、不发键鼠，不回退坐标。 |
 | 建房与匹配的区别 | [`RoomCreationBridge.normal_catalog`](../../src/macroflow/execution/ssjj_room_create.py#L400)、[`normal_room_context`](../../src/macroflow/execution/ssjj_room_create.py#L628)、[`create_normal_room`](../../src/macroflow/execution/ssjj_room_create.py#L583)、[`start_normal_room`](../../src/macroflow/execution/ssjj_room_create.py#L594)、[`normal_room_release`](../../src/macroflow/execution/ssjj_room_create.py#L641) | 这是普通房建房上下文，不是周任务公共匹配的可用性证明。[`AdventureBattleExit.find_battle`](../../src/macroflow/execution/adventure_battle_exit.py#L543) 找到战斗进程也不能证明任务计数。 |
+
+原生模式入口为 `WeeklySession.start(native=True)`；CLI 为 `tools/run_participation_weekly.py --native`。软件内选择“自动进房并领奖（原生通信）”；默认“仅同步和领奖”仍不进房。按 F12 停止。完成须服务端任务达标且已领，不以进程出现判断。
 
 **例：只核对大头英雄还差几场。** 发起一次 `ctx.weekly_session.sync()`，等本轮同步结束且成功后读 `ctx.weekly_session.snapshot()`。若单场任务已领取、三场任务为 1/3，剩余是 2 场，不再累加单场任务。只需查询时不要调用 `start`。
 
@@ -72,7 +74,7 @@
 
 1. 先看调用方选了哪个分支。[`run_background_game_action`](../../src/macroflow/execution/background_game_actions.py#L151) 同时分发多类动作；聊天收起、弹窗清理、打开冒险等不能因名称含 `background` 就归为直连。[`run_lobby_module_action`](../../src/macroflow/execution/ssjj_lobby_modules.py#L196) 也包含窗口操作。
 2. 匹配和战斗分段看。[`run_mojin_loop`](../../src/macroflow/execution/mojin_loop.py#L15) 的 `protocol_matching` 默认关闭；[`MojinProtocolMatch.wait_for_battle`](../../src/macroflow/execution/mojin_match.py#L544) 只对应匹配阶段，不代表整个循环不用输入。
-3. 在仓库根目录按符号反查调用方，例如 `rg -n "WeeklySession|start_participation_weekly|WeeklyRoutes" src tests`。核对启动、执行、失败、停止和收尾分支，尤其是超时后有没有切回窗口操作。
+3. 在仓库根目录按符号反查调用方，例如 `rg -n "WeeklySession|start_participation_weekly|NativeWeeklyRounds" src tests`。核对启动、执行、失败、停止和收尾分支，尤其是超时后有没有切回窗口操作。
 
 [test_background_game_actions](../../tests/test_background_game_actions.py) · [test_ssjj_lobby_module_actions](../../tests/test_ssjj_lobby_module_actions.py) · [test_mojin_match](../../tests/test_mojin_match.py) · [后台验证说明](../development.md)
 

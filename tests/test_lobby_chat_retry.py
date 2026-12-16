@@ -12,12 +12,12 @@ from macroflow.services.playback import PlaybackService
 class LobbyChatRetryTests(unittest.TestCase):
     def setUp(self):
         self.clock = 0.0
-        self.stop_at = 25.0
+        self.stop_at = 90.0
         self.pause_for = 0.0
         self.captures = []
         self.clicks = []
         self.rows = []
-        self.config = {'block_until_success': True, 'wait_timeout_seconds': 20}
+        self.config = {'block_until_success': True, 'wait_timeout_seconds': 60}
         self.playback = PlaybackService()
         self.plan = Workflow(steps=[
             {'kind': 'module', 'label': 'first', 'repeats': 0, 'original_repeats': 1},
@@ -65,12 +65,12 @@ class LobbyChatRetryTests(unittest.TestCase):
     def execute(self):
         return workflow.run_workflow(self.playback, self.plan, start_index=1, include_global_modules=False)
 
-    def test_three_expanded_rechecks_replay_from_first_row_even_with_short_timeout(self):
+    def test_short_detection_budget_cannot_be_extended_by_chat_rechecks(self):
         self.config.update(block_until_success=False, wait_timeout_seconds=1)
         self.execute()
-        self.assertEqual(self.captures, [0, 3, 6, 9])
-        self.assertEqual(self.clicks, [(0, 1, 1), (3, 2, 2), (6, 3, 3)])
-        self.assertEqual(self.rows, [('first', 9, 1)])
+        self.assertEqual(self.captures, [0])
+        self.assertEqual(self.clicks, [(0, 1, 1)])
+        self.assertEqual(self.rows, [('first', 1, 1)])
 
     def test_second_click_closes_chat_and_advances_after_two_fresh_confirmations(self):
         self.expanded.side_effect = lambda *_: len(self.clicks) < 2
@@ -97,7 +97,7 @@ class LobbyChatRetryTests(unittest.TestCase):
             self.capture(*args) if len(self.clicks) < 3 else None)
         self.execute()
         self.assertEqual(self.clicks, [(0, 1, 1), (3, 2, 2), (6, 3, 3)])
-        self.assertEqual(self.rows, [('first', 15, 1)])
+        self.assertEqual(self.rows, [('first', 60, 1)])
 
     def test_retry_requires_known_expansion_and_a_current_chat_match(self):
         self.expanded.side_effect = [True, None, True, True, False, False]
@@ -118,9 +118,9 @@ class LobbyChatRetryTests(unittest.TestCase):
     def test_pause_time_does_not_count_toward_three_second_recheck(self):
         self.pause_for = 10
         self.execute()
-        self.assertEqual(self.captures, [0, 13, 16, 19])
+        self.assertEqual(self.captures, [0, 13, 16] + [19 + 1.5 * n for n in range(34)])
         self.assertEqual(self.clicks, [(0, 1, 1), (13, 2, 2), (16, 3, 3)])
-        self.assertEqual(self.rows, [('first', 19, 1)])
+        self.assertEqual(self.rows, [('first', 70, 1)])
 
     def test_finite_detection_timeout_skips_if_no_click_was_sent(self):
         self.config.update(block_until_success=False, wait_timeout_seconds=1)

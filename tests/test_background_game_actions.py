@@ -235,7 +235,7 @@ class BackgroundGameActionsTests(unittest.TestCase):
             controller._capture.return_value = 'expanded'
             controller._match.return_value = {'center_x': 1, 'center_y': 2}
             controller._click.return_value = True
-            self.assertIsNone(self.run_action('lobby_chat_collapse', block_until_success=True))
+            self.assertIsNone(self.run_action('lobby_chat_collapse', block_until_success=True, wait_timeout_seconds=60))
 
         self.assertGreater(expanded.call_count, 10)
         controller._click.assert_called_once()
@@ -396,7 +396,7 @@ class BackgroundGameActionsTests(unittest.TestCase):
                 {'center_x': 1, 'center_y': 2}
                 if (name, frame) == ('精彩活动叉叉', 'activity') else None)
             self.assertIs(self.run_action('lobby_popup_cleanup'), True)
-        entry.assert_called_once_with(template_reference_width=1024, capture_timeout=None)
+        entry.assert_called_once_with(template_reference_width=1024, capture_timeout=2)
         controller._click.assert_called_once_with('精彩活动叉叉',
             {'center_x': 1, 'center_y': 2}, 'activity', unittest.mock.ANY)
         self.assertEqual(controller._capture.call_count, 5)
@@ -433,9 +433,14 @@ class BackgroundGameActionsTests(unittest.TestCase):
                 controller._match.side_effect = lambda name, frame: (
                     {'center_x': 1, 'center_y': 2}
                     if (name, frame) == ('资讯叉叉', 'news') else None)
-                self.assertIs(self.run_action('lobby_popup_cleanup', wait_timeout_seconds=3), False)
+                if with_news:
+                    with self.assertRaisesRegex(actions.GameRuntimeFailure, '结果未确认'):
+                        self.run_action('lobby_popup_cleanup', wait_timeout_seconds=3)
+                else:
+                    self.assertIs(self.run_action('lobby_popup_cleanup', wait_timeout_seconds=3), False)
                 self.assertEqual(controller._click.call_count, int(with_news))
-                self.assertIn('未检测到，已跳过', self.progress.call_args.args[0])
+                if not with_news:
+                    self.assertIn('未检测到，已跳过', self.progress.call_args.args[0])
 
     def test_failed_activity_click_cannot_be_reported_as_completion(self):
         with patch.object(actions, 'AdventureEntry') as entry:
@@ -604,7 +609,7 @@ class BackgroundGameActionsTests(unittest.TestCase):
         controller._click.assert_not_called()
         self.assertIn('等待后台大厅内容画面', self.progress.call_args.args[0])
         self.assertIn('未检测到，已跳过', self.progress.call_args.args[0])
-        self.assertEqual(self.progress.call_count, 3)
+        self.assertEqual(self.progress.call_count, 4)  # Includes the finite detection-budget start record.
 
     def test_chat_collapse_clicks_only_when_chat_entry_is_visible(self):
         with patch.object(actions, 'AdventureEntry') as entry, \
@@ -615,7 +620,7 @@ class BackgroundGameActionsTests(unittest.TestCase):
             controller._click.return_value = True
             actions.run_background_game_action('lobby_chat_collapse', stopped=lambda: False,
                                                wait=self.wait, progress=self.progress)
-        entry.assert_called_once_with(template_reference_width=1024)
+        entry.assert_called_once_with(template_reference_width=1024, capture_timeout=2)
         controller._click.assert_called_once_with('聊天', {'center_x': 1, 'center_y': 2},
                                                    'expanded', unittest.mock.ANY)
         self.progress.assert_any_call('已发送聊天入口后台收起消息')
@@ -721,9 +726,10 @@ class BackgroundGameActionsTests(unittest.TestCase):
             entry.find_surface.return_value = SimpleNamespace(hwnd=5, client_size=(1024, 650))
             entry.click_surface.side_effect = BackgroundClickTimeout('move')
             entry._match.return_value = None
-            with self.assertRaisesRegex(actions.GameRuntimeFailure, '3 次'):
-                self.run_action('lobby_adventure_open', block_until_success=True)
-        self.assertEqual(entry.click_surface.call_count, 3)
+            with self.assertRaisesRegex(actions.GameRuntimeFailure, '60 秒'):
+                self.run_action('lobby_adventure_open', block_until_success=True, wait_timeout_seconds=60)
+        self.assertEqual(self.clock, 60)
+        self.assertEqual(entry.click_surface.call_count, 40)  # Move-only failure never delivered a press.
 
     def test_uncertain_adventure_click_confirms_two_home_frames_without_resending(self):
         from macroflow.execution.adventure_entry import BackgroundClickTimeout
@@ -757,7 +763,7 @@ class BackgroundGameActionsTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(actions.GameRuntimeFailure, '结果未确认'):
                         self.run_action('lobby_adventure_open', block_until_success=True)
-                    self.assertLessEqual(self.clock, 14)
+                    self.assertEqual(self.clock, 20)  # Entire explicit test budget, not the removed 12s shortcut.
                 entry.click_surface.assert_called_once()
 
     def test_uncertain_adventure_confirmation_uses_the_bound_desktop_and_obeys_deadline(self):

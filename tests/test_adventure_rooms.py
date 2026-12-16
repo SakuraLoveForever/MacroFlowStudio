@@ -269,14 +269,14 @@ class RoomSessionTests(unittest.TestCase):
     def test_timeout_never_retries_unknown_join(self):
         self.session.team = {'rpgGameDifficultyId': 16, 'multipleId': 2}
         self.assertEqual(self.session.next_request(0)[1], 'joinRpgRoom')
-        for now in (20, 25, 30):
+        for now in (45, 50, 55):
             self.assertEqual(self.session.next_request(now), ('rpg', 'getRpgRoomList', []))
             self.assertTrue(self.session.running)
             self.assertIsNone(self.session.next_request(now + 1))
-        self.assertIsNone(self.session.next_request(35))
+        self.assertIsNone(self.session.next_request(60))
         self.assertFalse(self.session.running)
         self.assertIn('结果', self.session.status)
-        self.assertIsNone(self.session.next_request(40))
+        self.assertIsNone(self.session.next_request(65))
 
     def test_unacknowledged_battle_exit_resyncs_the_channel_before_another_join(self):
         self.session.team = {'rpgGameDifficultyId': 16, 'multipleId': 2}
@@ -657,10 +657,10 @@ class RoomSessionTests(unittest.TestCase):
         self.session.next_request(1)
         self.receive('callbackCreateRpgTeam', -2, None)
         self.assertEqual(self.session.pending[0], 'changeMultipleRpgTeam')
-        self.assertIsNone(self.session.next_request(32))
+        self.assertIsNone(self.session.next_request(62))
         self.assertFalse(self.session.running)
         self.assertEqual(self.session.phase, 'uncertain')
-        self.assertIsNone(self.session.next_request(40))
+        self.assertIsNone(self.session.next_request(70))
 
     def test_stop_during_recovery_does_not_resume_on_change_ack(self):
         self.session.next_request(0)

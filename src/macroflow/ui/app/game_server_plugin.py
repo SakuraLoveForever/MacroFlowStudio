@@ -36,4 +36,5 @@ def run_game_server_workflow(app, config):
     enter_game_server(config.get('server_id', 1),
                       stopped=lambda: app.workflow_stop.is_set() or app.player.stop_event.is_set(),
                       wait=app._guard_wait,
-                      progress=progress)
+                       progress=progress,
+                       paused_seconds=lambda: app.player._pause_clock_snapshot()[1] + app.player._guard_handling_seconds)

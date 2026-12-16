@@ -84,7 +84,7 @@ class GlobalPreemptionTests(unittest.TestCase):
         closed.set()
         return SimpleNamespace(private_startup_pending=False, private_desktop=False,
                                thread=None, snapshot=snapshot, closed=closed, close=Mock(),
-                               stop=Mock(), cleanup_pending=False)
+                                stop=Mock(), cleanup_pending=False, set_paused=Mock(), paused=False)
 
     def test_room_monitor_stops_before_global_handler(self):
         playback = PlaybackService()
@@ -109,6 +109,31 @@ class GlobalPreemptionTests(unittest.TestCase):
         playback.player.handle_guard_hit = Mock()
         _run_room_plugin(playback, plugin, Mock(), label=PLUGIN_LABELS['adventure_rooms'], activity='test')
         completed.assert_called_once_with()
+        self.assertEqual(plugin.set_paused.call_args_list, [unittest.mock.call(True), unittest.mock.call(False)])
+        self.assertIsNone(plugin.pause_source)
+
+    def test_room_globals_bind_owned_recovery_and_freeze_worker_without_losing_user_pause(self):
+        from macroflow.execution.background_game_guards import current_background_guard
+        for was_paused in (False, True):
+            with self.subTest(was_paused=was_paused):
+                playback = PlaybackService()
+                plugin = self._room_plugin(playback.player)
+                plugin.recovery = SimpleNamespace(lobby=None, desktop=None)
+                plugin.paused = was_paused
+                plugin.set_paused.side_effect = lambda value: setattr(plugin, 'paused', value)
+                hits = [{'guard_key': 'reward'}]
+                def poll():
+                    self.assertIs(current_background_guard().recovery, plugin.recovery)
+                    return hits.pop() if hits else None
+                def handle(_hit):
+                    self.assertTrue(plugin.paused)
+                    self.assertTrue(plugin.pause_source())  # Worker _sync_pause cannot undo the interruption.
+                    plugin.set_paused(bool(plugin.pause_source()))
+                playback.player.on_guard_poll = poll
+                playback.player.handle_guard_hit = handle
+                _run_room_plugin(playback, plugin, Mock(), label=PLUGIN_LABELS['adventure_rooms'], activity='test')
+                self.assertIs(plugin.paused, was_paused)
+                self.assertIsNone(current_background_guard())
 
     def test_room_startup_recheck_cancels_reserved_plugin_without_handling(self):
         playback = PlaybackService()

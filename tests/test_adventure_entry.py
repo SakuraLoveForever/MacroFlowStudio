@@ -8,6 +8,8 @@ from macroflow.execution.adventure_entry import AdventureEntry
 
 class AdventureEntryTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch('macroflow.input.game_window_focus.window_identity',
+                                side_effect=lambda hwnd: (hwnd, 7, 'C:/game/lobby.exe')))
         self.entry = AdventureEntry()
         self.stopped = threading.Event()
         self.recovery = SimpleNamespace(desktop=None)
@@ -71,6 +73,7 @@ class AdventureEntryTests(unittest.TestCase):
     def test_confirmed_dispatch_completes_once_without_focus_or_queued_fallback(self):
         from macroflow.input import wininput
         import pywintypes
+        from macroflow.execution.adventure_entry import BackgroundClickUnconfirmed
 
         rect = (100, 100, 1024, 650)
         hit = {'center_x': 150, 'center_y': 160}
@@ -94,7 +97,8 @@ class AdventureEntryTests(unittest.TestCase):
             ):
                 entry = AdventureEntry()
                 if isinstance(results[-1], pywintypes.error):
-                    with self.assertRaises(pywintypes.error):
+                    error_type = BackgroundClickUnconfirmed if length == 3 else pywintypes.error
+                    with self.assertRaises(error_type):
                         entry._click('主线快速支援', hit, frame, self.stopped, wait_for_dispatch=True)
                 else:
                     self.assertTrue(entry._click('主线快速支援', hit, frame, self.stopped, wait_for_dispatch=True))
@@ -120,7 +124,7 @@ class AdventureEntryTests(unittest.TestCase):
                 post.assert_not_called()
 
     def test_client_relative_surface_click_dispatches_once_without_screen_conversion(self):
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
         with patch('macroflow.input.wininput.get_window_info', return_value=surface), \
                 patch('win32gui.ScreenToClient') as convert, \
                 patch('win32gui.SendMessageTimeout', return_value=(1, 0)) as send, \
@@ -136,7 +140,7 @@ class AdventureEntryTests(unittest.TestCase):
         import pywintypes
         from macroflow.execution.adventure_entry import BackgroundClickTimeout
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
         for phase, replies, expected_messages, queued_up in (
             ('move', [1460], [0x200], False),
             ('down', [0, 1460, 0], [0x200, 0x201, 0x202], False),
@@ -163,11 +167,16 @@ class AdventureEntryTests(unittest.TestCase):
         import pywintypes
         from macroflow.execution.adventure_entry import BackgroundClickTimeout
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
-        replaced = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/other.exe', class_name='ApolloRuntimeContentWindow')
-        with patch('macroflow.input.wininput.get_window_info', side_effect=[surface, replaced]), \
-                patch('win32gui.SendMessageTimeout', side_effect=[
-                    (1, 0), (1, 0), pywintypes.error(1460, 'SendMessageTimeout', 'timeout')]), \
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        replaced = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/other.exe', class_name='ApolloRuntimeContentWindow')
+        release_attempted = [False]
+        def send(_hwnd, message, *_args):
+            if message == 0x202:
+                release_attempted[0] = True
+                raise pywintypes.error(1460, 'SendMessageTimeout', 'timeout')
+            return 1, 0
+        with patch('macroflow.input.wininput.get_window_info', side_effect=lambda _: replaced if release_attempted[0] else surface), \
+                patch('win32gui.SendMessageTimeout', side_effect=send), \
                 patch('win32gui.PostMessage') as post, \
                 patch.object(self.stopped, 'wait', return_value=False):
             with self.assertRaises(BackgroundClickTimeout):
@@ -177,7 +186,7 @@ class AdventureEntryTests(unittest.TestCase):
     def test_surface_press_timeout_still_releases_before_cancellation(self):
         import pywintypes
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
         def send(_hwnd, message, *_args):
             if message == 0x201:
                 self.stopped.set()
@@ -192,7 +201,7 @@ class AdventureEntryTests(unittest.TestCase):
     def test_surface_non_timeout_error_keeps_the_original_failure(self):
         import pywintypes
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
         error = pywintypes.error(5, 'SendMessageTimeout', 'access denied')
         with patch('macroflow.input.wininput.get_window_info', return_value=surface), \
                 patch('win32gui.SendMessageTimeout', side_effect=error) as send:
@@ -205,7 +214,7 @@ class AdventureEntryTests(unittest.TestCase):
         import pywintypes
         from macroflow.execution.adventure_entry import BackgroundClickTimeout
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe',
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe',
                                   class_name='ApolloRuntimeContentWindow')
         with patch('macroflow.input.wininput.get_window_info', return_value=surface), \
                 patch('win32gui.SendMessageTimeout', side_effect=[(1, 0),
@@ -221,7 +230,7 @@ class AdventureEntryTests(unittest.TestCase):
         import pywintypes
         from macroflow.execution.adventure_entry import BackgroundClickTimeout
 
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe',
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe',
                                   class_name='ApolloRuntimeContentWindow')
         with patch('macroflow.input.wininput.get_window_info', return_value=surface), \
                 patch('win32gui.SendMessageTimeout', side_effect=[(1, 0),
@@ -235,7 +244,7 @@ class AdventureEntryTests(unittest.TestCase):
         post.assert_not_called()
 
     def test_surface_click_rejects_changed_size_owner_or_stop_before_native_input(self):
-        surface = SimpleNamespace(hwnd=11, client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
+        surface = SimpleNamespace(hwnd=11, window_rect=(0, 0, 1024, 650), client_size=(1024, 650), process_path='C:/game/lobby.exe', class_name='ApolloRuntimeContentWindow')
         for current in (None, SimpleNamespace(client_size=(1000, 650), process_path=surface.process_path),
                         SimpleNamespace(client_size=surface.client_size, process_path='C:/other.exe', class_name='ApolloRuntimeContentWindow')):
             with self.subTest(current=current), \

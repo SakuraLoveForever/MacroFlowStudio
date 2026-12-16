@@ -30,6 +30,11 @@ CAMP_TARGETS = {
 CAMP_PAGES = {'weapon':0,'weapon2':0,'armor':1,'college':1,'role_equip':1,'dragoon':1,'bar':2,'awaken':2}
 BATTLE_TARGETS = {'forever_land':(18,'永恒之境'), 'trial_tower':(20,'试炼之塔'),
                   'zoom':(15,'极速挑战')}
+ROOT_TARGETS = {
+    'hall':('HallModePanel','gameHallBtn','游戏大厅',(.43,0,.56,.06)),
+    'store':('NewShopPanel','mallBtn','游戏商城',(.77,0,.90,.06)),
+    'warehouse':('NewStorageSubView','storageBtn','个人仓库',(.89,0,1.0,.06)),
+}
 
 
 @dataclass(frozen=True)
@@ -54,6 +59,9 @@ def identify_page(state):
         return 'popup:' + state.overlays[-1]
     if state.mode == 'hall_mode' and state.view == 'HallModePanel' and state.mediator == 'HallModeMediator':
         return 'hall'
+    for key,(cls,_button,_label,_region) in ROOT_TARGETS.items():
+        if key != 'hall' and state.root_view == cls:
+            return key
     if state.mode == 'rpg_mode':
         if state.view != 'RpgView' or state.mediator != 'RpgMediator' or not state.scene:
             return 'transition'
@@ -70,7 +78,7 @@ def identify_page(state):
 
 
 def route_step(state, target):
-    if target not in {'adventure', 'battle', 'mainline', 'camp', 'team_camp', *CAMP_TARGETS, *BATTLE_TARGETS}:
+    if target not in {'adventure', 'battle', 'mainline', 'camp', 'team_camp', *CAMP_TARGETS, *BATTLE_TARGETS, *ROOT_TARGETS}:
         raise ValueError('尚未实测该导航目的地；请用 game-page catalog 查看可用目标')
     if state.switch_limited:
         raise SceneChanged('客户端正在限制页面切换，未发送输入')
@@ -83,6 +91,10 @@ def route_step(state, target):
     page = identify_page(state)
     if page == target or target == 'adventure' and state.mode == 'rpg_mode' and page != 'transition':
         return None
+    if target in ROOT_TARGETS:
+        return 'top_' + target
+    if page in {'store','warehouse'}:
+        return 'top_hall'
     if page == 'hall':
         return 'enter_adventure'
     if page == 'forever_land':

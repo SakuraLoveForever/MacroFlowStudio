@@ -505,8 +505,6 @@ def run_background_game_action(kind, *, stopped, wait, progress,
                             sent = foreground_click_surface(surface.hwnd, local, token, hold_ms=50)
                     except InterruptedError:
                         raise
-                    except InterruptedError:
-                        raise
                     except BackgroundClickTimeout as exc:
                         if not exc.press_attempted:
                             from .foreground_fallback import foreground_click_surface

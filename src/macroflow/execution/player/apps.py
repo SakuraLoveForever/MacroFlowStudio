@@ -236,7 +236,7 @@ class AppsMixin:
                 wait=wait,
                 progress=progress,
                 existing_client_only=True,
-                paused_seconds=lambda: self._total_pause_seconds,
+                paused_seconds=lambda: self._pause_clock_snapshot()[1] + self._guard_handling_seconds,
                 game_dir=game_dir,
             )
         except GameConnectionLost:

@@ -33,7 +33,7 @@ class ParticipationWeeklyClient(SeasonWeeklyClient):
 class ParticipationWeeklyPlugin(SeasonWeeklyService):
     """Track server progress, run calibrated native routes, and claim ready rewards."""
 
-    def __init__(self, *, catalog=None, client=None, routes=None, **kwargs):
+    def __init__(self, *, catalog=None, client=None, routes=None, native=False, **kwargs):
         if client is None:
             options = {'clock': kwargs['clock']} if 'clock' in kwargs else {}
             client = ParticipationWeeklyClient(catalog=catalog, **options)
@@ -41,15 +41,35 @@ class ParticipationWeeklyPlugin(SeasonWeeklyService):
         if isinstance(routes, (str, Path)):
             from macroflow.execution.weekly_routes import WeeklyRoutes
             routes = WeeklyRoutes(routes)
+        if native and routes is not None:
+            raise ValueError("原生进房不能同时加载坐标路线")
+        self.native = bool(native)
         self.routes = routes
         self.route_round = None
         self.route_blocked = False
         self.external_battle_sequence = None
+        from .weekly_native import NativeWeeklyRounds
+        self.native_rounds = NativeWeeklyRounds(self) if self.native else None
 
     def start(self, *, listen=True):
+        if self.native and listen:
+            raise ValueError('原生进房请使用 WeeklySession.start(native=True) 或 --native 单工作线程入口')
         if self.route_blocked or self.route_round is not None:
             raise RuntimeError('上次进房或结算结果未确认；请核对游戏后重新创建插件，未重发路线')
         super().start({}, auto_read=True, listen=listen)
+
+    def close(self):
+        if not self.native:
+            return super().close()
+        import threading
+        from .weekly_native import retire_weekly_resources
+        self.closed.set()
+        self.stop()
+        owner = self.native_rounds._owner_thread
+        if owner is not None and owner != threading.get_ident():
+            return False
+        retire_weekly_resources(self.client, self.native_rounds)
+        return True
 
     def _attach_account(self, current):
         if not current():
@@ -72,7 +92,11 @@ class ParticipationWeeklyPlugin(SeasonWeeklyService):
             if pid is None:
                 self.status = '等待游戏大厅登录；未启动游戏或切换频道'
                 return False
-            bridge = client.bridge = AdventureBridge(client, require_unity=False)
+            if self.native:
+                from .weekly_native import NativeWeeklyBridge
+                bridge = client.bridge = NativeWeeklyBridge(client, require_unity=True)
+            else:
+                bridge = client.bridge = AdventureBridge(client, require_unity=False)
             if not current():
                 return False
             bridge.connect(pid, stopped=client.stopped)
@@ -212,6 +236,9 @@ class ParticipationWeeklyPlugin(SeasonWeeklyService):
         self.status = '进房路线已投递，等待战斗启动；点击不代表任务完成'
 
     def tick(self):
+        if self.native_rounds is not None:
+            self.native_rounds.tick()
+            return
         with self.lock:
             if not self.running or self.busy or self.closed.is_set():
                 return

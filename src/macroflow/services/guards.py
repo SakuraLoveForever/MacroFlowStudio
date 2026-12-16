@@ -31,6 +31,7 @@ from macroflow.core.workflow_plugins import (
     process_absence_guard_config,
 )
 from macroflow.execution.player import running_process_names
+from macroflow.execution.background_game_guards import current_background_guard
 
 
 @dataclass
@@ -540,12 +541,16 @@ class GuardService:
                     or frozenset(guard.metadata.get('scope_action_ids') or ()) in allowed_scopes)]
         from macroflow.execution.workspace_instance import current_workspace
         workspace = current_workspace()
-        if workspace is not None:
+        background = current_background_guard() if workspace is None else None
+        if workspace is not None or background is not None:
             from macroflow.execution.private_execution import workspace_guard_module_supported
 
             safe = []
             for guard in due:
                 obj = guard.obj
+                if background is not None and (obj.get('recognize') or 'image') in {'none', 'process'}:
+                    safe.append(guard)
+                    continue
                 supported = (workspace_guard_module_supported(obj.get('action_module'), obj.get('recognition_module'))
                              and not guard.metadata.get('replay')
                              and not any(obj.get(key) for key in ('close_process_on_success', 'jump_action_id'))
@@ -554,7 +559,8 @@ class GuardService:
                     safe.append(guard)
                 elif guard.key not in self._workspace_skipped:
                     self._workspace_skipped.add(guard.key)
-                    self._log(f'私有桌面全局检测：跳过「{guard.label}」；仅支持绑定图像识别的点击/等待分支，'
+                    prefix = '后台游戏' if background is not None else '私有桌面'
+                    self._log(f'{prefix}全局检测：跳过「{guard.label}」；仅支持绑定图像识别的点击/等待分支，'
                               '不会使用桌面输入或脚本回退。', key=str(guard.source or ''))
             due = safe
         if not due:
@@ -564,9 +570,32 @@ class GuardService:
         visual = [guard for guard in due if (guard.obj.get('recognize') or 'image') not in {'none', 'process'}]
         screen, origin = None, (0, 0)
         capture_failed = False
+        background_frame = None
         if visual:
             try:
-                if self.screen_provider is None:
+                if background is not None:
+                    background_frame = background.capture()
+                    if background_frame is None:
+                        capture_failed = True
+                        # This is one shared frame: an unknown observation also
+                        # breaks holds of visual guards not due in this sweep.
+                        for visual_guard in self.guards:
+                            if (visual_guard.obj.get('recognize') or 'image') in {'none', 'process'}:
+                                continue
+                            visual_guard.hold_state.clear()
+                            visual_guard.match_since = visual_guard.match_data = None
+                            visual_guard.missing_since = visual_guard.recheck_started_at = None
+                            visual_guard.rechecked = False
+                        status = '后台游戏全局检测：等待绑定大厅的有效后台画面；未读取桌面画面。'
+                    else:
+                        screen, origin = background_frame.pixels, background_frame.origin
+                        status = (f'后台游戏全局检测：使用绑定大厅后台画面 '
+                                  f'PID {background_frame.lobby.pid} / HWND {background_frame.surface.hwnd}；'
+                                  f'原点 {origin}，画面 {screen.shape[1]}×{screen.shape[0]}；命中后仅发送后台点击。')
+                    if self._observations.get('_background_capture') != status:
+                        self._observations['_background_capture'] = status
+                        self._log(status)
+                elif self.screen_provider is None:
                     screen, origin = capture_bgr()
                 else:
                     area = self.screen_provider()
@@ -615,6 +644,10 @@ class GuardService:
                 self._log('全局检测处理已取消：识别后执行桌面发生变化。')
                 return None
             hit['_guard_workspace'] = workspace
+            if background_frame is not None and hit.get('recognition'):
+                from functools import partial
+                hit['_background_click'] = partial(background.click, background_frame)
+                hit['hwnd'] = background_frame.surface.hwnd
             return hit
 
         for guard in due:
@@ -623,7 +656,17 @@ class GuardService:
             process_watchdog = guard.obj.get('plugin') == PROCESS_ABSENCE_RESTART
             bound_action = guard.obj.get('action_module') is not None
             try:
-                present, match, detail = self._recognition(guard, screen, origin)
+                region = guard.obj.get('region')
+                outside_background = False
+                if background_frame is not None and region:
+                    left, top, width, height = require_recognition_region(region)
+                    outside_background = not (origin[0] <= left and origin[1] <= top
+                        and left + width <= origin[0] + screen.shape[1]
+                        and top + height <= origin[1] + screen.shape[0])
+                if outside_background:
+                    present, match, detail = False, None, '识别区域不在绑定后台画面内；未扩大搜索范围'
+                else:
+                    present, match, detail = self._recognition(guard, screen, origin)
             except Exception as exc:
                 guard.match_since = None
                 guard.hold_state.clear()
@@ -652,6 +695,8 @@ class GuardService:
             mode = str(guard.obj.get("recognize") or "")
             if mode == 'image' and bound_action:
                 observation = '已命中' if present else '未命中'
+                if outside_background:
+                    observation += f'（{detail}）'
                 if self._observations.get(guard.key) != observation:
                     self._observations[guard.key] = observation
                     self._log(f'全局检测：模块[{guard.label}] · 已执行图像检测，{observation}；'

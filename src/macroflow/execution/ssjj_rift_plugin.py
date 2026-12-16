@@ -26,10 +26,10 @@ from .ssjj_rift_navigation import (NoCompleteRoute, OffMeshStart, RiftBattleLost
                                    RiftMapLoadTimeout, run_rift_navigation)
 
 
-_LOAD_TIMEOUT = 30
-_LAUNCH_TIMEOUT = 75
-_RECONNECT_TIMEOUT = 45
-_NATIVE_RETURN_TIMEOUT = 30
+_LOAD_TIMEOUT = 60
+_LAUNCH_TIMEOUT = 60
+_RECONNECT_TIMEOUT = 60
+_NATIVE_RETURN_TIMEOUT = 60
 _RESULT_RETURN_GRACE = 1.5
 _DEPARTURE_PROOF_SECONDS = 1
 

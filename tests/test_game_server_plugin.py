@@ -40,7 +40,9 @@ class GameServerPluginTests(unittest.TestCase):
         self.assertTrue(modal.call_args.kwargs['defer_show'])
 
     def app(self):
-        return SimpleNamespace(workflow_stop=threading.Event(), player=Mock(stop_event=threading.Event()),
+        return SimpleNamespace(workflow_stop=threading.Event(), player=Mock(stop_event=threading.Event(),
+                               _total_pause_seconds=0., _guard_handling_seconds=0.,
+                               _pause_clock_snapshot=Mock(return_value=(0., 0.))),
                                _workflow_heartbeat=Mock(), _guard_wait=Mock(return_value=True),
                                _ui=lambda fn, *args: fn(*args), _log=Mock(), _set_execution_progress=Mock())
 

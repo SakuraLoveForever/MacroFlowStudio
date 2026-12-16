@@ -20,6 +20,7 @@ from .adventure_recovery import (
 )
 from .background_game_actions import GameConnectionLost
 from .background_policy import NoFocusError, minimize_native_game_windows
+from .background_game_guards import background_game_guard_scope, current_background_guard
 from .game_network_watch import (
     LOBBY_STARTUP_SECONDS, game_launch_interrupted, publish_game_binding,
 )
@@ -154,7 +155,7 @@ def _lobby_unchanged(lobby):
 
 
 # 等大厅的硬上限：超时按断线抛错，交给工作流从第 1 行重跑，避免无限挂起。
-LOBBY_WAIT_LIMIT_SECONDS = 120
+LOBBY_WAIT_LIMIT_SECONDS = 60
 
 
 class _LobbyAccountConfirmation:
@@ -262,12 +263,13 @@ class _LobbyAccountConfirmation:
 
 def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_seconds,
                      existing_client_only, confirmation, game_dir=None, background=False):
+    guard_context = current_background_guard()
     workspace = current_workspace()
     workspace_desktop = workspace.desktop if workspace is not None else None
     last_error = None
     while wait(0) and not stopped():
         if time.monotonic() - paused_seconds() >= confirmation.deadline:
-            raise GameConnectionLost(f'{SERVERS[server_id]}大厅等待超时（120 秒未确认登录）')
+            raise GameConnectionLost(f'{SERVERS[server_id]}大厅等待超时（{LOBBY_WAIT_LIMIT_SECONDS} 秒未确认登录）')
         try:
             recovery.configure(AdventureLoginCache(game_dir=game_dir).configured_directory(), server_id)
             break
@@ -325,6 +327,8 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
     while wait(0) and not stopped():
         if background and workspace_desktop is None:
             minimize_native_game_windows()
+        if guard_context is not None:
+            guard_context.bind(None, confirmation.stop, foreground=not background)
         active = game_processes(GAME_NAMES) if not attempted else ()
         if stopped():
             return
@@ -354,18 +358,22 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
                         and _same_running_process(client, recovery.client)
                         and _same_running_process(client, _starting_client(executable))
                         and (not attempted or _launch_alive(launched))
-                        and account_ready(lobby)
-                        and _lobby_unchanged(lobby)
-                        and _same_running_process(client, recovery.client)
                         and not interrupted()):
-                    if (game_focus_protection_enabled() and recovery.desktop is not None
-                            and workspace_desktop is None):
-                        raise NoFocusError(
-                            '当前大厅位于此前启动的私有桌面。请结束该游戏实例后重新选服，'
-                            '微端和大厅将在原生桌面后台运行，冒险战斗端使用私有桌面。')
-                    publish_game_binding(recovery)
-                    progress(f'已确认{SERVERS[server_id]}大厅（微端 PID {client.pid}，大厅 PID {lobby.pid}），继续工作流')
-                    return
+                    # Publish only the already verified server/platform/client tree.
+                    # ready() has cooperative checkpoints, so its wait can clear popups
+                    # without ever recognizing pixels from the foreground desktop.
+                    if guard_context is not None:
+                        guard_context.bind(recovery, confirmation.stop, foreground=not background)
+                    if (account_ready(lobby) and _lobby_unchanged(lobby)
+                            and _same_running_process(client, recovery.client) and not interrupted()):
+                        if (game_focus_protection_enabled() and recovery.desktop is not None
+                                and workspace_desktop is None):
+                            raise NoFocusError(
+                                '当前大厅位于此前启动的私有桌面。请结束该游戏实例后重新选服，'
+                                '微端和大厅将在原生桌面后台运行，冒险战斗端使用私有桌面。')
+                        publish_game_binding(recovery)
+                        progress(f'已确认{SERVERS[server_id]}大厅（微端 PID {client.pid}，大厅 PID {lobby.pid}），继续工作流')
+                        return
             elif can_launch:
                 env = microclient_launch_env(recovery.directory)
                 if lobbies or client is not None or game_processes(GAME_NAMES):
@@ -416,6 +424,7 @@ def _wait_for_server(recovery, server_id, *, stopped, wait, progress, paused_sec
             return
 
 
+@background_game_guard_scope()
 def enter_game_server(server_id, *, stopped, wait, progress, existing_client_only=False,
                       paused_seconds=lambda: 0, game_dir=None, background=False):
     server_id = server_id_value(server_id)

@@ -454,4 +454,4 @@ class SeasonWeeklyClient:
         self.stop()
         bridge, self.bridge = self.bridge, None
         if bridge is not None:
-            bridge.close()
+            return bridge.close()

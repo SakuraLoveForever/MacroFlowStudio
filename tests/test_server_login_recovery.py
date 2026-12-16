@@ -81,12 +81,12 @@ class ServerLoginProofTests(unittest.TestCase):
         self.bridges[0].send.assert_called_once()
         self.bridges[0].close.assert_called_once()
 
-    def test_crashed_flash_processes_time_out_at_120_active_seconds_without_publishing(self):
+    def test_crashed_flash_processes_time_out_at_60_active_seconds_without_publishing(self):
         self.ready_at = float('inf')
         self.pause_once = True
-        with self.assertRaisesRegex(game_server.GameConnectionLost, '120'):
+        with self.assertRaisesRegex(game_server.GameConnectionLost, '60'):
             self.run_server()
-        self.assertEqual(self.now - self.paused, 120.)
+        self.assertEqual(self.now - self.paused, 60.)
         self.publish.assert_not_called()
         self.assertEqual(len(self.bridges), 1)
         self.bridges[0].send.assert_called_once()
@@ -110,15 +110,15 @@ class ServerLoginProofTests(unittest.TestCase):
         original = game_server.RoomCreationBridge
         def bridge(*args, **kwargs):
             result = original(*args, **kwargs)
-            result.connect.side_effect = lambda *args, **kwargs: setattr(self, 'now', 119.5)
+            result.connect.side_effect = lambda *args, **kwargs: setattr(self, 'now', 59.5)
             return result
         with patch.object(game_server, 'RoomCreationBridge', side_effect=bridge):
             with self.assertRaises(game_server.GameConnectionLost):
                 self.run_server()
-        self.assertEqual(self.now, 120.)
+        self.assertEqual(self.now, 60.)
         probe = self.bridges[0]
-        self.assertEqual(probe.connect.call_args.kwargs['deadline'], 120.)
-        self.assertEqual(probe.send.call_args.kwargs['read_deadline'], 120.)
+        self.assertEqual(probe.connect.call_args.kwargs['deadline'], 60.)
+        self.assertEqual(probe.send.call_args.kwargs['read_deadline'], 60.)
         self.assertEqual(probe.close.call_args.kwargs['detach_timeout'], 0.)
 
     def test_probe_retirement_cannot_publish_after_the_shared_deadline(self):
@@ -127,7 +127,7 @@ class ServerLoginProofTests(unittest.TestCase):
             result = original(*args, **kwargs)
             def close(**kwargs):
                 result.closed = True
-                self.now = 120.
+                self.now = 60.
             result.close.side_effect = close
             return result
         with (patch.object(game_server, 'RoomCreationBridge', side_effect=bridge),
@@ -142,8 +142,8 @@ class ServerLoginProofTests(unittest.TestCase):
         playback.reset_workflow_runtime = Mock(side_effect=lambda: order.append('reset'))
         def close(action):
             order.append('close-all-game')
-            self.assertEqual(self.now, 120.)
-            self.ready_at = 121.
+            self.assertEqual(self.now, 60.)
+            self.ready_at = 61.
         playback.player._execute_close_app = Mock(side_effect=close)
         with (patch.object(engine, '_wait_active', side_effect=lambda playback, seconds: self.wait(seconds)),
               patch.object(engine, '_wait_before_replay'),
@@ -155,7 +155,7 @@ class ServerLoginProofTests(unittest.TestCase):
         self.assertTrue(result['ok'])
         self.assertEqual(order, ['reset', 'close-all-game'])
         self.assertEqual(len(self.bridges), 2)
-        self.assertEqual(self.now, 121.)
+        self.assertEqual(self.now, 61.)
         self.publish.assert_called_once()
 
 

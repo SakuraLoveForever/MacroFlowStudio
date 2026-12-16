@@ -3,6 +3,7 @@ import ctypes
 from concurrent.futures import Future
 from contextlib import ExitStack
 from ctypes import wintypes
+from dataclasses import dataclass
 from threading import Thread
 
 from macroflow.core.image_match import find_template_in_image
@@ -26,6 +27,22 @@ class BackgroundClickTimeout(RuntimeError):
         super().__init__(f'后台点击 {phase} 消息等待超时')
         self.phase = phase
         self.press_attempted = phase != 'move'
+
+
+class BackgroundClickUnconfirmed(RuntimeError):
+    """A press was attempted; callers may confirm its result but must not retry it as unsent."""
+
+    def __init__(self, detail, *, phase='up'):
+        super().__init__(detail)
+        self.phase = phase
+        self.press_attempted = True
+
+
+@dataclass(frozen=True)
+class BackgroundClickReceipt:
+    """Truthy guard receipt for an attempted/partial click, never page-success evidence."""
+    detail: str
+    press_attempted: bool = True
 
 
 class _BitmapInfoHeader(ctypes.Structure):
@@ -201,6 +218,7 @@ class AdventureEntry:
         self._paint_future = None
         self._paint_request = None
         self.ready = self.chat_done = False
+        self.adventure_click_sent = False
         self.last_probe = -1000.0
         self.status = '准备进入游戏冒险板块'
 
@@ -443,7 +461,8 @@ class AdventureEntry:
             return foreground_click_surface(hwnd, local, stopped, hold_ms=50)
         return self._click_client(hwnd, local, stopped, wait_for_dispatch=wait_for_dispatch)
 
-    def click_surface(self, surface, local, stopped):
+    def click_surface(self, surface, local, stopped, *, valid_source=None, valid_release=None,
+                       expected_identity=None, hold_ms=50):
         from macroflow.input.wininput import get_window_info
 
         current = get_window_info(surface.hwnd)
@@ -454,15 +473,54 @@ class AdventureEntry:
             self.status = '游戏内容窗口尺寸或进程已变化，等待重新查找'
             return False
         return self._click_client(surface.hwnd, local, stopped, wait_for_dispatch=True,
-                                  timeout_surface=surface)
+                                  timeout_surface=surface, valid_source=valid_source,
+                                  valid_release=valid_release, expected_identity=expected_identity,
+                                  hold_ms=hold_ms)
 
-    def _click_client(self, hwnd, local, stopped, *, wait_for_dispatch=False, timeout_surface=None):
+    def _click_client(self, hwnd, local, stopped, *, wait_for_dispatch=False, timeout_surface=None,
+                      valid_source=None, valid_release=None, expected_identity=None, hold_ms=50):
+        """False means no press; True means dispatch complete, not UI success; uncertainty raises."""
         import pywintypes
         import win32gui
+        from macroflow.input.game_window_focus import window_identity
 
         self._check(stopped)
+        hold_seconds = max(0, int(hold_ms)) / 1000
+        identity = window_identity(hwnd) if expected_identity is None else expected_identity
+        if identity is None:
+            self.status = '游戏内容窗口身份已失效，未发送输入'
+            return False
+
+        def owned(*, release=False):
+            if valid_release is not None and not valid_release():
+                return False
+            if not release and timeout_surface is not None:
+                from macroflow.input.wininput import get_window_info
+                current = get_window_info(hwnd)
+                if (current is None or current.client_size != timeout_surface.client_size
+                        or current.process_path != timeout_surface.process_path
+                        or current.window_rect != timeout_surface.window_rect):
+                    return False
+            if window_identity(hwnd) != identity:
+                return False
+            # Keep the final source check pure: native queries above can yield
+            # while a worker replaces its lobby/desktop ownership.
+            return release or valid_source is None or valid_source()
+
         position = (local[1] & 0xffff) << 16 | (local[0] & 0xffff)
+        pressed = False
+        phase = 'move'
         def deliver(message, keys):
+            nonlocal pressed, phase
+            valid = owned(release=message == 0x0202)
+            if message != 0x0202:
+                self._check(stopped)  # Ownership/native queries may have blocked across F12.
+            if not valid:
+                self.status = '游戏内容窗口归属已变化，未向替代窗口发送输入'
+                return False
+            phase = {0x0200: 'move', 0x0201: 'down', 0x0202: 'up'}[message]
+            if message == 0x0201:
+                pressed = True  # Adjacent to the actual dispatch, after every validation/cancel check.
             if wait_for_dispatch:
                 # SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT; a real LRESULT may be zero.
                 try:
@@ -474,41 +532,56 @@ class AdventureEntry:
                     raise BackgroundClickTimeout(phase) from exc
             else:
                 win32gui.PostMessage(hwnd, message, keys, position)
+            return True
 
-        deliver(0x0200, 0)
+        if not deliver(0x0200, 0):
+            return False
         self._check(stopped)
-        pressed = False
         pending = None
+        released = False
         try:
-            deliver(0x0201, 1)
-            pressed = True
-            stopped.wait(.05)
+            if not deliver(0x0201, 1):
+                return False
+            stopped.wait(hold_seconds)
         except BackgroundClickTimeout as exc:
-            pressed = True
             pending = exc
+        except (OSError, pywintypes.error, RuntimeError) as exc:
+            if not pressed:
+                self._check(stopped)
+                raise
+            code = getattr(exc, 'winerror', getattr(exc, 'errno', None))
+            pending = BackgroundClickUnconfirmed(
+                f'后台点击 {phase} 按下已尝试，结果未确认（{type(exc).__name__}，错误码 {code}）', phase=phase)
+            pending.__cause__ = exc
         finally:
             if pressed:
                 try:
-                    deliver(0x0202, 0)
+                    released = deliver(0x0202, 0)
                 except BackgroundClickTimeout as exc:
                     from macroflow.input.wininput import get_window_info
 
                     pending = pending or exc
-                    current = get_window_info(hwnd)
-                    if (current is not None and current.client_size == timeout_surface.client_size
-                            and current.process_path == timeout_surface.process_path
-                            and current.class_name == timeout_surface.class_name):
-                        try:
+                    try:
+                        current = get_window_info(hwnd)
+                        if (owned(release=True) and current is not None and current.client_size == timeout_surface.client_size
+                                and current.process_path == timeout_surface.process_path
+                                and current.class_name == timeout_surface.class_name):
                             win32gui.PostMessage(hwnd, 0x0202, 0, position)
-                        except (OSError, pywintypes.error) as release_error:
-                            pending.add_note(f'后台松开排队失败：{release_error}')
-                except (OSError, pywintypes.error) as release_error:
+                    except (OSError, pywintypes.error, RuntimeError) as release_error:
+                        pending.add_note(f'后台松开排队失败：{release_error}')
+                except (OSError, pywintypes.error, RuntimeError) as release_error:
                     if pending is None:
-                        raise
-                    pending.add_note(f'后台松开响应失败：{release_error}')
+                        code = getattr(release_error, 'winerror', getattr(release_error, 'errno', None))
+                        pending = BackgroundClickUnconfirmed(
+                            f'后台按下已尝试，松开结果未确认（{type(release_error).__name__}，错误码 {code}）；未重复点击', phase='up')
+                        pending.__cause__ = release_error
+                    else:
+                        pending.add_note(f'后台松开响应失败：{release_error}')
         self._check(stopped)
         if pending is not None:
             raise pending
+        if not released:
+            raise BackgroundClickUnconfirmed('后台按下已尝试，原窗口身份变化，未向替代窗口松开；结果未确认')
         return True
 
     def step(self, recovery, stopped, now):
@@ -532,8 +605,21 @@ class AdventureEntry:
                 self.ready = True
                 self.status = '已确认本地冒险首页，继续后台同步房间'
                 return True
-            if self._click(name, hit, frame, stopped):
+            if name == '板块_冒险模式' and self.adventure_click_sent:
+                self.status = '冒险入口点击已尝试，持续确认首页；未重复点击'
+                return False
+            try:
+                sent = self._click(name, hit, frame, stopped)
+            except (BackgroundClickTimeout, BackgroundClickUnconfirmed) as exc:
+                if not exc.press_attempted or name not in ('板块_冒险模式', '聊天'):
+                    raise
+                self.adventure_click_sent |= name == '板块_冒险模式'
                 self.chat_done |= name == '聊天'
+                self.status = f'{name}后台点击结果未确认，持续识别；未重复点击。{exc}'
+                return False
+            if sent:
+                self.chat_done |= name == '聊天'
+                self.adventure_click_sent |= name == '板块_冒险模式'
                 self.status = f'已点击{name}，等待页面确认；不会提前进房'
             return False
         self.status = '等待大厅、登录资讯、活动弹窗或冒险入口载入，暂不进房'
@@ -585,7 +671,15 @@ class AdventureModeEntry:
                 self.entrance_seen = True
                 # An interrupted or uncertain post cannot justify a second click.
                 self.click_sent = True
-                self.click_sent = click('板块_冒险模式', hit, frame, stopped)
+                try:
+                    self.click_sent = bool(click('板块_冒险模式', hit, frame, stopped))
+                except (BackgroundClickTimeout, BackgroundClickUnconfirmed) as exc:
+                    if not exc.press_attempted:
+                        self.click_sent = False
+                        raise
+                    self.click_sent = True
+                    self._report(f'冒险入口按下已尝试，结果未确认；持续确认首页，未重复点击。{exc}', progress)
+                    return False
                 if self.click_sent:
                     progress('已发送一次冒险模式入口后台点击，等待冒险首页确认')
                 elif allowed():

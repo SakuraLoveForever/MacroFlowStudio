@@ -127,6 +127,7 @@ class CoreMixin:
         self._resume_event.set()
         self._pause_started_at: float | None = None
         self._total_pause_seconds = 0.0
+        self._guard_handling_seconds = 0.0
         # 暂停开始时截图失败计时也一起暂停，见 pause()/resume()。
         self._capture_failure_pause_started: float | None = None
         self.running = False
@@ -235,6 +236,14 @@ class CoreMixin:
     @property
     def paused(self) -> bool:
         return not self._resume_event.is_set()
+    def _pause_clock_snapshot(self) -> tuple[float, float]:
+        """Read one perf-clock instant and cumulative pause, including an ongoing pause."""
+        with self._pause_lock:
+            now = time.perf_counter()
+            paused = self._total_pause_seconds
+            if self._pause_started_at is not None:
+                paused += max(0., now - self._pause_started_at)
+            return now, paused
     def pause(self) -> None:
         with self._pause_lock:
             if self.paused:

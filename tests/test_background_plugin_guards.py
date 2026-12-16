@@ -165,10 +165,13 @@ class BackgroundGuardTests(GuardTestHelpers, unittest.TestCase):
         app._guard_wait.assert_called_once_with(0)
 
     def test_visual_global_hit_is_handled_before_finite_plugin_proceeds(self):
+        import numpy as np
+        from macroflow.execution.background_game_guards import GuardFrame
         playback = PlaybackService()
         service = GuardService(clock=lambda: 100.)
         service.register_module('expired', {'recognize': 'image', 'start_delay_ms': 0,
-            'action_module': {}, 'on_success_actions': [{'type': 'delay', 'delay_ms': 1}]})
+            'action_module': {'module_kind': 'action'}, 'recognition_module': {'recognize': 'image'},
+            'on_success_actions': [{'type': 'delay', 'delay_ms': 1}]})
         playback.set_guard_poll(service.poll)
         events = []
 
@@ -179,11 +182,15 @@ class BackgroundGuardTests(GuardTestHelpers, unittest.TestCase):
 
         with patch('macroflow.services.workflow.get_plugin_settings', return_value={}), \
                 patch('macroflow.services.workflow.run_background_game_action', side_effect=action), \
-                patch('macroflow.services.guards.capture_bgr', return_value=(None, (0, 0))), \
+                patch('macroflow.execution.background_game_guards.BackgroundGameGuard.capture',
+                      return_value=GuardFrame(np.zeros((650, 1024, 3)), (0, 0),
+                                              SimpleNamespace(hwnd=5), (5, 7, 'game.exe'), SimpleNamespace(pid=7))), \
+                patch('macroflow.services.guards.capture_bgr') as desktop, \
                 patch.object(service, '_recognition', return_value=(True, None, '')), \
                 patch.object(playback.player, 'handle_guard_hit', side_effect=lambda hit: events.append(hit['guard_key'])):
             self.assertIs(_run_plugin_step(playback, {'plugin': 'lobby_adventure_open'}, service, 0), True)
         self.assertEqual(events, ['expired', 'plugin'])
+        desktop.assert_not_called()
 
     def test_global_step_control_request_finishes_finite_plugin_step(self):
         from macroflow.execution.player import EndCurrentScriptRequest, EndCurrentScriptRepeatRequest, GuardJumpRequest

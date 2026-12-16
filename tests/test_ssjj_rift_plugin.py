@@ -519,7 +519,7 @@ class RiftRoomPluginTests(unittest.TestCase):
         plugin._initialized_process.return_value = process
         factory = Mock(side_effect=RuntimeError('尚未加载游戏类：示例'))
         memory = SimpleNamespace(SSJJReader=factory, GameUnavailable=OSError, SnapshotChanged=ValueError)
-        clock = SimpleNamespace(monotonic=Mock(side_effect=(0, 0, 30, 30)))
+        clock = SimpleNamespace(monotonic=Mock(side_effect=(0, 0, 60, 60)))
 
         with (patch('macroflow.execution.ssjj_rift_navigation.plugin', memory),
               patch('macroflow.execution.ssjj_rift_navigation.time', clock)):
