@@ -14,17 +14,17 @@
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>桌面架构 ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>桌面架构</strong></a><br>
   <sub>窗口与回放</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="100%" src="docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png" alt="Archify · 桌面架构"></a>
 </td>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>对局任务 ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>对局任务</strong></a><br>
   <sub>选敌与寻路</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="100%" src="docs/flows/background-capabilities.png" alt="Archify · 对局任务"></a>
 </td>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>脚本编排 ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>脚本编排</strong></a><br>
   <sub>录制与识别</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="100%" src="docs/flows/modular-scripting.png" alt="Archify · 脚本工作流"></a>
 </td>

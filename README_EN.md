@@ -14,17 +14,17 @@ Select a diagram to explore it in Archify. To find the workflow entry point, ope
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>Desktop ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>Desktop</strong></a><br>
   <sub>Qt and playback</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="100%" src="docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png" alt="Archify · Desktop"></a>
 </td>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>Battle ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>Battle</strong></a><br>
   <sub>Targets and routes</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="100%" src="docs/flows/background-capabilities.png" alt="Archify · Battle"></a>
 </td>
 <td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>Workflows ↗</strong></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>Workflows</strong></a><br>
   <sub>Recording and guards</sub><br>
   <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="100%" src="docs/flows/modular-scripting.png" alt="Archify · Workflows"></a>
 </td>
