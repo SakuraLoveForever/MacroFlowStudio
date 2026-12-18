@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "周成就 · 从匹配到任务计数",
+    "locale": "zh-CN",
+    "output": "battle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SakuraLoveForever/MacroFlowStudio.git",
+      "provider": "github",
+      "revision": "fcde39d89fe9ee3a0f981d65864c2ce6b8530379"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      42,
+      54
+    ],
+    "cols": 4,
+    "gapX": 104,
+    "gapY": 87,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "prepare",
+      "type": "frontend",
+      "label": "选择任务",
+      "sublabel": "确认模式与周期",
+      "row": 0,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/weekly_native.py",
+          "line": 150,
+          "label": "选择任务"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "type": "messagebus",
+      "label": "匹配与进房",
+      "sublabel": "等待本轮房间信息",
+      "row": 0,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/weekly_native.py",
+          "line": 208,
+          "label": "匹配与进房"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "开局回执",
+      "sublabel": "记录本轮开局状态",
+      "row": 0,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 435,
+          "label": "开局回执"
+        }
+      ]
+    },
+    {
+      "id": "init",
+      "type": "security",
+      "label": "参战确认",
+      "sublabel": "核对房间与战斗端初始化",
+      "row": 0,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_battle_exit.py",
+          "line": 114,
+          "label": "参战确认"
+        }
+      ]
+    },
+    {
+      "id": "reward",
+      "type": "backend",
+      "label": "奖励复核",
+      "sublabel": "仅处理已达标任务",
+      "row": 1,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 305,
+          "label": "奖励复核"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "type": "database",
+      "label": "刷新计数",
+      "sublabel": "重新读取本期任务值",
+      "row": 1,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 298,
+          "label": "刷新计数"
+        }
+      ]
+    },
+    {
+      "id": "returning",
+      "type": "messagebus",
+      "label": "返厅与离房",
+      "sublabel": "等待大厅恢复空闲",
+      "row": 1,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 438,
+          "label": "返厅与离房"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "type": "security",
+      "label": "自然结算",
+      "sublabel": "核对当前角色的结算报告",
+      "row": 1,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 449,
+          "label": "自然结算"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "prepare_to_match",
+      "from": "prepare",
+      "to": "match",
+      "label": "选定模式",
+      "variant": "emphasis"
+    },
+    {
+      "id": "match_to_start",
+      "from": "match",
+      "to": "start",
+      "label": "已进房",
+      "variant": "default"
+    },
+    {
+      "id": "start_to_init",
+      "from": "start",
+      "to": "init",
+      "label": "启动战斗",
+      "variant": "default"
+    },
+    {
+      "id": "init_to_report",
+      "from": "init",
+      "to": "report",
+      "label": "本局结束",
+      "variant": "default",
+      "labelAt": [
+        1040,
+        150
+      ]
+    },
+    {
+      "id": "report_to_returning",
+      "from": "report",
+      "to": "returning",
+      "label": "退出战斗",
+      "variant": "default"
+    },
+    {
+      "id": "returning_to_progress",
+      "from": "returning",
+      "to": "progress",
+      "label": "重新同步",
+      "variant": "default"
+    },
+    {
+      "id": "progress_to_reward",
+      "from": "progress",
+      "to": "reward",
+      "label": "达标后",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "参战证据",
+      "items": [
+        "开局回执只证明开局",
+        "仍需绑定本轮战斗端"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "计数规则",
+      "items": [
+        "短局可能正常结算但未计数",
+        "以刷新后的任务值为准"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "异常边界",
+      "items": [
+        "账号改变时停止写入",
+        "进度未知时保留未确认状态"
+      ]
+    }
+  ]
+}

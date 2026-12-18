@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "次元裂隙 · 配队与资源调度",
+    "locale": "zh-CN",
+    "output": "dispatch.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SakuraLoveForever/MacroFlowStudio.git",
+      "provider": "github",
+      "revision": "fcde39d89fe9ee3a0f981d65864c2ce6b8530379"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      42,
+      54
+    ],
+    "cols": 4,
+    "gapX": 104,
+    "gapY": 87,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "snapshot",
+      "type": "database",
+      "label": "读取队伍",
+      "sublabel": "核对空位与在途任务",
+      "row": 0,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch_client.py",
+          "line": 245,
+          "label": "读取队伍"
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "type": "backend",
+      "label": "筛选关卡",
+      "sublabel": "解锁、通关与任务占用",
+      "row": 0,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch.py",
+          "line": 71,
+          "label": "筛选关卡"
+        }
+      ]
+    },
+    {
+      "id": "quota",
+      "type": "security",
+      "label": "计算次数",
+      "sublabel": "挑战次数与库存上限",
+      "row": 0,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch.py",
+          "line": 18,
+          "label": "计算次数"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "type": "backend",
+      "label": "组合配队",
+      "sublabel": "按人数递增枚举候选",
+      "row": 0,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch.py",
+          "line": 37,
+          "label": "组合配队"
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "type": "backend",
+      "label": "收取奖励",
+      "sublabel": "确认结果后再调度",
+      "row": 1,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch_client.py",
+          "line": 277,
+          "label": "收取奖励"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "type": "messagebus",
+      "label": "检查到期任务",
+      "sublabel": "优先处理已完成队伍",
+      "row": 1,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/rift_dispatch.py",
+          "line": 240,
+          "label": "检查到期任务"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "type": "database",
+      "label": "预计完成时间",
+      "sublabel": "服务端起点、次数与加速",
+      "row": 1,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch.py",
+          "line": 99,
+          "label": "预计完成时间"
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "type": "security",
+      "label": "确认派遣",
+      "sublabel": "核对成员与任务信息",
+      "row": 1,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/rift_dispatch_client.py",
+          "line": 272,
+          "label": "确认派遣"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "snapshot_to_pick",
+      "from": "snapshot",
+      "to": "pick",
+      "label": "有空位",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pick_to_quota",
+      "from": "pick",
+      "to": "quota",
+      "label": "候选任务",
+      "variant": "default"
+    },
+    {
+      "id": "quota_to_team",
+      "from": "quota",
+      "to": "team",
+      "label": "次数有效",
+      "variant": "default"
+    },
+    {
+      "id": "team_to_send",
+      "from": "team",
+      "to": "send",
+      "label": "满足条件",
+      "variant": "default",
+      "labelAt": [
+        1040,
+        150
+      ]
+    },
+    {
+      "id": "send_to_clock",
+      "from": "send",
+      "to": "clock",
+      "label": "服务端确认",
+      "variant": "default"
+    },
+    {
+      "id": "clock_to_schedule",
+      "from": "clock",
+      "to": "schedule",
+      "label": "截止时间",
+      "variant": "default"
+    },
+    {
+      "id": "schedule_to_claim",
+      "from": "schedule",
+      "to": "claim",
+      "label": "已到期",
+      "variant": "default"
+    },
+    {
+      "id": "claim_to_snapshot",
+      "from": "claim",
+      "to": "snapshot",
+      "label": "刷新队伍",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "派遣预算",
+      "items": [
+        "先检查银币和行动点",
+        "带钥匙任务还受库存限制"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "队伍约束",
+      "items": [
+        "排除在途枪灵和重复模板",
+        "在人数上限内寻找可行组合"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "异常复核",
+      "items": [
+        "超时后先刷新队伍",
+        "状态未确认时避免重复提交"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "资源管理 · 奖励、仓库与生产",
+    "locale": "zh-CN",
+    "output": "resources.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SakuraLoveForever/MacroFlowStudio.git",
+      "provider": "github",
+      "revision": "fcde39d89fe9ee3a0f981d65864c2ce6b8530379"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      42,
+      54
+    ],
+    "cols": 4,
+    "gapX": 104,
+    "gapY": 87,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "rewards",
+      "type": "frontend",
+      "label": "大厅奖励",
+      "sublabel": "选择要处理的奖励",
+      "row": 0,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/rewards.py",
+          "line": 265,
+          "label": "大厅奖励"
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "type": "messagebus",
+      "label": "领取请求",
+      "sublabel": "调度已选择的项目",
+      "row": 0,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/rewards.py",
+          "line": 260,
+          "label": "领取请求"
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "type": "backend",
+      "label": "每日签到",
+      "sublabel": "示例奖励分支",
+      "row": 0,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/lobby_rewards.py",
+          "line": 700,
+          "label": "每日签到"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "database",
+      "label": "奖励状态",
+      "sublabel": "复查更新后的快照",
+      "row": 0,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/rewards.py",
+          "line": 550,
+          "label": "奖励状态"
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "database",
+      "label": "仓库快照",
+      "sublabel": "查看物品与数量",
+      "row": 1,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/warehouse_protocol.py",
+          "line": 249,
+          "label": "仓库快照"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "type": "backend",
+      "label": "可开物品",
+      "sublabel": "筛选支持的库存条目",
+      "row": 1,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/warehouse_protocol.py",
+          "line": 275,
+          "label": "可开物品"
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "type": "security",
+      "label": "版本检查",
+      "sublabel": "比对预期库存版本",
+      "row": 1,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/warehouse_protocol.py",
+          "line": 413,
+          "label": "版本检查"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "type": "messagebus",
+      "label": "开箱与复核",
+      "sublabel": "对照消耗和新产物",
+      "row": 1,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/warehouse_protocol.py",
+          "line": 433,
+          "label": "开箱与复核"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "type": "frontend",
+      "label": "家园配方",
+      "sublabel": "选择生产计划",
+      "row": 2,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/homeland.py",
+          "line": 174,
+          "label": "家园配方"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "backend",
+      "label": "工作台调度",
+      "sublabel": "按生产状态处理任务",
+      "row": 2,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/homeland.py",
+          "line": 325,
+          "label": "工作台调度"
+        }
+      ]
+    },
+    {
+      "id": "due",
+      "type": "security",
+      "label": "检查完成时间",
+      "sublabel": "筛选已到期配方",
+      "row": 2,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/homeland.py",
+          "line": 288,
+          "label": "检查完成时间"
+        }
+      ]
+    },
+    {
+      "id": "goods",
+      "type": "database",
+      "label": "收取产物",
+      "sublabel": "核对领取结果",
+      "row": 2,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/homeland.py",
+          "line": 263,
+          "label": "收取产物"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "rewards_to_request",
+      "from": "rewards",
+      "to": "request",
+      "label": "提交选择",
+      "variant": "emphasis"
+    },
+    {
+      "id": "request_to_sign",
+      "from": "request",
+      "to": "sign",
+      "label": "签到分支",
+      "variant": "default"
+    },
+    {
+      "id": "sign_to_result",
+      "from": "sign",
+      "to": "result",
+      "label": "结果更新",
+      "variant": "default"
+    },
+    {
+      "id": "stock_to_items",
+      "from": "stock",
+      "to": "items",
+      "label": "筛选",
+      "variant": "default"
+    },
+    {
+      "id": "items_to_version",
+      "from": "items",
+      "to": "version",
+      "label": "提交前",
+      "variant": "default"
+    },
+    {
+      "id": "version_to_open",
+      "from": "version",
+      "to": "open",
+      "label": "版本一致",
+      "variant": "default"
+    },
+    {
+      "id": "recipes_to_work",
+      "from": "recipes",
+      "to": "work",
+      "label": "启用",
+      "variant": "default"
+    },
+    {
+      "id": "work_to_due",
+      "from": "work",
+      "to": "due",
+      "label": "按时检查",
+      "variant": "default"
+    },
+    {
+      "id": "due_to_goods",
+      "from": "due",
+      "to": "goods",
+      "label": "已完成",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "大厅奖励",
+      "items": [
+        "分别处理签到与活动奖励",
+        "以回包和刷新状态为准"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "仓库版本",
+      "items": [
+        "库存发生变化后重新读取",
+        "旧选择需要重新核对"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "家园调度",
+      "items": [
+        "按配方完成时间检查",
+        "三行代表独立的业务流程"
+      ]
+    }
+  ]
+}

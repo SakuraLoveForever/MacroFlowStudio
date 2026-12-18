@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<title>派遣预算示例 · 32 runs limited by action points</title>
+<rect width="1000" height="390" rx="24" fill="#091528"/>
+<g font-family="Consolas,monospace" font-size="22" fill="#a6c9ec">
+<text x="44" y="52" letter-spacing="2">DISPATCH / EXAMPLE</text>
+<text x="950" y="52" text-anchor="end" fill="#59efd2">32 RUNS</text>
+<path d="M44 78H954" stroke="#2a425f"/>
+<text x="44" y="125" fill="#83b8ee">BATCH LIMIT</text><rect x="270" y="109" width="600" height="18" rx="8" fill="#19324b"/><rect x="270" y="109" width="600" height="18" rx="8" fill="#83b8ee"/><text x="950" y="126" fill="#83b8ee" text-anchor="end">100</text>
+<text x="44" y="179" fill="#83b8ee">CHALLENGES</text><rect x="270" y="163" width="600" height="18" rx="8" fill="#19324b"/><rect x="270" y="163" width="360" height="18" rx="8" fill="#83b8ee"/><text x="950" y="180" fill="#83b8ee" text-anchor="end">60</text>
+<text x="44" y="233" fill="#83b8ee">KEYS</text><rect x="270" y="217" width="600" height="18" rx="8" fill="#19324b"/><rect x="270" y="217" width="288" height="18" rx="8" fill="#83b8ee"/><text x="950" y="234" fill="#83b8ee" text-anchor="end">48</text>
+<text x="44" y="287" fill="#83b8ee">SILVER</text><rect x="270" y="271" width="600" height="18" rx="8" fill="#19324b"/><rect x="270" y="271" width="480" height="18" rx="8" fill="#83b8ee"/><text x="950" y="288" fill="#83b8ee" text-anchor="end">80</text>
+<text x="44" y="341" fill="#59efd2">ACTION POINTS</text><rect x="270" y="325" width="600" height="18" rx="8" fill="#19324b"/><rect x="270" y="325" width="192" height="18" rx="8" fill="#59efd2"/><text x="950" y="342" fill="#59efd2" text-anchor="end">32</text>
+<path d="M462 90V356" stroke="#f9ffff" stroke-width="2" stroke-dasharray="4 5"/></g></svg>

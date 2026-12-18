@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "大厅通信 · 从账号确认到任务复核",
+    "locale": "zh-CN",
+    "output": "lobby.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SakuraLoveForever/MacroFlowStudio.git",
+      "provider": "github",
+      "revision": "fcde39d89fe9ee3a0f981d65864c2ce6b8530379"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      42,
+      54
+    ],
+    "cols": 4,
+    "gapX": 104,
+    "gapY": 87,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "account",
+      "type": "security",
+      "label": "大厅就绪",
+      "sublabel": "核对角色与区服",
+      "row": 0,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/game_server.py",
+          "line": 195,
+          "label": "大厅就绪"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "type": "frontend",
+      "label": "周任务会话",
+      "sublabel": "同步或持续运行",
+      "row": 0,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/weekly_session.py",
+          "line": 79,
+          "label": "周任务会话"
+        }
+      ]
+    },
+    {
+      "id": "bind",
+      "type": "security",
+      "label": "绑定当前账号",
+      "sublabel": "上下文变化后重新确认",
+      "row": 0,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/participation_weekly.py",
+          "line": 74,
+          "label": "绑定当前账号"
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "messagebus",
+      "label": "大厅通信桥",
+      "sublabel": "连接已登录的客户端",
+      "row": 0,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_bridge.py",
+          "line": 434,
+          "label": "大厅通信桥"
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "type": "frontend",
+      "label": "任务视图",
+      "sublabel": "显示已同步的本地状态",
+      "row": 1,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/services/weekly_session.py",
+          "line": 75,
+          "label": "任务视图"
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "type": "backend",
+      "label": "进度复核",
+      "sublabel": "核对同一任务的计数",
+      "row": 1,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 298,
+          "label": "进度复核"
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "type": "messagebus",
+      "label": "回包处理",
+      "sublabel": "更新当前任务状态",
+      "row": 1,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 137,
+          "label": "回包处理"
+        }
+      ]
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "任务刷新",
+      "sublabel": "获取本期任务数据",
+      "row": 1,
+      "col": 3,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/season_weekly.py",
+          "line": 258,
+          "label": "任务刷新"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "account_to_session",
+      "from": "account",
+      "to": "session",
+      "label": "就绪",
+      "variant": "emphasis"
+    },
+    {
+      "id": "session_to_bind",
+      "from": "session",
+      "to": "bind",
+      "label": "同步",
+      "variant": "default"
+    },
+    {
+      "id": "bind_to_bridge",
+      "from": "bind",
+      "to": "bridge",
+      "label": "连接",
+      "variant": "default"
+    },
+    {
+      "id": "bridge_to_query",
+      "from": "bridge",
+      "to": "query",
+      "label": "会话可用",
+      "variant": "default",
+      "labelAt": [
+        1040,
+        150
+      ]
+    },
+    {
+      "id": "query_to_response",
+      "from": "query",
+      "to": "response",
+      "label": "响应",
+      "variant": "default"
+    },
+    {
+      "id": "response_to_counter",
+      "from": "response",
+      "to": "counter",
+      "label": "更新",
+      "variant": "default"
+    },
+    {
+      "id": "counter_to_view",
+      "from": "counter",
+      "to": "view",
+      "label": "展示",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "读取与执行",
+      "items": [
+        "单次同步只查询进度",
+        "持续模式可领取已达标奖励"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "账号边界",
+      "items": [
+        "大厅就绪与进程启动分开确认",
+        "更换账号后旧快照失效"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "通信前提",
+      "items": [
+        "部分大厅操作依赖 Frida",
+        "本地快照可能早于服务端状态"
+      ]
+    }
+  ]
+}

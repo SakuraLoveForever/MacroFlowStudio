@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="226" viewBox="0 0 648 226">
+<title>对局感知 · PERCEPTION</title>
+<defs>
+ <radialGradient id="glow" cx=".77" cy=".52" r=".65"><stop stop-color="#a6aeff" stop-opacity=".15"/><stop offset="1" stop-color="#a6aeff" stop-opacity="0"/></radialGradient>
+ <pattern id="dot" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a6aeff" opacity=".18"/></pattern>
+</defs>
+<rect width="648" height="226" rx="18" fill="#091528"/>
+<rect width="648" height="226" rx="18" fill="url(#glow)"/>
+<rect x="315" y="15" width="312" height="196" rx="14" fill="url(#dot)"/>
+<g font-family="Consolas,monospace" fill="#a6aeff" font-size="23" letter-spacing="2">
+<text x="35" y="54">03 / PERCEPTION</text></g>
+<text x="31" y="127" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="47" font-weight="700" fill="#eff7ff">对局感知</text>
+<path d="M36 177H95M85 167l10 10-10 10" stroke="#a6aeff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 26h20v20M600 46l20-20" fill="none" stroke="#b8c9df" stroke-width="3" stroke-linejoin="round"/>
+<path d="M367 68H388.2V68H409.4" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M409.4 68H430.6V100H451.8" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M451.8 100H473V100H494.2" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M494.2 100H515.4V132H536.6" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M536.6 132H557.8V132H579" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M536.6 132H536.6V164H536.6" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M536.6 164H557.8V164H579" stroke="#a6aeff" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<rect x="356" y="61" width="22" height="14" rx="4" fill="#a6aeff" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="398.4" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="440.8" y="93" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="483.2" y="93" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="525.6" y="125" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="568" y="125" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="525.6" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#a6aeff" stroke-width="2.6"/>
+<rect x="568" y="157" width="22" height="14" rx="4" fill="#a6aeff" stroke="#a6aeff" stroke-width="2.6"/>
+</svg>

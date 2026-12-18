@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "后台执行 · 隔离、恢复与资源释放",
+    "locale": "zh-CN",
+    "output": "recovery.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SakuraLoveForever/MacroFlowStudio.git",
+      "provider": "github",
+      "revision": "fcde39d89fe9ee3a0f981d65864c2ce6b8530379"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      42,
+      54
+    ],
+    "cols": 3,
+    "gapX": 104,
+    "gapY": 87,
+    "cellW": 196,
+    "cellH": 82
+  },
+  "components": [
+    {
+      "id": "task",
+      "type": "frontend",
+      "label": "冒险任务",
+      "sublabel": "加入任务与启动执行",
+      "row": 0,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_plugin.py",
+          "line": 408,
+          "label": "冒险任务"
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "type": "backend",
+      "label": "私有桌面",
+      "sublabel": "隔离支持的战斗进程",
+      "row": 0,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_desktop.py",
+          "line": 208,
+          "label": "私有桌面"
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "type": "security",
+      "label": "进程归属",
+      "sublabel": "核对任务持有的进程",
+      "row": 0,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_desktop.py",
+          "line": 382,
+          "label": "进程归属"
+        }
+      ]
+    },
+    {
+      "id": "observe",
+      "type": "messagebus",
+      "label": "运行观察",
+      "sublabel": "跟踪页面与启动阶段",
+      "row": 1,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_recovery.py",
+          "line": 570,
+          "label": "运行观察"
+        }
+      ]
+    },
+    {
+      "id": "stalled",
+      "type": "security",
+      "label": "停滞检测",
+      "sublabel": "结合阶段与等待时间",
+      "row": 1,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_recovery.py",
+          "line": 579,
+          "label": "停滞检测"
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "type": "backend",
+      "label": "恢复判断",
+      "sublabel": "检查工作流恢复条件",
+      "row": 1,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_plugin.py",
+          "line": 1384,
+          "label": "恢复判断"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "type": "database",
+      "label": "战后同步",
+      "sublabel": "恢复大厅及任务状态",
+      "row": 2,
+      "col": 0,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_plugin.py",
+          "line": 2660,
+          "label": "战后同步"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "type": "backend",
+      "label": "资源释放",
+      "sublabel": "收尾并检查剩余资源",
+      "row": 2,
+      "col": 1,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_plugin.py",
+          "line": 833,
+          "label": "资源释放"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "security",
+      "label": "待清理复查",
+      "sublabel": "资源释放失败后重试",
+      "row": 2,
+      "col": 2,
+      "size": [
+        196,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/macroflow/execution/adventure_plugin.py",
+          "line": 784,
+          "label": "待清理复查"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "task_to_desktop",
+      "from": "task",
+      "to": "desktop",
+      "label": "后台模式"
+    },
+    {
+      "id": "desktop_to_track",
+      "from": "desktop",
+      "to": "track",
+      "label": "校验"
+    },
+    {
+      "id": "observe_to_stalled",
+      "from": "observe",
+      "to": "stalled",
+      "label": "等待过长"
+    },
+    {
+      "id": "stalled_to_recover",
+      "from": "stalled",
+      "to": "recover",
+      "label": "达到阈值"
+    },
+    {
+      "id": "post_to_release",
+      "from": "post",
+      "to": "release",
+      "label": "任务结束"
+    },
+    {
+      "id": "release_to_retry",
+      "from": "release",
+      "to": "retry",
+      "label": "清理未完"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "隔离范围",
+      "items": [
+        "由任务管理的私有桌面",
+        "部分录制回放仍需前台"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "恢复边界",
+      "items": [
+        "停滞后先检查恢复条件",
+        "未确认结算不记为成功"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "退出确认",
+      "items": [
+        "停止任务后检查资源归属",
+        "清理未完成时保留待处理状态"
+      ]
+    }
+  ]
+}

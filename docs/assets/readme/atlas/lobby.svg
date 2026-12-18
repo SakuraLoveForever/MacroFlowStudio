@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="226" viewBox="0 0 648 226">
+<title>大厅通信 · LOBBY</title>
+<defs>
+ <radialGradient id="glow" cx=".77" cy=".52" r=".65"><stop stop-color="#54e5c5" stop-opacity=".15"/><stop offset="1" stop-color="#54e5c5" stop-opacity="0"/></radialGradient>
+ <pattern id="dot" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#54e5c5" opacity=".18"/></pattern>
+</defs>
+<rect width="648" height="226" rx="18" fill="#091528"/>
+<rect width="648" height="226" rx="18" fill="url(#glow)"/>
+<rect x="315" y="15" width="312" height="196" rx="14" fill="url(#dot)"/>
+<g font-family="Consolas,monospace" fill="#54e5c5" font-size="23" letter-spacing="2">
+<text x="35" y="54">02 / LOBBY</text></g>
+<text x="31" y="127" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="47" font-weight="700" fill="#eff7ff">大厅通信</text>
+<path d="M36 177H95M85 167l10 10-10 10" stroke="#54e5c5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 26h20v20M600 46l20-20" fill="none" stroke="#b8c9df" stroke-width="3" stroke-linejoin="round"/>
+<path d="M367 68H402.333V68H437.667" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M437.667 68H473V68H508.333" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M508.333 68H543.667V68H579" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M579 68H579V164H579" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M579 164H543.667V164H508.333" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M508.333 164H473V164H437.667" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M437.667 164H402.333V164H367" stroke="#54e5c5" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<rect x="356" y="61" width="22" height="14" rx="4" fill="#54e5c5" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="426.667" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="497.333" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="568" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="356" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="426.667" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="497.333" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#54e5c5" stroke-width="2.6"/>
+<rect x="568" y="157" width="22" height="14" rx="4" fill="#54e5c5" stroke="#54e5c5" stroke-width="2.6"/>
+</svg>

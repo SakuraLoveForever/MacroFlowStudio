@@ -4,36 +4,49 @@
 
 <p align="center"><strong>生死狙击自动化与 Windows 脚本工作台</strong></p>
 <p align="center">
-  <a href="#快速开始"><strong>快速开始</strong></a> · <a href="#算法对照">算法实测</a> · <a href="docs/user-guide.md">使用指南</a> · <a href="README_EN.md">English</a>
+  <a href="#快速开始"><strong>快速开始</strong></a> · <a href="#交互架构">交互架构</a> · <a href="docs/user-guide.md">使用指南</a> · <a href="README_EN.md">English</a>
 </p>
 
-## 系统架构
+**跑图与战斗**　[三维寻路](#自动寻路) · [算法实测](#算法对照) · [锁敌与校正](#自动锁敌) · [战斗结算](#战斗与结算)
 
-点击图卡进入交互版。在**桌面架构**中选择「运行编排层 → 工作流编排」，可直达 GitHub 上的 `run_workflow` 定义。
+**大厅与资源**　[原生通信](#大厅通信) · [裂隙派遣](#裂隙派遣) · [资源管理](#资源管理) · [后台恢复](#后台与恢复)
 
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>桌面架构</strong></a><br>
-  <sub>窗口与回放</sub><br>
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="100%" src="docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png" alt="Archify · 桌面架构"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>对局任务</strong></a><br>
-  <sub>选敌与寻路</sub><br>
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="100%" src="docs/flows/background-capabilities.png" alt="Archify · 对局任务"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>脚本编排</strong></a><br>
-  <sub>录制与识别</sub><br>
-  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="100%" src="docs/flows/modular-scripting.png" alt="Archify · 脚本工作流"></a>
-</td>
-</tr>
-</table>
+**桌面与开发**　[视觉识别](#计算机视觉) · [脚本编排](#桌面自动化) · [技术栈](#技术栈) · [界面预览](#界面预览)
 
-**对局**　[自动寻路](#自动寻路)　/　[自动锁敌](#自动锁敌)　/　[后台任务](#后台任务)
+## 交互架构
 
-**桌面**　[工作流](#桌面自动化)　/　[界面预览](#界面预览)　/　[命令行](docs/code-execution.md)
+点图进入 Archify。按 `/` 搜索节点，按 `R` 追踪路径，按 `M` 打开全图。带「来源」的节点可以直接打开 GitHub 上对应的代码行。
+
+<p align="center">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="49%" alt="Archify · 桌面架构 / DESKTOP" src="docs/assets/readme/atlas/architecture.svg"></a> <a href="https://sakuraloveforever.github.io/MacroFlowStudio/lobby.html"><img width="49%" alt="Archify · 大厅通信 / LOBBY" src="docs/assets/readme/atlas/lobby.svg"></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="49%" alt="Archify · 对局感知 / PERCEPTION" src="docs/assets/readme/atlas/index.svg"></a> <a href="https://sakuraloveforever.github.io/MacroFlowStudio/battle.html"><img width="49%" alt="Archify · 战斗与结算 / BATTLE" src="docs/assets/readme/atlas/battle.svg"></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html"><img width="49%" alt="Archify · 裂隙派遣 / DISPATCH" src="docs/assets/readme/atlas/dispatch.svg"></a> <a href="https://sakuraloveforever.github.io/MacroFlowStudio/resources.html"><img width="49%" alt="Archify · 资源管理 / INVENTORY" src="docs/assets/readme/atlas/resources.svg"></a><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/recovery.html"><img width="49%" alt="Archify · 后台恢复 / RECOVERY" src="docs/assets/readme/atlas/recovery.svg"></a> <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="49%" alt="Archify · 脚本编排 / WORKFLOWS" src="docs/assets/readme/atlas/modular-scripting.svg"></a>
+</p>
+
+<details>
+<summary><strong>从一个具体问题开始</strong> · 直接定位到架构图中的判断节点</summary>
+
+- [工作流从哪一行开始执行？](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html#focus=run_orchestration) 选择「工作流编排」查看 `run_workflow`。
+- [为什么界面还显示上一次的任务进度？](https://sakuraloveforever.github.io/MacroFlowStudio/lobby.html#focus=view) 对照本地快照与本轮同步结果。
+- [为什么打完一局，周任务没加一？](https://sakuraloveforever.github.io/MacroFlowStudio/battle.html#focus=progress) 先看自然结算，再核对服务端刷新后的计数。
+- [为什么有空位却没有派出枪灵？](https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html#focus=team) 检查队伍人数、枪灵占用和任务条件。
+- [为什么开箱前需要刷新库存？](https://sakuraloveforever.github.io/MacroFlowStudio/resources.html#focus=version) 检查选择物品后库存版本是否变化。
+- [为什么窗口关了，仍显示清理中？](https://sakuraloveforever.github.io/MacroFlowStudio/recovery.html#focus=retry) 检查任务是否还持有进程或桌面资源。
+
+</details>
+
+## 大厅通信
+
+一次周任务查询从确认账号和区服开始。程序在已登录的客户端上建立会话，收到本期任务数据后更新本地快照，界面再显示进度。三个常用入口的行为不同。
+
+| 入口 | 会做什么 | 何时算完成 |
+| --- | --- | --- |
+| [单次同步](https://sakuraloveforever.github.io/MacroFlowStudio/lobby.html#focus=session) | 查询本期任务，不进房、不领奖 | 本轮同步成功，快照与当前账号一致 |
+| [持续同步与领奖](docs/features/weekly-participation.md) | 反复检查进度，领取达标奖励，默认不进房 | 收到领取结果，刷新后确认领取状态 |
+| [普通房参战](https://sakuraloveforever.github.io/MacroFlowStudio/battle.html#focus=prepare) | 按支持的模式选择任务、匹配并跟踪本局 | 参战、结算、计数和领奖分别确认 |
+
+[通信接口索引](docs/game-communication/README.md)列出项目内的 Python 服务入口和判断依据。部分大厅业务通过 Frida 在客户端内调用原生接口，部分入口依赖窗口消息或识图。对局数据读取、后台输入和原生通信各有独立的运行条件。
 
 ## 自动寻路
 
@@ -90,17 +103,73 @@
 
 **角度解算**　目标相对相机的位移为 (Δx, Δy, Δz)。水平角由 `atan2(Δy, Δx)` 求得，俯仰角由 `atan2(Δz, hypot(Δx, Δy))` 求得。[转向逻辑](src/macroflow/execution/motion_geometry.py)把角度差归到 [−180°, 180°)，因此从 179° 转到 −179° 只需转动 2°。
 
-## 后台任务
+## 战斗与结算
 
-| 任务 | 自动执行的操作 | 如何判断结果 |
+[查看周成就完整流程](https://sakuraloveforever.github.io/MacroFlowStudio/battle.html)　·　[定位参战确认](https://sakuraloveforever.github.io/MacroFlowStudio/battle.html#focus=init)　·　[定位自然结算](https://sakuraloveforever.github.io/MacroFlowStudio/battle.html#focus=report)
+
+**匹配进房 → 开局回执 → 战斗端初始化 → 自然结算 → 返厅离房 → 刷新计数 → 领取奖励**
+
+例如一局很快结束，客户端可能正常返回大厅，任务值却没有变化。程序会检查是否进入本轮房间、当前角色是否完成有效战斗，再读取任务值。同一模式的一场和三场任务分别核对。
+
+| 场景 | 自动化处理 | 复核重点 |
 | --- | --- | --- |
-| [冒险与次元裂隙](docs/ssjj-rift-navigation.md) | 查询关卡次数、筛选房间、确认进房，在支持的流程中用 Windows 私有桌面运行战斗端 | 进房、参战、结算和返厅分别确认。走到撤离点后仍需等待服务器结果。 |
-| [摸金连续匹配](src/macroflow/execution/mojin_loop.py) | 接续当前对局或开始匹配，执行路线，处理断线和返回匹配页 | 已返厅但未取得结算时，日志单独记录「结算未确认」。 |
-| [冒险与普通竞技场扫荡](docs/game-communication/README.md) | 查询可用次数，调度扫荡并处理回包 | 区分查询失败、次数耗尽和扫荡成功。 |
-| [周成就与奖励](docs/features/weekly-participation.md) | 可只同步进度，也可持续同步并领取达标奖励 | 分别核对任务计数变化与领取回执。 |
-| [家园、派遣与工坊](docs/game-communication/README.md) | 管理家园工作台、宝箱、裂隙派遣和工坊强化 | 按对应任务的返回结果及刷新后的状态核对。 |
+| [冒险与次元裂隙](docs/ssjj-rift-navigation.md) | 查询次数，筛选房间，按开放的撤离点算路 | 走到目标后仍需等待服务器结算 |
+| [摸金连续匹配](src/macroflow/execution/mojin_loop.py) | 接续对局、按路线移动、处理掉线和返厅 | 已返厅但缺少结算时保留「未确认」 |
+| [冒险扫荡](src/macroflow/services/unified_adventure_sweep.py)与[普通竞技场](src/macroflow/services/normal_arena.py) | 查询可用次数并调度扫荡 | 分开记录查询失败、次数耗尽和成功回执 |
 
-> **运行条件**　对局感知依赖受支持的客户端和本机读取插件，寻路还需要对应版本的地图资源。源码仓库未附读取插件实现和完整地图包。部分大厅任务通过 Frida 注入进程调用原生接口，另一些入口使用窗口消息或识图。私有桌面只适用于支持它的战斗流程，实走路线回放需要游戏保持前台。
+## 裂隙派遣
+
+[查看派遣循环](https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html)　·　[次数预算](https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html#focus=quota)　·　[配队算法](https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html#focus=team)　·　[完成时间](https://sakuraloveforever.github.io/MacroFlowStudio/dispatch.html#focus=clock)
+
+程序按任务编号从高到低检查，跳过未解锁、尚未通关或已有队伍执行的任务。计算可派遣次数后，再从空闲枪灵中找出满足条件的组合。
+
+**示例 · 为什么钥匙够用 48 次，却只派遣 32 次？**
+
+![派遣次数示例，行动点将本次派遣限制为 32 次](docs/assets/readme/atlas/budget.svg)
+
+示例中，任务单批上限为 100，剩余挑战 60 次，钥匙够用 48 次，银币够用 80 次，行动点够用 32 次。取最小值后，本批可派 **32 次**。图中使用示例预算，与实际账号库存无关。
+
+<details>
+<summary><strong>展开算法</strong> · 次数上限、最小可行队伍与到期调度</summary>
+
+1. **资源约束**　对支持的银币任务，先取 100 和任务单批上限中的较小值。若有关卡次数限制，再比较剩余次数。对每项非零消耗，按 `库存 ÷ 单次消耗` 向下取整。带钥匙任务还要比较钥匙可支持的次数，无钥匙任务仅在可派满 100 次时执行。
+2. **组合搜索**　先剔除已占用的枪灵，按模板去重。检查等级、指定枪灵、阵营或属性条件后，按队伍人数从少到多枚举组合，找到第一组满足所有条件的成员。
+3. **回执复核**　派遣提交的是库存实例，任务列表按模板标识成员。程序映射两种标识，确认服务端记录，再按开始时间、任务时长、次数和加速倍率计算预计完成时间。
+4. **到期调度**　优先处理已到期任务，领取后刷新队伍。有空位时重新评估可派遣任务。
+
+[配队与时间计算源码](src/macroflow/execution/rift_dispatch.py) · [派遣说明](docs/rift-dispatch.md)
+
+</details>
+
+## 资源管理
+
+[查看三条独立业务流程](https://sakuraloveforever.github.io/MacroFlowStudio/resources.html)　·　[库存版本检查](https://sakuraloveforever.github.io/MacroFlowStudio/resources.html#focus=version)　·　[家园到期判断](https://sakuraloveforever.github.io/MacroFlowStudio/resources.html#focus=due)
+
+| 业务 | 可以自动处理 | 结果核对 |
+| --- | --- | --- |
+| [大厅奖励](src/macroflow/services/rewards.py) | 签到、补签卡、神器精华和选定奖励 | 每项回执及重新查询后的状态 |
+| [仓库](src/macroflow/services/warehouse.py) | 读取库存、筛选可开物品、按版本核对选择 | 开箱前后的数量与新产物 |
+| [角色外观](src/macroflow/services/role_outfit.py) | 预览、应用和重新检查 | 实际装备是否符合选择 |
+| [家园](src/macroflow/services/homeland.py) | 配方生产、收取产物、宝箱任务 | 配方到期时间与领取结果 |
+| [永久之地](src/macroflow/services/forever_land.py) | 按优先级选择采集点，按需重新选择 | 点位可用性与冷却状态 |
+| [工坊](src/macroflow/services/workshop.py) | 核心升级与超能强化 | 核对材料消耗和升级后的状态 |
+
+[核心升级计划](src/macroflow/execution/core_upgrade.py)优先选低等级的可用碎片，按冒险等级和当前经验上限筛选核心，计算本次所需材料。升级后按回执更新核心状态，再计算下一次用量。
+
+## 后台与恢复
+
+[查看隔离与恢复架构](https://sakuraloveforever.github.io/MacroFlowStudio/recovery.html)　·　[检查停滞条件](https://sakuraloveforever.github.io/MacroFlowStudio/recovery.html#focus=stalled)　·　[查看待清理状态](https://sakuraloveforever.github.io/MacroFlowStudio/recovery.html#focus=retry)
+
+- **启动**　支持的战斗流程可在 Windows 私有桌面运行。分别核对客户端进程、角色区服、大厅就绪状态和战斗进程归属。
+- **运行**　遇到加载停滞时，按所处阶段和等待时长判断。允许恢复的工作流可从第一步重启，账号变化或业务结果未知时先重新核对。
+- **退出**　暂停或停止时释放受控输入。返厅后重新同步任务，退出时另查进程及桌面资源。清理未完成时保留状态，方便通过日志追踪。
+
+> [!NOTE]
+> 对局感知需要受支持的客户端与本机读取插件，寻路还需要匹配的地图资源。源码仓库未附读取插件实现或完整地图包。实走路线回放要求游戏保持前台。交互图说明源码中的执行逻辑，各模式的实机完成情况需分别验证。
+
+## 计算机视觉
+
+**视觉识别**　[OpenCV 模板匹配](src/macroflow/core/image_match.py)使用 `TM_CCOEFF_NORMED`，比较模板与候选区域去均值后的归一化相关系数。文字和数字交给 RapidOCR 与 ONNX Runtime 在本机识别。
 
 ## 桌面自动化
 
@@ -113,7 +182,19 @@
 | 脚本与插件 | 用 `build_script()` 定义动作表，或在 `main(ctx)` 中编写 Python 逻辑。支持单文件插件与 `plugin.json`。 |
 | 工作流与恢复 | 多个脚本共享识别条件和处理动作，按次数编排执行，用全局检测处理异常，暂停或急停时释放输入。 |
 
-**视觉识别**　[OpenCV 模板匹配](src/macroflow/core/image_match.py)使用 `TM_CCOEFF_NORMED`，比较模板与候选区域去均值后的归一化相关系数。文字和数字交给 RapidOCR 与 ONNX Runtime 在本机识别。
+## 技术栈
+
+| 领域 | 算法与实现 |
+| --- | --- |
+| 三维导航 | Recast 烘焙 · Detour 查询 · A* · Dijkstra · 最小堆 |
+| 空间与运动 | 三维欧氏距离 · 坐标投影 · 角度归一化 · 按路程触发动作 |
+| 计算机视觉 | OpenCV 归一化相关系数 · RapidOCR · ONNX Runtime |
+| 调度 | 状态机 · 任务优先级 · 约束筛选与组合枚举 |
+| 状态同步 | 账号一致性 · 库存版本校验 · 回执与快照复核 |
+| Windows 集成 | Win32 API · Raw Input · 私有桌面 |
+| 桌面工作台 | Python · PySide6 · Qt 信号与槽 |
+
+[返回交互架构](#交互架构)
 
 ## 快速开始
 

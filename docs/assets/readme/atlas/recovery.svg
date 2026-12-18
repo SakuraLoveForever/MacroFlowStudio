@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="226" viewBox="0 0 648 226">
+<title>后台恢复 · RECOVERY</title>
+<defs>
+ <radialGradient id="glow" cx=".77" cy=".52" r=".65"><stop stop-color="#ffb37e" stop-opacity=".15"/><stop offset="1" stop-color="#ffb37e" stop-opacity="0"/></radialGradient>
+ <pattern id="dot" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffb37e" opacity=".18"/></pattern>
+</defs>
+<rect width="648" height="226" rx="18" fill="#091528"/>
+<rect width="648" height="226" rx="18" fill="url(#glow)"/>
+<rect x="315" y="15" width="312" height="196" rx="14" fill="url(#dot)"/>
+<g font-family="Consolas,monospace" fill="#ffb37e" font-size="23" letter-spacing="2">
+<text x="35" y="54">07 / RECOVERY</text></g>
+<text x="31" y="127" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="47" font-weight="700" fill="#eff7ff">后台恢复</text>
+<path d="M36 177H95M85 167l10 10-10 10" stroke="#ffb37e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M600 26h20v20M600 46l20-20" fill="none" stroke="#b8c9df" stroke-width="3" stroke-linejoin="round"/>
+<path d="M367 68H420V68H473" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M473 68H526V68H579" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M367 116H420V116H473" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M473 116H526V116H579" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M367 164H420V164H473" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<path d="M473 164H526V164H579" stroke="#ffb37e" stroke-opacity=".72" stroke-width="3" fill="none"/>
+<rect x="356" y="61" width="22" height="14" rx="4" fill="#ffb37e" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="462" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="568" y="61" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="356" y="109" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="462" y="109" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="568" y="109" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="356" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="462" y="157" width="22" height="14" rx="4" fill="#0d2137" stroke="#ffb37e" stroke-width="2.6"/>
+<rect x="568" y="157" width="22" height="14" rx="4" fill="#ffb37e" stroke="#ffb37e" stroke-width="2.6"/>
+</svg>
