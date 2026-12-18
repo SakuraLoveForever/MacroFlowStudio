@@ -1,22 +1,49 @@
-# MacroFlow Studio
+<p align="center">
+  <a href="docs/assets/readme/navmesh-3d.png"><img src="docs/assets/readme/studio.png" width="100%" alt="MacroFlow Studio · 龙岭迷窟 3 的三维导航网格和 A* 路线"></a>
+</p>
 
-**生死狙击自动化与 Windows 脚本工作台**
+<p align="center"><strong>生死狙击自动化与 Windows 脚本工作台</strong></p>
+<p align="center">
+  <a href="#快速开始"><strong>快速开始</strong></a> · <a href="#算法对照">算法实测</a> · <a href="docs/user-guide.md">使用指南</a> · <a href="README_EN.md">English</a>
+</p>
 
-指定坐标，让角色规划路线。选中队友，让终点随队友移动。把沿途的跳跃、切枪和交互录进路线，再用怪物状态、画面或文字决定下一步。
+## 系统架构
 
-[自动寻路](#自动寻路) · [算法对照](#算法对照) · [系统架构](#系统架构) · [自动锁敌](#自动锁敌) · [后台任务](#后台任务) · [桌面自动化](#桌面自动化) · [快速开始](#快速开始) · [界面预览](#界面预览) · [使用指南](docs/user-guide.md) · [English](README_EN.md)
+点击图卡进入交互版。在**桌面架构**中选择「运行编排层 → 工作流编排」，可直达 GitHub 上的 `run_workflow` 定义。
 
-[![龙岭迷窟 3 的三维导航网格与 A* 路线](docs/assets/readme/navmesh-3d.png)](docs/assets/readme/navmesh-3d.png)
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>桌面架构 ↗</strong></a><br>
+  <sub>窗口与回放</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="100%" src="docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png" alt="Archify · 桌面架构"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>对局任务 ↗</strong></a><br>
+  <sub>选敌与寻路</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="100%" src="docs/flows/background-capabilities.png" alt="Archify · 对局任务"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>脚本编排 ↗</strong></a><br>
+  <sub>录制与识别</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="100%" src="docs/flows/modular-scripting.png" alt="Archify · 脚本工作流"></a>
+</td>
+</tr>
+</table>
 
-**龙岭迷窟 3 · 三维导航网格**　从地图中读取 2,189 个可通行多边形，按高度从深蓝到浅蓝着色。青线连接 A* 查询返回的 75 个路点。斜视图中保留了被上层遮挡的路线段。
+**对局**　[自动寻路](#自动寻路)　/　[自动锁敌](#自动锁敌)　/　[后台任务](#后台任务)
+
+**桌面**　[工作流](#桌面自动化)　/　[界面预览](#界面预览)　/　[命令行](docs/code-execution.md)
 
 ## 自动寻路
+
+**封面路线**　[龙岭迷窟 3 的三维视图](docs/assets/readme/navmesh-3d.png)按高度给 2,189 个可通行多边形着色。沿青线可以追踪 A* 返回的 75 个路点，包括俯视时被上层遮挡的路段。
 
 ![摸金地图 109000 全图与门洞局部放大，青线为寻路结果，橙线为实际走位](docs/assets/readme/mojin-route.png)
 
 **摸金 · 同一组起终点，两条路线。** 左图是游戏小地图，右图放大了门洞。青线由寻路器根据本局回放的起终点重新计算，共 17 个点。橙线来自玩家坐标记录。穿过门洞后，玩家向下绕了一段，再回到目标附近。回放只记录了走位，无法据此判断当时由谁控制角色。
 
-角色在三维场景里移动。规划时，程序用地图的碰撞几何生成 Recast 导航网格，再通过 Detour 查询可通行路线。执行时，程序读取角色位置，检查是否到达路点、是否偏离路线。小地图上的线是三维路径的俯视投影。
+执行时，程序会根据实时坐标检查角色是否到达路点、是否偏离路线。下图将三维路线投影到游戏小地图上。
 
 ![通讯室和龙岭迷窟 3 的原始小地图、实际寻路结果与沿途高度曲线](docs/assets/readme/rift-routes.png)
 
@@ -28,6 +55,14 @@
 | 龙岭迷窟 3 · 121107 | 75 | 325.0–830.0 | 从左下圆形区域出发，先下行，再绕过中央区域，接近终点时回升。 |
 
 三张底图均来自游戏导出的小地图。两张裂隙图采用[关卡样例](src/macroflow/execution/ssjj_rift_maps.json)的起终点，三条青线均由[项目寻路器](tools/ssjj_navmesh/query.mjs)离线生成，通过[地图坐标投影](src/macroflow/execution/ssjj_rift_maps.py)叠加。可下载[原图校验值、查询参数和全部 191 个三维路点](docs/assets/readme/routes.json)。这些结果验证了本地算路，实际撤离仍要看本局结算。
+
+### 三种移动方式
+
+| 场景 | 程序如何执行 |
+| --- | --- |
+| [指定终点](docs/ssjj-rift-navigation.md) | 从当前位置算路。在次元裂隙中，程序等本局发布撤离点，再根据开放的目标规划。 |
+| [动态跟随队友](src/macroflow/execution/ssjj_teammate_follow.py) | 选择队友后持续更新目标位置。队友转移时，程序根据新位置调整路线。 |
+| [实走路线录制](docs/ssjj-navigation.md) | 记录拐角、高差和操作位置。回放按已走路程触发跳跃、交互和切枪，保留按住时长。到达定点后可等待落地、对齐视角再操作。 |
 
 ## 算法对照
 
@@ -43,14 +78,6 @@
 
 [查看查询逻辑](tools/ssjj_navmesh/query.mjs) · [查看邻接图与最小堆](tools/ssjj_navmesh/walking-graph.mjs)
 
-### 三种移动方式
-
-| 场景 | 程序如何执行 |
-| --- | --- |
-| [指定终点](docs/ssjj-rift-navigation.md) | 从当前位置算路。在次元裂隙中，程序等本局发布撤离点，再根据开放的目标规划。 |
-| [动态跟随队友](src/macroflow/execution/ssjj_teammate_follow.py) | 选择队友后持续更新目标位置。队友转移时，程序根据新位置调整路线。 |
-| [实走路线录制](docs/ssjj-navigation.md) | 记录拐角、高差和操作位置。回放按已走路程触发跳跃、交互和切枪，保留按住时长。到达定点后可等待落地、对齐视角再操作。 |
-
 ## 自动锁敌
 
 以冒险清怪为例，脚本需要分别判断瞄准谁、准星是否跟上、何时可以继续跑图。
@@ -62,14 +89,6 @@
 [锁敌执行逻辑](src/macroflow/execution/ssjj_aim.py) · [小怪计数规则](docs/ssjj-mob-wait.md) · [目标信息图解](docs/readme-features/monster-information.svg) · [寻路与跟随图解](docs/readme-features/automatic-navigation.svg)
 
 **角度解算**　目标相对相机的位移为 (Δx, Δy, Δz)。水平角由 `atan2(Δy, Δx)` 求得，俯仰角由 `atan2(Δz, hypot(Δx, Δy))` 求得。[转向逻辑](src/macroflow/execution/motion_geometry.py)把角度差归到 [−180°, 180°)，因此从 179° 转到 −179° 只需转动 2°。
-
-## 系统架构
-
-**对局感知与任务执行**　从左上角的对局读取开始，沿箭头查看目标选择、路径规划和执行反馈。点击下方架构图可进入 Archify 交互版，搜索节点、追踪路径或切换视图。
-
-[![Archify · 后台感知、寻路与任务联动](docs/flows/background-capabilities.png)](https://sakuraloveforever.github.io/MacroFlowStudio/)
-
-**[打开交互版 · 对局感知与任务执行 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/)**
 
 ## 后台任务
 
@@ -95,23 +114,6 @@
 | 工作流与恢复 | 多个脚本共享识别条件和处理动作，按次数编排执行，用全局检测处理异常，暂停或急停时释放输入。 |
 
 **视觉识别**　[OpenCV 模板匹配](src/macroflow/core/image_match.py)使用 `TM_CCOEFF_NORMED`，比较模板与候选区域去均值后的归一化相关系数。文字和数字交给 RapidOCR 与 ONNX Runtime 在本机识别。
-
-[![Archify · 模块化脚本从制作到执行](docs/flows/modular-scripting.png)](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)
-
-**[打开交互版 · 模块化脚本与工作流 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)**
-
-[脚本与命令行指南](docs/code-execution.md)
-
-<details>
-<summary>Archify 原版项目总图 · 历史架构</summary>
-
-原图记录了旧版 Tk 工作台与 PaddleOCR 的依赖关系。当前桌面端采用 PySide6，离线识别使用 RapidOCR。
-
-[![MacroFlow Studio 原版系统架构](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)
-
-**[打开交互版 · 历史架构总图 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)**
-
-</details>
 
 ## 快速开始
 

@@ -1,16 +1,43 @@
-# MacroFlow Studio
+<p align="center">
+  <a href="docs/assets/readme/navmesh-3d.png"><img src="docs/assets/readme/studio.png" width="100%" alt="MacroFlow Studio · Dragon Cavern 3 navigation mesh and A* route"></a>
+</p>
 
-**SSJJ automation and a Windows scripting workspace**
+<p align="center"><strong>SSJJ navigation and target tracking · Windows recording, computer vision and workflows</strong></p>
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> · <a href="#algorithms">Benchmarks</a> · <a href="docs/user-guide.en.md">User guide</a> · <a href="README_CN.md">简体中文</a>
+</p>
 
-Plan a route to a coordinate, follow a moving teammate or record a run with jumps and interactions. Use enemy state, image matches or offline text recognition to decide when to continue.
+## Architecture
 
-[Navigation](#navigation) · [Algorithms](#algorithms) · [Architecture](#architecture) · [Target tracking](#target-tracking) · [Background tasks](#background-tasks) · [Windows automation](#windows-automation) · [Quick start](#quick-start) · [User guide](docs/user-guide.en.md) · [简体中文](README_CN.md)
+Select a diagram to explore it in Archify. To find the workflow entry point, open **Desktop**, select 运行编排层 and follow 工作流编排 to the `run_workflow` definition on GitHub.
 
-[![Dragon Cavern 3 navigation mesh and A* route](docs/assets/readme/navmesh-3d.png)](docs/assets/readme/navmesh-3d.png)
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><strong>Desktop ↗</strong></a><br>
+  <sub>Qt and playback</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html"><img width="100%" src="docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png" alt="Archify · Desktop"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><strong>Battle ↗</strong></a><br>
+  <sub>Targets and routes</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/"><img width="100%" src="docs/flows/background-capabilities.png" alt="Archify · Battle"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><strong>Workflows ↗</strong></a><br>
+  <sub>Recording and guards</sub><br>
+  <a href="https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html"><img width="100%" src="docs/flows/modular-scripting.png" alt="Archify · Workflows"></a>
+</td>
+</tr>
+</table>
 
-**Dragon Cavern 3 · 3D navigation mesh.** The 2,189 walkable polygons are shaded by elevation, from dark to light blue. The mint line connects 75 A* waypoints and remains visible through overlapping floors.
+**SSJJ**　[Navigation](#navigation) · [Target tracking](#target-tracking) · [Background tasks](#background-tasks)
+
+**Windows**　[Automation](#windows-automation) · [Interface](#interface-previews) · [CLI](docs/code-execution.md)
 
 ## Navigation
+
+**Cover route** · [Dragon Cavern 3 in 3D](docs/assets/readme/navmesh-3d.png) shows 2,189 walkable polygons shaded by elevation. The mint line traces all 75 A* waypoints, including segments hidden by upper floors.
 
 ![Mojin map 109000 and a close-up of the doorway](docs/assets/readme/mojin-route.png)
 
@@ -29,6 +56,12 @@ Follow the mint circle to the white diamond. Each profile plots elevation agains
 
 All three backgrounds are extracted minimaps. The two Rift routes use [catalog endpoints](src/macroflow/execution/ssjj_rift_maps.json). The [local planner](tools/ssjj_navmesh/query.mjs) generated all three routes, displayed using the [map projection](src/macroflow/execution/ssjj_rift_maps.py). [Image hashes, requests and all 191 route points](docs/assets/readme/routes.json) are available for inspection. Successful extraction still requires a match result.
 
+### Movement modes
+
+- **Navigate** to a coordinate or a published [Rift exit](docs/ssjj-rift-navigation.md).
+- **[Follow a teammate](src/macroflow/execution/ssjj_teammate_follow.py)** and replan as their position changes.
+- **[Replay a recorded run](docs/ssjj-navigation.md)** with jumps, weapon changes and interactions triggered by distance along the path. At marked stops, wait for landing and align the camera.
+
 ## Algorithms
 
 Recast bakes level geometry into a mesh. A* uses Detour to find a polygon corridor. Dijkstra uses a min-heap and cumulative distance on the polygon adjacency graph. Both branches use `findStraightPath` to extract turns before sampling terrain.
@@ -43,12 +76,6 @@ Both algorithms returned identical coordinates for these endpoints. Length sums 
 
 [Query implementation](tools/ssjj_navmesh/query.mjs) · [Graph and heap](tools/ssjj_navmesh/walking-graph.mjs)
 
-### Movement modes
-
-- **Navigate** to a coordinate or a published [Rift exit](docs/ssjj-rift-navigation.md).
-- **[Follow a teammate](src/macroflow/execution/ssjj_teammate_follow.py)** and replan as their position changes.
-- **[Replay a recorded run](docs/ssjj-navigation.md)** with jumps, weapon changes and interactions triggered by distance along the path. At marked stops, wait for landing and align the camera.
-
 ## Target tracking
 
 The [aim action](src/macroflow/execution/ssjj_aim.py) selects enemies by class and distance, tracks a configured aim point and rechecks target identity and angular error after turning. Firing modes include hold, tap and burst.
@@ -56,14 +83,6 @@ The [aim action](src/macroflow/execution/ssjj_aim.py) selects enemies by class a
 A separate [clearance check](docs/ssjj-mob-wait.md) can require five continuous seconds without regular enemies. New spawns reset the timer. Stale readings cannot clear the check. Bosses are counted separately.
 
 The [steering code](src/macroflow/execution/motion_geometry.py) calculates yaw with `atan2(Δy, Δx)` and pitch with `atan2(Δz, hypot(Δx, Δy))`. Wrapping the error to [−180°, 180°) makes a turn from 179° to −179° just 2°.
-
-## Architecture
-
-**Battle state and task execution.** Follow the decisions from state reading to route planning, execution and feedback. Select any Archify diagram to search nodes, trace paths or switch views in the interactive Chinese viewer.
-
-[![Archify · Battle state, navigation and tasks](docs/flows/background-capabilities.png)](https://sakuraloveforever.github.io/MacroFlowStudio/)
-
-**[Explore Battle automation ↗](https://sakuraloveforever.github.io/MacroFlowStudio/)**
 
 ## Background tasks
 
@@ -82,23 +101,6 @@ The [steering code](src/macroflow/execution/motion_geometry.py) calculates yaw w
 Record keys, mouse movement and relative turns. Edit the action list with `build_script()` or write Python in `main(ctx)`. Match image templates, read regions with offline RapidOCR and reuse popup handlers across workflows. Global checks handle interruptions. Pause and emergency stop release held inputs.
 
 [OpenCV template matching](src/macroflow/core/image_match.py) uses `TM_CCOEFF_NORMED` to compare normalized, mean-centered patches. RapidOCR and ONNX Runtime recognize text locally.
-
-[![Archify · Modular scripting and workflow execution](docs/flows/modular-scripting.png)](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)
-
-**[Explore Modular scripting ↗](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)**
-
-[Script and CLI guide](docs/code-execution.md)
-
-<details>
-<summary>Original Archify overview · Historical architecture</summary>
-
-This diagram documents the earlier Tk and PaddleOCR stack. The current desktop uses PySide6 and RapidOCR.
-
-[![Original MacroFlow Studio architecture](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)
-
-**[Explore Historical overview ↗](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)**
-
-</details>
 
 ## Quick start
 
