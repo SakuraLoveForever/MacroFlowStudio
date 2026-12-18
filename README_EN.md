@@ -1,131 +1,98 @@
-<div align="center">
+# MacroFlow Studio
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/hero-light.svg">
-  <img src="docs/assets/readme/hero-dark.svg" width="100%" alt="MacroFlow Studio — SSJJ Tech Suite & Windows Automation Engine">
-</picture>
+**SSJJ automation and a Windows scripting workspace**
 
-**Two core engines: SSJJ read-only perception &amp; background tech × Windows recording, offline vision &amp; modular workflows.**
+Plan a route to a coordinate, follow a moving teammate or record a run with jumps and interactions. Use enemy state, image matches or offline text recognition to decide when to continue.
 
-<p>
-  <a href="#01--ssjj-tech-suite--engineering-principles">01 SSJJ Tech Suite</a> ·
-  <a href="#02--recording-action-scripts--workflows">02 Recording &amp; Workflows</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#interface-previews">Previews</a> ·
-  <a href="docs/user-guide.en.md">User Guide</a> ·
-  <a href="README_CN.md">简体中文</a>
-</p>
+[Navigation](#navigation) · [Algorithms](#algorithms) · [Architecture](#architecture) · [Target tracking](#target-tracking) · [Background tasks](#background-tasks) · [Windows automation](#windows-automation) · [Quick start](#quick-start) · [User guide](docs/user-guide.en.md) · [简体中文](README_CN.md)
 
-![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0284C7?style=flat-square&labelColor=0F172A)
-![Python 3.13](https://img.shields.io/badge/Python-3.13-0891B2?style=flat-square&labelColor=0F172A)
-![PySide6 / Qt](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt-0D9488?style=flat-square&labelColor=0F172A)
-![Offline OCR](https://img.shields.io/badge/OCR-Offline%20RapidOCR-55D6BE?style=flat-square&labelColor=0F172A)
+[![Dragon Cavern 3 navigation mesh and A* route](docs/assets/readme/navmesh-3d.png)](docs/assets/readme/navmesh-3d.png)
 
-</div>
+**Dragon Cavern 3 · 3D navigation mesh.** The 2,189 walkable polygons are shaded by elevation, from dark to light blue. The mint line connects 75 A* waypoints and remains visible through overlapping floors.
 
-## 01 · SSJJ Tech Suite &amp; Engineering Principles
+## Navigation
 
-Non-intrusive background perception, local 3D navigation, closed-loop aiming, and protocol automation built for supported 生死狙击 (SSJJ) clients, sharing the same execution runtime as general workflows.
+![Mojin map 109000 and a close-up of the doorway](docs/assets/readme/mojin-route.png)
 
-<table>
-<tr>
-<td width="52%" valign="middle">
-  <img src="docs/flows/background-capabilities.svg" width="100%" alt="Archify flow: local plugin, state reading, target selection and map planning, navigation/following/combat and task integration">
-</td>
-<td width="48%" valign="top">
-  <p><strong>Core Architecture · Sense → Plan → Execute → Verify</strong></p>
-  <p>A local read-only reader plugin captures player, enemy, teammate, and extraction states in live matches. Combined with route graphs and Recast 3D navigation meshes, it drives auto-navigation, teammate following, skeletal/bounds aiming, and protocol tasks under unified pause, stop, and diagnostic controls.</p>
-</td>
-</tr>
-</table>
+**Mojin · Two paths between the same endpoints.** The 17-point mint line is an offline plan calculated from the endpoints of a recorded match. The orange line traces the player's actual movement. The close-up shows a detour after the doorway. The recording does not identify who controlled the player.
 
-<table>
-<tr>
-<td width="33.3%" valign="top">
-  <h4>🧠 Read-Only Memory Sensing (SSJJReader)</h4>
-  Cross-process read-only parsing of Unity / Mono runtime state with checksum-stripped PE verification and multi-frame consistency checks; extracts coordinates, yaw/pitch, teammates, enemies, and match outcomes <strong>without memory writes or injection</strong>.
-</td>
-<td width="33.3%" valign="top">
-  <h4>🧭 3D NavMesh &amp; Teammate Following</h4>
-  Offline-baked <strong>Recast / Detour (WASM)</strong> meshes from SCE106 collision geometry paired with local <strong>Dijkstra / A*</strong> planning; handles corner collision detours, multi-tier drop physics checks, and dynamic teammate replanning.
-</td>
-<td width="33.3%" valign="top">
-  <h4>🎯 Skeletal &amp; Bounds Aim Loop</h4>
-  PvE targets use <code>CareerInfo</code> scaled body bounds; competitive mode resolves <code>HitBoxList</code> (<code>Bip01_Head</code>) through <code>BonetTransform</code> parent chains, reads live sensitivity/FOV, and applies closed-loop relative mouse corrections.
-</td>
-</tr>
-<tr>
-<td width="33.3%" valign="top">
-  <h4>📍 Spatial-Distance Route Recording</h4>
-  Samples walking waypoints (~50 ms) and triggers jumps, swaps, and interactions by <strong>path distance</strong> (immune to speed buffs); includes stationary actions, landing alignment, and off-path/reverse-motion guards.
-</td>
-<td width="33.3%" valign="top">
-  <h4>🖥️ Private Desktop &amp; Background Isolation</h4>
-  Runs Unity combat clients on an isolated <strong>Windows private desktop</strong> without stealing foreground focus; lobby plugins target <code>ApolloRuntimeContentWindow</code> via offscreen capture and window messages.
-</td>
-<td width="33.3%" valign="top">
-  <h4>⚡ Zero-Click Protocol Automation</h4>
-  Reuses native lobby connections with server receipt validation for Dimensional Rift, Arena/Adventure sweeps (<code>raidRpgBattleField</code> floor inference, ~2s/floor), Brawl hosting, Rift dispatch, Homeland, and Warehouse.
-</td>
-</tr>
-</table>
+Recast builds a navigation mesh from level geometry. Detour finds a traversable path. During movement the player position is checked against waypoints and the route. The map shows the XY projection of a 3D path.
+
+![Extracted Rift minimaps with calculated routes and elevation profiles](docs/assets/readme/rift-routes.png)
+
+Follow the mint circle to the white diamond. Each profile plots elevation against distance traveled and uses its own vertical scale.
+
+| Map | Points | Z range | Terrain |
+| --- | ---: | ---: | --- |
+| Communications Room · 126002 | 99 | 105.0–193.3 | Four short rises along a route through the upper corridor. |
+| Dragon Cavern 3 · 121107 | 75 | 325.0–830.0 | A descent from the circular area, then a climb near the destination. |
+
+All three backgrounds are extracted minimaps. The two Rift routes use [catalog endpoints](src/macroflow/execution/ssjj_rift_maps.json). The [local planner](tools/ssjj_navmesh/query.mjs) generated all three routes, displayed using the [map projection](src/macroflow/execution/ssjj_rift_maps.py). [Image hashes, requests and all 191 route points](docs/assets/readme/routes.json) are available for inspection. Successful extraction still requires a match result.
+
+## Algorithms
+
+Recast bakes level geometry into a mesh. A* uses Detour to find a polygon corridor. Dijkstra uses a min-heap and cumulative distance on the polygon adjacency graph. Both branches use `findStraightPath` to extract turns before sampling terrain.
+
+| Map | Points | 3D length | A* median | Dijkstra median |
+| --- | ---: | ---: | ---: | ---: |
+| Mojin | 17 | 5,684 | 0.27 ms | 0.31 ms |
+| Communications Room | 99 | 13,084 | 0.56 ms | 0.64 ms |
+| Dragon Cavern 3 | 75 | 16,535 | 0.89 ms | 0.81 ms |
+
+Both algorithms returned identical coordinates for these endpoints. Length sums the 3D distances in game units. On an i7-12700H with Node.js 24.19.0, each map and algorithm had 10 warmups and 40 timed requests in alternating order. Round trips include worker communication and exclude startup and baking. Rankings varied by map.
+
+[Query implementation](tools/ssjj_navmesh/query.mjs) · [Graph and heap](tools/ssjj_navmesh/walking-graph.mjs)
+
+### Movement modes
+
+- **Navigate** to a coordinate or a published [Rift exit](docs/ssjj-rift-navigation.md).
+- **[Follow a teammate](src/macroflow/execution/ssjj_teammate_follow.py)** and replan as their position changes.
+- **[Replay a recorded run](docs/ssjj-navigation.md)** with jumps, weapon changes and interactions triggered by distance along the path. At marked stops, wait for landing and align the camera.
+
+## Target tracking
+
+The [aim action](src/macroflow/execution/ssjj_aim.py) selects enemies by class and distance, tracks a configured aim point and rechecks target identity and angular error after turning. Firing modes include hold, tap and burst.
+
+A separate [clearance check](docs/ssjj-mob-wait.md) can require five continuous seconds without regular enemies. New spawns reset the timer. Stale readings cannot clear the check. Bosses are counted separately.
+
+The [steering code](src/macroflow/execution/motion_geometry.py) calculates yaw with `atan2(Δy, Δx)` and pitch with `atan2(Δz, hypot(Δx, Δy))`. Wrapping the error to [−180°, 180°) makes a turn from 179° to −179° just 2°.
+
+## Architecture
+
+**Battle state and task execution.** Follow the decisions from state reading to route planning, execution and feedback. Open the original Chinese Archify diagrams at full resolution by selecting them.
+
+[![Archify · Battle state, navigation and tasks](docs/flows/background-capabilities.png)](docs/flows/background-capabilities.png)
+
+## Background tasks
+
+| Task | Execution and result checks |
+| --- | --- |
+| Adventure and Rift | Check quotas, select a room and confirm entry. Supported battles run on a private Windows desktop. Entry, settlement and return are separate stages. |
+| [Mojin](src/macroflow/execution/mojin_loop.py) | Match, navigate and handle reconnects. A return without a settlement remains unconfirmed. |
+| Adventure and arena sweeps | Check quotas and responses. Missing data and exhausted quotas have distinct states. |
+| [Weekly achievements](docs/features/weekly-participation.md) | Sync progress or claim eligible rewards. Progress changes and claim receipts are separate checks. |
+| Home, dispatch and workshop | Check task responses and refreshed state for collection, dispatch and upgrades. |
+
+> Supported clients, a local reader and matching map resources are required for the relevant features. This repository omits the reader implementation and full map collection. Some [lobby operations](docs/game-communication/README.md) use Frida injection. Others use window messages or image matching. Recorded runs require foreground focus.
+
+## Windows automation
+
+Record keys, mouse movement and relative turns. Edit the action list with `build_script()` or write Python in `main(ctx)`. Match image templates, read regions with offline RapidOCR and reuse popup handlers across workflows. Global checks handle interruptions. Pause and emergency stop release held inputs.
+
+[OpenCV template matching](src/macroflow/core/image_match.py) uses `TM_CCOEFF_NORMED` to compare normalized, mean-centered patches. RapidOCR and ONNX Runtime recognize text locally.
+
+[![Archify · Modular scripting and workflow execution](docs/flows/modular-scripting.png)](docs/flows/modular-scripting.png)
+
+[Script and CLI guide](docs/code-execution.md)
 
 <details>
-<summary><strong>Expand mechanism diagrams</strong> · Monster engagement &amp; automatic navigation</summary>
-<table>
-<tr>
-<td width="50%" valign="top">
-  <a href="docs/readme-features/monster-information.svg"><img src="docs/readme-features/monster-information.svg" width="100%" alt="Monster information reading and automatic engagement diagram"></a>
-  <p><strong>Monster info &amp; engagement:</strong> A local reader plugin supplies enemy IDs, normal/Boss categories, feet positions, and body centers (not OCR on labels) to compute distance and drive feet/body/inferred-head aiming with hold, tap, or burst fire; door and Boss steps track break evidence and settlement.</p>
-</td>
-<td width="50%" valign="top">
-  <a href="docs/readme-features/automatic-navigation.svg"><img src="docs/readme-features/automatic-navigation.svg" width="100%" alt="Automatic navigation and teammate following diagram"></a>
-  <p><strong>Navigation &amp; teammate following:</strong> Plans routes via Dijkstra / A* over map route graphs or NavMesh using live coordinates, checks arrival/state continuously, releases input on pause/stop, and dynamically replans when following a moving teammate (distinct from recorded walking paths).</p>
-</td>
-</tr>
-</table>
+<summary>Original Archify overview · Historical architecture</summary>
+
+This diagram documents the earlier Tk and PaddleOCR stack. The current desktop uses PySide6 and RapidOCR.
+
+[![Original MacroFlow Studio architecture](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)
+
 </details>
-
-> [!NOTE]
-> **Requirements &amp; boundaries:** SSJJ-specific features target supported 生死狙击 clients and require a logged-in battle, a separately configured local reader plugin, and matching map assets (neither the reader nor all map assets are bundled in source). Diagrams illustrate architecture rather than live completion evidence; check Release notes for installer contents.
-
-## 02 · Recording, Action Scripts &amp; Workflows
-
-<table>
-<tr>
-<td width="52%" valign="middle">
-  <img src="docs/flows/modular-scripting.svg" width="100%" alt="Archify flow: recorded input and actions/Python, image/OCR conditions, reusable modules, workflows and execution feedback">
-</td>
-<td width="48%" valign="top">
-  <p><strong>General Automation Pipeline · Record → Vision → Module → Workflow</strong></p>
-  <p>Capture keyboard, mouse, and relative camera actions, combine them with template matching and offline OCR branches in action tables or Python scripts, package repeatable steps into modules, and orchestrate workflows with global guards.</p>
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-  <h4>⌨️ Recording &amp; Dual-Mode Scripting</h4>
-  Capture keyboard, mouse, and relative camera movement with multi-monitor DPI scaling; combine clicks, delays, and jumps with <code>main(ctx)</code> Python logic and node scripts under one unified executor.
-</td>
-<td width="50%" valign="top">
-  <h4>👁️ Image Matching &amp; Offline OCR</h4>
-  Branch execution based on template matching, recognized text, or numbers via local RapidOCR — zero cloud OCR dependency required.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-  <h4>🧩 Reusable Modules &amp; Workflows</h4>
-  Package recognition conditions and response actions into stable-ID modules across scripts, then sequence workflows with repeat counts, waits, and global guards.
-</td>
-<td width="50%" valign="top">
-  <h4>🔌 Plugins &amp; Unified Controls</h4>
-  Extend via single-file <code>.py</code> or <code>plugin.json</code> directory plugins; unified pause, emergency stop, live run logs, and CLI diagnostics.
-</td>
-</tr>
-</table>
 
 ## Quick start
 
@@ -141,14 +108,14 @@ Non-intrusive background perception, local 3D navigation, closed-loop aiming, an
 
 <table>
 <tr>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/workflows.png?raw=true"><img src="docs/screenshots/pages/workflows.png" width="100%" alt="Workflows"></a><sub><b>Workflows</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/scripts.png?raw=true"><img src="docs/screenshots/pages/scripts.png" width="100%" alt="Script editor"></a><sub><b>Script editor</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/modules.png?raw=true"><img src="docs/screenshots/pages/modules.png" width="100%" alt="Module manager"></a><sub><b>Module manager</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/workflows.png"><img src="docs/screenshots/pages/workflows.png" width="100%" alt="Workflows"></a><sub><b>Workflows</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/scripts.png"><img src="docs/screenshots/pages/scripts.png" width="100%" alt="Script editor"></a><sub><b>Script editor</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/modules.png"><img src="docs/screenshots/pages/modules.png" width="100%" alt="Module manager"></a><sub><b>Module manager</b></sub></td>
 </tr>
 <tr>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/plugins.png?raw=true"><img src="docs/screenshots/pages/plugins.png" width="100%" alt="Plugins"></a><sub><b>Plugins</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/logs.png?raw=true"><img src="docs/screenshots/pages/logs.png" width="100%" alt="Run logs"></a><sub><b>Run logs</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/settings.png?raw=true"><img src="docs/screenshots/pages/settings.png" width="100%" alt="Settings"></a><sub><b>Settings</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/plugins.png"><img src="docs/screenshots/pages/plugins.png" width="100%" alt="Plugins"></a><sub><b>Plugins</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/logs.png"><img src="docs/screenshots/pages/logs.png" width="100%" alt="Run logs"></a><sub><b>Run logs</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/settings.png"><img src="docs/screenshots/pages/settings.png" width="100%" alt="Settings"></a><sub><b>Settings</b></sub></td>
 </tr>
 </table>
 

@@ -1,131 +1,111 @@
-<div align="center">
+# MacroFlow Studio
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/hero-light.svg">
-  <img src="docs/assets/readme/hero-dark.svg" width="100%" alt="MacroFlow Studio — SSJJ Tech Suite & Windows Automation Engine">
-</picture>
+**生死狙击自动化与 Windows 脚本工作台**
 
-**两大核心引擎驱动：生死狙击（SSJJ）只读感知与后台科技矩阵 × 键鼠录制与离线视觉工作流。**
+指定坐标，让角色规划路线。选中队友，让终点随队友移动。把沿途的跳跃、切枪和交互录进路线，再用怪物状态、画面或文字决定下一步。
 
-<p>
-  <a href="#01--生死狙击专属科技与实现原理">01 生死狙击科技</a> ·
-  <a href="#02--录制动作脚本与工作流引擎">02 录制与工作流</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#界面预览">界面预览</a> ·
-  <a href="docs/user-guide.md">使用指南</a> ·
-  <a href="README_EN.md">English</a>
-</p>
+[自动寻路](#自动寻路) · [算法对照](#算法对照) · [系统架构](#系统架构) · [自动锁敌](#自动锁敌) · [后台任务](#后台任务) · [桌面自动化](#桌面自动化) · [快速开始](#快速开始) · [界面预览](#界面预览) · [使用指南](docs/user-guide.md) · [English](README_EN.md)
 
-![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0284C7?style=flat-square&labelColor=0F172A)
-![Python 3.13](https://img.shields.io/badge/Python-3.13-0891B2?style=flat-square&labelColor=0F172A)
-![PySide6 / Qt](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt-0D9488?style=flat-square&labelColor=0F172A)
-![Offline OCR](https://img.shields.io/badge/OCR-Offline%20RapidOCR-55D6BE?style=flat-square&labelColor=0F172A)
+[![龙岭迷窟 3 的三维导航网格与 A* 路线](docs/assets/readme/navmesh-3d.png)](docs/assets/readme/navmesh-3d.png)
 
-</div>
+**龙岭迷窟 3 · 三维导航网格**　从地图中读取 2,189 个可通行多边形，按高度从深蓝到浅蓝着色。青线连接 A* 查询返回的 75 个路点。斜视图中保留了被上层遮挡的路线段。
 
-## 01 · 生死狙击专属科技与实现原理
+## 自动寻路
 
-围绕受支持的生死狙击客户端构建非侵入式后台感知、本地 3D 导航、闭环锁敌与协议任务体系，并与通用工作流共用一套执行内核。
+![摸金地图 109000 全图与门洞局部放大，青线为寻路结果，橙线为实际走位](docs/assets/readme/mojin-route.png)
 
-<table>
-<tr>
-<td width="52%" valign="middle">
-  <img src="docs/flows/background-capabilities.svg" width="100%" alt="生死狙击后台黑科技：只读感知、3D NavMesh 寻路、锁敌与任务联动 Archify 流程图">
-</td>
-<td width="48%" valign="top">
-  <p><strong>核心架构链路 · 感知 → 规划 → 执行 → 反馈</strong></p>
-  <p>通过本机只读插件接入已登录对局，采集角色、怪物、队友与结算圈状态；结合地图路网与 Recast 3D 导航网格规划路线，驱动自动寻路、队友跟随、骨骼/包围盒锁敌与专用协议任务，并全程受统一暂停、急停与日志约束。</p>
-</td>
-</tr>
-</table>
+**摸金 · 同一组起终点，两条路线。** 左图是游戏小地图，右图放大了门洞。青线由寻路器根据本局回放的起终点重新计算，共 17 个点。橙线来自玩家坐标记录。穿过门洞后，玩家向下绕了一段，再回到目标附近。回放只记录了走位，无法据此判断当时由谁控制角色。
 
-<table>
-<tr>
-<td width="33.3%" valign="top">
-  <h4>🧠 只读内存感知（SSJJReader）</h4>
-  跨进程只读解析 Unity / Mono 运行时状态，剥离校验和与证书段验签并做跨帧一致性复核；实时读取坐标、朝向、队友、怪物与结算，<strong>不写内存、不注入代码</strong>。
-</td>
-<td width="33.3%" valign="top">
-  <h4>🧭 3D NavMesh 寻路与跟随</h4>
-  基于地图 SCE106 碰撞几何离线烘焙 <strong>Recast / Detour（WASM）</strong> 网格并本地算路；支持贴墙转角碰撞绕行、跨层走落/跳落验证与队友动态重规划。
-</td>
-<td width="33.3%" valign="top">
-  <h4>🎯 骨骼 / 包围盒锁敌闭环</h4>
-  小怪与 BOSS 解析姿态包围盒中心；竞技头部解析 <code>Bip01_Head</code> 碰撞盒与骨骼父级变换链，直读游戏灵敏度与 FOV，经标准相对鼠标输入完成闭环纠正。
-</td>
-</tr>
-<tr>
-<td width="33.3%" valign="top">
-  <h4>📍 空间距离实走录制</h4>
-  约 50ms 采样实走轨迹拐点，跳跃、切枪与交互按<strong>通路空间距离</strong>触发（免疫移速波动），支持定点操作与偏离/反向移动异常保护。
-</td>
-<td width="33.3%" valign="top">
-  <h4>🖥️ 私有桌面与纯后台隔离</h4>
-  Unity 战斗端运行于独立 <strong>Windows 私有桌面</strong>，不抢占主桌面键鼠；大厅插件经离屏抓图与后台消息完成清弹窗、收聊天与进冒险，不切前台。
-</td>
-<td width="33.3%" valign="top">
-  <h4>⚡ 协议直连零点击任务</h4>
-  复用大厅连接直发业务协议并校验真实回执，覆盖次元裂隙、角斗场/冒险扫荡（自动推算当前层，单层约 2 秒）、乱斗托管、派遣及仓库周常。
-</td>
-</tr>
-</table>
+角色在三维场景里移动。规划时，程序用地图的碰撞几何生成 Recast 导航网格，再通过 Detour 查询可通行路线。执行时，程序读取角色位置，检查是否到达路点、是否偏离路线。小地图上的线是三维路径的俯视投影。
+
+![通讯室和龙岭迷窟 3 的原始小地图、实际寻路结果与沿途高度曲线](docs/assets/readme/rift-routes.png)
+
+**从青色圆点出发，到白色菱形结束。** 下方曲线按累计路程绘制高度 Z，两图的纵轴独立缩放。
+
+| 地图 | 规划点 | 沿途高度 Z | 从图上能看到什么 |
+| --- | ---: | ---: | --- |
+| 通讯室 · 126002 | 99 | 105.0–193.3 | 从右侧房间出发，沿上方走廊向左，途中有四次短距离起伏。 |
+| 龙岭迷窟 3 · 121107 | 75 | 325.0–830.0 | 从左下圆形区域出发，先下行，再绕过中央区域，接近终点时回升。 |
+
+三张底图均来自游戏导出的小地图。两张裂隙图采用[关卡样例](src/macroflow/execution/ssjj_rift_maps.json)的起终点，三条青线均由[项目寻路器](tools/ssjj_navmesh/query.mjs)离线生成，通过[地图坐标投影](src/macroflow/execution/ssjj_rift_maps.py)叠加。可下载[原图校验值、查询参数和全部 191 个三维路点](docs/assets/readme/routes.json)。这些结果验证了本地算路，实际撤离仍要看本局结算。
+
+## 算法对照
+
+**Recast** 把碰撞几何烘焙成导航网格。A* 通过 Detour 查询起点到终点的多边形通道。**Dijkstra** 在可通行多边形的邻接图上，用最小堆按累计距离扩展节点。两条分支都调用 `findStraightPath` 提取转角，再根据地形补充三维路点。
+
+| 地图 | 路点数 | 三维折线长度 | A* 中位耗时 | Dijkstra 中位耗时 |
+| --- | ---: | ---: | ---: | ---: |
+| 摸金 | 17 | 5,684 | 0.27 ms | 0.31 ms |
+| 通讯室 | 99 | 13,084 | 0.56 ms | 0.64 ms |
+| 龙岭迷窟 3 | 75 | 16,535 | 0.89 ms | 0.81 ms |
+
+这三组起终点下，两种算法的输出坐标逐点一致。长度为相邻路点的三维欧氏距离之和，单位沿用游戏坐标。测试使用 i7-12700H、Node.js 24.19.0 和常驻查询进程，每图每算法预热 10 次后交替测量 40 次。计时从发出请求到收到完整结果，包含进程通信，不含启动和烘焙。不同地图上的耗时排序会变化。
+
+[查看查询逻辑](tools/ssjj_navmesh/query.mjs) · [查看邻接图与最小堆](tools/ssjj_navmesh/walking-graph.mjs)
+
+### 三种移动方式
+
+| 场景 | 程序如何执行 |
+| --- | --- |
+| [指定终点](docs/ssjj-rift-navigation.md) | 从当前位置算路。在次元裂隙中，程序等本局发布撤离点，再根据开放的目标规划。 |
+| [动态跟随队友](src/macroflow/execution/ssjj_teammate_follow.py) | 选择队友后持续更新目标位置。队友转移时，程序根据新位置调整路线。 |
+| [实走路线录制](docs/ssjj-navigation.md) | 记录拐角、高差和操作位置。回放按已走路程触发跳跃、交互和切枪，保留按住时长。到达定点后可等待落地、对齐视角再操作。 |
+
+## 自动锁敌
+
+以冒险清怪为例，脚本需要分别判断瞄准谁、准星是否跟上、何时可以继续跑图。
+
+1. **选择目标。** 从对局数据中区分小怪与 Boss，按动作配置筛选距离和目标类型，选择脚部、身体中心或估算头部等瞄准点。
+2. **跟踪与校正。** 根据相机朝向和目标位置计算转向量。转向后重新读取视角，核对目标身份和剩余角度误差，按配置执行长按、点射或连射。
+3. **判断何时离开。** 可在接战后插入「等待小怪消失」。例如设为 5 秒，期间刷出新怪就重新计时。读取失败或数据过期时，脚本继续等待。Boss 需单独判断。
+
+[锁敌执行逻辑](src/macroflow/execution/ssjj_aim.py) · [小怪计数规则](docs/ssjj-mob-wait.md) · [目标信息图解](docs/readme-features/monster-information.svg) · [寻路与跟随图解](docs/readme-features/automatic-navigation.svg)
+
+**角度解算**　目标相对相机的位移为 (Δx, Δy, Δz)。水平角由 `atan2(Δy, Δx)` 求得，俯仰角由 `atan2(Δz, hypot(Δx, Δy))` 求得。[转向逻辑](src/macroflow/execution/motion_geometry.py)把角度差归到 [−180°, 180°)，因此从 179° 转到 −179° 只需转动 2°。
+
+## 系统架构
+
+**对局感知与任务执行**　从左上角的对局读取开始，沿箭头查看目标选择、路径规划和执行反馈。点击图片可查看高清原图。
+
+[![Archify · 后台感知、寻路与任务联动](docs/flows/background-capabilities.png)](docs/flows/background-capabilities.png)
+
+## 后台任务
+
+| 任务 | 自动执行的操作 | 如何判断结果 |
+| --- | --- | --- |
+| [冒险与次元裂隙](docs/ssjj-rift-navigation.md) | 查询关卡次数、筛选房间、确认进房，在支持的流程中用 Windows 私有桌面运行战斗端 | 进房、参战、结算和返厅分别确认。走到撤离点后仍需等待服务器结果。 |
+| [摸金连续匹配](src/macroflow/execution/mojin_loop.py) | 接续当前对局或开始匹配，执行路线，处理断线和返回匹配页 | 已返厅但未取得结算时，日志单独记录「结算未确认」。 |
+| [冒险与普通竞技场扫荡](docs/game-communication/README.md) | 查询可用次数，调度扫荡并处理回包 | 区分查询失败、次数耗尽和扫荡成功。 |
+| [周成就与奖励](docs/features/weekly-participation.md) | 可只同步进度，也可持续同步并领取达标奖励 | 分别核对任务计数变化与领取回执。 |
+| [家园、派遣与工坊](docs/game-communication/README.md) | 管理家园工作台、宝箱、裂隙派遣和工坊强化 | 按对应任务的返回结果及刷新后的状态核对。 |
+
+> **运行条件**　对局感知依赖受支持的客户端和本机读取插件，寻路还需要对应版本的地图资源。源码仓库未附读取插件实现和完整地图包。部分大厅任务通过 Frida 注入进程调用原生接口，另一些入口使用窗口消息或识图。私有桌面只适用于支持它的战斗流程，实走路线回放需要游戏保持前台。
+
+## 桌面自动化
+
+例如，录制一段窗口操作后，可以让脚本先等按钮出现，再读取指定区域的数字。满足条件时执行下一步，遇到弹窗时调用共享处理模块，最后在日志中核对执行到哪一步。
+
+| 能力 | 用法 |
+| --- | --- |
+| 键鼠录制 | 记录按键、鼠标轨迹和相对转向，在动作表中修改顺序、位置与等待时间。 |
+| 识图与离线文字识别 | 按模板相似度匹配图像，用 RapidOCR 读取局部文字或数字。可先用静态截图检查匹配结果。 |
+| 脚本与插件 | 用 `build_script()` 定义动作表，或在 `main(ctx)` 中编写 Python 逻辑。支持单文件插件与 `plugin.json`。 |
+| 工作流与恢复 | 多个脚本共享识别条件和处理动作，按次数编排执行，用全局检测处理异常，暂停或急停时释放输入。 |
+
+**视觉识别**　[OpenCV 模板匹配](src/macroflow/core/image_match.py)使用 `TM_CCOEFF_NORMED`，比较模板与候选区域去均值后的归一化相关系数。文字和数字交给 RapidOCR 与 ONNX Runtime 在本机识别。
+
+[![Archify · 模块化脚本从制作到执行](docs/flows/modular-scripting.png)](docs/flows/modular-scripting.png)
+
+[脚本与命令行指南](docs/code-execution.md)
 
 <details>
-<summary><strong>展开机制图解</strong> · 怪物信息自动接战 &amp; 自动寻路规划边界</summary>
-<table>
-<tr>
-<td width="50%" valign="top">
-  <a href="docs/readme-features/monster-information.svg"><img src="docs/readme-features/monster-information.svg" width="100%" alt="怪物信息读取与自动接战机制图"></a>
-  <p><strong>怪物信息与自动接战：</strong>专用读取插件提供怪物标识、普通怪/Boss 分类、脚部与身体中心（非 OCR 猜测），驱动脚部/身体/估算头部瞄准与长按/点射/连射；红门与 Boss 步骤按击破证据与同局结算推进。</p>
-</td>
-<td width="50%" valign="top">
-  <a href="docs/readme-features/automatic-navigation.svg"><img src="docs/readme-features/automatic-navigation.svg" width="100%" alt="自动寻路与队友跟随机制图"></a>
-  <p><strong>自动寻路与队友跟随：</strong>基于实时坐标与地图路网 / NavMesh 使用 Dijkstra / A* 规划路线，边走边校验到站与状态并支持急停释放；选择队友时随新坐标动态重规划（区别于实走路线录制回放）。</p>
-</td>
-</tr>
-</table>
+<summary>Archify 原版项目总图 · 历史架构</summary>
+
+原图记录了旧版 Tk 工作台与 PaddleOCR 的依赖关系。当前桌面端采用 PySide6，离线识别使用 RapidOCR。
+
+[![MacroFlow Studio 原版系统架构](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)
+
 </details>
-
-> [!NOTE]
-> **专属能力条件与边界：** 游戏专用能力面向受支持的生死狙击客户端，需已登录对局、本机读取插件及对应地图资源（源码仓库不包含读取插件实现与全量地图资产）。流程图与机制图仅说明功能原理，不代表实机通关证明；安装包内置范围以公开 Release 说明为准。
-
-## 02 · 录制、动作脚本与工作流引擎
-
-<table>
-<tr>
-<td width="52%" valign="middle">
-  <img src="docs/flows/modular-scripting.svg" width="100%" alt="自定义模块化脚本制作：录制与动作/Python、识图OCR、模块复用、工作流及执行反馈的 Archify 流程图">
-</td>
-<td width="48%" valign="top">
-  <p><strong>通用自动化链路 · 录制 → 识别 → 模块 → 工作流</strong></p>
-  <p>从键鼠与相对转向录制起步，在动作表或 Python 脚本中叠加模板识图与离线 OCR 分支，将常用判断封装为可复用模块，再由工作流编排循环次数、全局守卫与异常恢复。</p>
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-  <h4>⌨️ 录制与脚本编辑</h4>
-  记录键盘、鼠标与游戏相对转向并适配多屏 DPI；组合点击、按键、输入、延时、跳转及 <code>main(ctx)</code> Python 逻辑与节点脚本。
-</td>
-<td width="50%" valign="top">
-  <h4>👁️ 识图与离线 OCR</h4>
-  按模板图像、文字或数字判定画面状态并执行分支；全部识别在本地通过 RapidOCR 离线完成，无需连接云端服务。
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-  <h4>🧩 模块复用与工作流</h4>
-  将识别条件与响应动作沉淀为模块跨脚本复用；在工作流中编排执行顺序、循环次数、等待与全局检测。
-</td>
-<td width="50%" valign="top">
-  <h4>🔌 插件扩展与统一控制</h4>
-  支持单文件 <code>.py</code> 与 <code>plugin.json</code> 目录插件；统一暂停、急停、运行日志与故障诊断。
-</td>
-</tr>
-</table>
 
 ## 快速开始
 
@@ -141,14 +121,14 @@
 
 <table>
 <tr>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/workflows.png?raw=true"><img src="docs/screenshots/pages/workflows.png" width="100%" alt="工作流"></a><sub><b>工作流</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/scripts.png?raw=true"><img src="docs/screenshots/pages/scripts.png" width="100%" alt="脚本编辑"></a><sub><b>脚本编辑</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/modules.png?raw=true"><img src="docs/screenshots/pages/modules.png" width="100%" alt="模块管理"></a><sub><b>模块管理</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/workflows.png"><img src="docs/screenshots/pages/workflows.png" width="100%" alt="工作流"></a><sub><b>工作流</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/scripts.png"><img src="docs/screenshots/pages/scripts.png" width="100%" alt="脚本编辑"></a><sub><b>脚本编辑</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/modules.png"><img src="docs/screenshots/pages/modules.png" width="100%" alt="模块管理"></a><sub><b>模块管理</b></sub></td>
 </tr>
 <tr>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/plugins.png?raw=true"><img src="docs/screenshots/pages/plugins.png" width="100%" alt="插件"></a><sub><b>插件</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/logs.png?raw=true"><img src="docs/screenshots/pages/logs.png" width="100%" alt="运行日志"></a><sub><b>运行日志</b></sub></td>
-  <td width="33%" align="center"><a href="docs/screenshots/pages/settings.png?raw=true"><img src="docs/screenshots/pages/settings.png" width="100%" alt="设置"></a><sub><b>设置</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/plugins.png"><img src="docs/screenshots/pages/plugins.png" width="100%" alt="插件"></a><sub><b>插件</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/logs.png"><img src="docs/screenshots/pages/logs.png" width="100%" alt="运行日志"></a><sub><b>运行日志</b></sub></td>
+  <td width="33%" align="center"><a href="docs/screenshots/pages/settings.png"><img src="docs/screenshots/pages/settings.png" width="100%" alt="设置"></a><sub><b>设置</b></sub></td>
 </tr>
 </table>
 
