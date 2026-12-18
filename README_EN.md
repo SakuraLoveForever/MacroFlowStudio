@@ -59,9 +59,11 @@ The [steering code](src/macroflow/execution/motion_geometry.py) calculates yaw w
 
 ## Architecture
 
-**Battle state and task execution.** Follow the decisions from state reading to route planning, execution and feedback. Open the original Chinese Archify diagrams at full resolution by selecting them.
+**Battle state and task execution.** Follow the decisions from state reading to route planning, execution and feedback. Select any Archify diagram to search nodes, trace paths or switch views in the interactive Chinese viewer.
 
-[![Archify · Battle state, navigation and tasks](docs/flows/background-capabilities.png)](docs/flows/background-capabilities.png)
+[![Archify · Battle state, navigation and tasks](docs/flows/background-capabilities.png)](https://sakuraloveforever.github.io/MacroFlowStudio/)
+
+**[Explore Battle automation ↗](https://sakuraloveforever.github.io/MacroFlowStudio/)**
 
 ## Background tasks
 
@@ -81,7 +83,9 @@ Record keys, mouse movement and relative turns. Edit the action list with `build
 
 [OpenCV template matching](src/macroflow/core/image_match.py) uses `TM_CCOEFF_NORMED` to compare normalized, mean-centered patches. RapidOCR and ONNX Runtime recognize text locally.
 
-[![Archify · Modular scripting and workflow execution](docs/flows/modular-scripting.png)](docs/flows/modular-scripting.png)
+[![Archify · Modular scripting and workflow execution](docs/flows/modular-scripting.png)](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)
+
+**[Explore Modular scripting ↗](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)**
 
 [Script and CLI guide](docs/code-execution.md)
 
@@ -90,7 +94,9 @@ Record keys, mouse movement and relative turns. Edit the action list with `build
 
 This diagram documents the earlier Tk and PaddleOCR stack. The current desktop uses PySide6 and RapidOCR.
 
-[![Original MacroFlow Studio architecture](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)
+[![Original MacroFlow Studio architecture](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)
+
+**[Explore Historical overview ↗](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)**
 
 </details>
 

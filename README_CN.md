@@ -65,9 +65,11 @@
 
 ## 系统架构
 
-**对局感知与任务执行**　从左上角的对局读取开始，沿箭头查看目标选择、路径规划和执行反馈。点击图片可查看高清原图。
+**对局感知与任务执行**　从左上角的对局读取开始，沿箭头查看目标选择、路径规划和执行反馈。点击下方架构图可进入 Archify 交互版，搜索节点、追踪路径或切换视图。
 
-[![Archify · 后台感知、寻路与任务联动](docs/flows/background-capabilities.png)](docs/flows/background-capabilities.png)
+[![Archify · 后台感知、寻路与任务联动](docs/flows/background-capabilities.png)](https://sakuraloveforever.github.io/MacroFlowStudio/)
+
+**[打开交互版 · 对局感知与任务执行 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/)**
 
 ## 后台任务
 
@@ -94,7 +96,9 @@
 
 **视觉识别**　[OpenCV 模板匹配](src/macroflow/core/image_match.py)使用 `TM_CCOEFF_NORMED`，比较模板与候选区域去均值后的归一化相关系数。文字和数字交给 RapidOCR 与 ONNX Runtime 在本机识别。
 
-[![Archify · 模块化脚本从制作到执行](docs/flows/modular-scripting.png)](docs/flows/modular-scripting.png)
+[![Archify · 模块化脚本从制作到执行](docs/flows/modular-scripting.png)](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)
+
+**[打开交互版 · 模块化脚本与工作流 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/modular-scripting.html)**
 
 [脚本与命令行指南](docs/code-execution.md)
 
@@ -103,7 +107,9 @@
 
 原图记录了旧版 Tk 工作台与 PaddleOCR 的依赖关系。当前桌面端采用 PySide6，离线识别使用 RapidOCR。
 
-[![MacroFlow Studio 原版系统架构](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)
+[![MacroFlow Studio 原版系统架构](docs/architecture/macroflow-studio-architecture.visual-check.2048x1320.dark.png)](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)
+
+**[打开交互版 · 历史架构总图 ↗](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html)**
 
 </details>
 
