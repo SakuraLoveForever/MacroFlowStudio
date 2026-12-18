@@ -7,11 +7,11 @@
   <a href="#quick-start"><strong>Quick start</strong></a> · <a href="#architecture">Architecture</a> · <a href="docs/user-guide.en.md">User guide</a> · <a href="README_CN.md">简体中文</a>
 </p>
 
-**Battle**　[Navigation](#navigation) · [Benchmarks](#algorithms) · [Tracking](#target-tracking) · [Settlement](#battle-lifecycle)
+**Battle**　[Routes](#navigation) · [Tests](#algorithms) · [Aim](#target-tracking) · [Results](#battle-lifecycle)
 
-**Lobby**　[Communication](#lobby-communication) · [Dispatch](#rift-dispatch) · [Resources](#resources) · [Recovery](#background-recovery)
+**Lobby**　[Sync](#lobby-communication) · [Teams](#rift-dispatch) · [Items](#resources) · [Recovery](#background-recovery)
 
-**Windows**　[Vision](#computer-vision) · [Automation](#windows-automation) · [Stack](#technology) · [Screenshots](#interface-previews)
+**PC**　[Vision](#computer-vision) · [Scripts](#windows-automation) · [Stack](#technology) · [UI](#interface-previews)
 
 ## Architecture
 

@@ -7,11 +7,11 @@
   <a href="#快速开始"><strong>快速开始</strong></a> · <a href="#交互架构">交互架构</a> · <a href="docs/user-guide.md">使用指南</a> · <a href="README_EN.md">English</a>
 </p>
 
-**跑图与战斗**　[三维寻路](#自动寻路) · [算法实测](#算法对照) · [锁敌与校正](#自动锁敌) · [战斗结算](#战斗与结算)
+**对局**　[寻路](#自动寻路) · [实测](#算法对照) · [锁敌](#自动锁敌) · [结算](#战斗与结算)
 
-**大厅与资源**　[原生通信](#大厅通信) · [裂隙派遣](#裂隙派遣) · [资源管理](#资源管理) · [后台恢复](#后台与恢复)
+**大厅**　[通信](#大厅通信) · [派遣](#裂隙派遣) · [资源](#资源管理) · [恢复](#后台与恢复)
 
-**桌面与开发**　[视觉识别](#计算机视觉) · [脚本编排](#桌面自动化) · [技术栈](#技术栈) · [界面预览](#界面预览)
+**桌面**　[视觉](#计算机视觉) · [脚本](#桌面自动化) · [技术栈](#技术栈) · [界面](#界面预览)
 
 ## 交互架构
 
@@ -25,7 +25,7 @@
 </p>
 
 <details>
-<summary><strong>从一个具体问题开始</strong> · 直接定位到架构图中的判断节点</summary>
+<summary><strong>常见问题</strong> · 直达图中节点</summary>
 
 - [工作流从哪一行开始执行？](https://sakuraloveforever.github.io/MacroFlowStudio/architecture.html#focus=run_orchestration) 选择「工作流编排」查看 `run_workflow`。
 - [为什么界面还显示上一次的任务进度？](https://sakuraloveforever.github.io/MacroFlowStudio/lobby.html#focus=view) 对照本地快照与本轮同步结果。
